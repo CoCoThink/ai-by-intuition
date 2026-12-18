@@ -325,6 +325,17 @@ def validate_existing_regressions(main, sources):
     if table_envs < 23 or marked_headers != table_envs:
         fail(f"Table header coverage incomplete: {marked_headers}/{table_envs} (minimum 23)")
 
+    # Every in-text TikZ diagram carries meaning, so it must sit inside a tagged
+    # Figure with alt text. The PDF validator only inspects figures that are
+    # already tagged, so an untagged diagram would otherwise pass unnoticed.
+    for name, body in sources.items():
+        for match in re.finditer(r"\\begin\{tikzpicture\}", body):
+            opened = body.rfind(r"\tagstructbegin{tag=Figure", 0, match.start())
+            closed = body.rfind(r"\tagstructend", 0, match.start())
+            if opened <= closed:
+                line = body.count("\n", 0, match.start()) + 1
+                fail(f"{name}.tex:{line}: TikZ diagram is not inside a tagged Figure with alt text")
+
     # The prominent diagram and teaching resources are all editable TikZ.
     for figure in ("row-column-intuition", "key-value-layout", "pre-norm-block",
                    "attention-why-qkv"):

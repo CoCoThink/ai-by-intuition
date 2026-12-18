@@ -53,7 +53,8 @@ def token_task_errors(body):
          r'\\underbrace\{\[2,\\ 4,\\ 5\]\}.*?\\underbrace\{\[4,\\ 5,\\ 3\]\}'),
         ('three-position score matrix',r'3\\times5'),
         ('causal mask limits each row to its prefix',
-         r'因果遮罩让第~1 行只读第~1 个位置，第~2 行读前两个位置，第~3 行读全部三个位置'),
+         r'第~1 行只读第~1 个位置，第~2 行读前两个位置，第~3 行读全部三个位置；\s*'
+         r'这种只许读取前缀的限制叫\\textbf\{因果掩码\}'),
     ])
 
 

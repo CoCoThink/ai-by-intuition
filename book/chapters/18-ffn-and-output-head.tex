@@ -87,6 +87,8 @@ W_{\rm out}\in\R^{d_{\rm model}\times|\mathcal V|}.
 每个 Token 产生五个 \conceptlink{logits}{logits}，即还未经过 Softmax 的原始候选分数。
 这些数字是可正可负的 logits，经 Softmax 变成概率。
 
+\par\noindent\begin{minipage}{\linewidth}
+\tagstructbegin{tag=Figure,alttext={自上而下的四步流程：每个 Token 的隐藏表示为 T 行、d_model 列；经 FFN 上投影到 T 行、d_ff 列，激活后再下投影；加回残差仍为 T 行、d_model 列，供下一个 Block 使用；末层 H 经词表输出头得到 T 行、词表大小列的候选分数。}}
 \begin{center}
 \begin{tikzpicture}[>=Latex,node distance=5mm,
  n/.style={draw=linegray,fill=paper,rounded corners=3pt,minimum width=105mm,minimum height=10mm,align=center,font=\small}]
@@ -98,7 +100,10 @@ W_{\rm out}\in\R^{d_{\rm model}\times|\mathcal V|}.
 \draw[->,flowcolor,thick] (up)--(y);
 \draw[->,flowcolor,thick] (y)--(out);
 \end{tikzpicture}
+\captionof{figure}{FFN 在隐藏宽度内改写每行特征；末层输出再经词表输出头变成候选分数}
 \end{center}
+\tagstructend
+\end{minipage}\par
 
 \subsection{再与 Attention 对照一次}
 

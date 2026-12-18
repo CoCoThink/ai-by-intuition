@@ -112,7 +112,7 @@
 \mapchapter{mlp}{矩阵 MLP} & 怎样让一批输入共享两层权重和激活函数？\\
 }}
 \newcommand{\partexitmatrices}{\partexit{matrices}{\partthinkmatrices}{%
-能一次算完。把三篇文章的特征摆成 $3\times2$ 矩阵，把需求写成 $2\times1$ 列向量；矩阵乘法一次得到三篇文章的匹配分数。
+能一次算完。三篇文章按行摆成 $3\times2$ 矩阵 $K$，需求仍是 $1\times2$ 的行向量 $\vect q^\top$；一次乘法 $\vect q^\top K^\top$ 就得到三篇文章的匹配分数。
 }{%
 矩阵里装的都是数。下一部分让文字也成为矩阵中的一行。
 }}

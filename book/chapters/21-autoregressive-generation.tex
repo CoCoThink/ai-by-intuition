@@ -141,7 +141,7 @@ $0.665+0.245=0.910\ge0.8$，也保留 A、B。
 
 \subsection{同一次生成的两阶段：Prefill 与 Decode}
 \phantomsection\label{concept:prefill-decode}
-\textbf{Prefill} 一次处理已知 Prompt 的所有位置，带因果掩码 计算各层 K/V 并填入缓存，
+\textbf{Prefill} 一次处理已知 Prompt 的所有位置，带因果掩码计算各层 K/V 并填入缓存，
 最后一个位置的输出用于选择第一个新 Token。
 \textbf{Decode} 再逐步处理新选出的 Token：每层只新增当前 K/V，
 当前 Query 读取缓存中的可见历史，最后继续选取下一 Token。
@@ -176,7 +176,7 @@ $P_{\rm pos}$ 没有这一行，前向计算无法进行；
 \chapterchecktasks{autoregressive-generation}{理解与复算}{
 \item \textbf{预测（先不计算）：}沿用本章 logits $(2,1,0)$。温度从 $\tau=1$ 降到 $0.5$，最小候选 C 的概率变大还是变小？温度趋于很大时，三个候选分别趋于多少？\chapterinlinehint{比较除以温度后的分数差，再看极限分布。}
 \item \textbf{手算：}四候选概率为 $(0.5,0.3,0.15,0.05)$。（a）Top-$p$ 阈值为 $0.8$，保留哪几个、归一化后各多少？（b）Top-$k$ 取 $k=3$，归一化后各多少？两组保留集合相同吗？\chapterinlinehint{先求两种保留集合，再分别除以保留概率和。}
-\item \textbf{找错：}同学说：“训练一次能并行预测三个位置，生成时也能一次把未知的整句话并行写出来。”指出漏洞，说明因果掩码 和已知输入在训练／生成中的不同作用。\chapterinlinehint{区分已知训练序列与尚未生成的前缀。}
+\item \textbf{找错：}同学说：“训练一次能并行预测三个位置，生成时也能一次把未知的整句话并行写出来。”指出漏洞，说明因果掩码和已知输入在训练／生成中的不同作用。\chapterinlinehint{区分已知训练序列与尚未生成的前缀。}
 }
 
 

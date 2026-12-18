@@ -30,12 +30,13 @@ K^\top=\begin{bmatrix}0.8&1&0\\0.6&0&1\end{bmatrix}.
 \]
 这个操作叫\textbf{转置（transpose）}，用右上角的 $\top$ 表示。
 转置后，A、B、C 分别占一列，形状从 $3\times2$ 变成 $2\times3$；数字及其配对关系没有改变。
-上一章已用 $\vect q^\top$ 表示行向量、$\vect a$ 表示列向量，点积写成 $\vect q^\top\vect a$。
+上一章已把需求写成行向量 $\vect q^\top$、文章 A 写成列向量 $\vect x_A$，点积写成 $\vect q^\top\vect x_A$。
 这里把三篇文章一起转置，让它们各占一列，便能沿用同一条“一行与一列配对”的规则。
 
 \input{figures/row-column-intuition}
 
 \subsection{一个需求，一次得到三个分数}
+\phantomsection\label{partq:matrices}
 
 让需求行分别与候选的三列做点积，把结果按原顺序排成一行：
 \begin{equation}

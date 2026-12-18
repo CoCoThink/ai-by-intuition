@@ -183,6 +183,8 @@ $r(x,y)=\beta_{\rm DPO}\ln\bigl(\pi(y\mid x)/\pi_{\rm ref}(y\mid x)\bigr)+\text{
 这类信号可以用于基于可验证奖励的强化学习（常见缩写 RLVR）。
 RLVR 说明奖励来自可核验结果；下一步还要选算法，把奖励变成参数更新。
 
+\par\noindent\begin{minipage}{\linewidth}
+\tagstructbegin{tag=Figure,alttext={自上而下的三步流程：问题是 17 加 25，模型采样一个候选答案；验证器执行规则，检查答案是否为 42；得到的奖励信号交给学习算法，更新模型策略。}}
 \begin{center}
 \begin{tikzpicture}[>=Latex,node distance=5mm,
  n/.style={draw=linegray,rounded corners=3pt,fill=paper,minimum width=108mm,minimum height=10mm,align=center,font=\small}]
@@ -192,7 +194,10 @@ RLVR 说明奖励来自可核验结果；下一步还要选算法，把奖励变
 \draw[->,thick,flowcolor] (q)--(v);
 \draw[->,thick,flowcolor] (v)--(r);
 \end{tikzpicture}
+\captionof{figure}{可验证奖励：验证器按规则检查候选答案，学习算法再依据奖励更新策略}
 \end{center}
+\tagstructend
+\end{minipage}\par
 
 \begin{example}
 \noindent\emph{算一组可验证奖励与相对优势}\par

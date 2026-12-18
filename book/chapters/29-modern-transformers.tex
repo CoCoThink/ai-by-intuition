@@ -125,7 +125,7 @@ $\vect x^\top=(1.30,0.05,-0.30)$。
 
 标准 \conceptlink{multihead}{多头注意力}（MHA）可以为每个 Query 头保存自己的 Key/Value 头。
 在自回归生成中，过去 Token 的 K/V 需要反复使用，于是产生 KV Cache。
-\textbf{MQA} 让多个 Query 头共享一组 K/V；
+\textbf{MQA} 让所有 Query 头共享同一组 K/V；
 \textbf{GQA} 让每组 Query 头共享一组 K/V，
 是在“完全独立”和“全部共享”之间的一种折中。
 \par\medskip
@@ -484,7 +484,7 @@ MoE 的\emph{总参数量}与每 Token 激活量分开计数。
 \]
 最后一个 Token 只能读取位置 3、4、5（这里位置从 1 编号）。
 窗口掩码有 $1+2+3+3+3=\answerresult{12}$ 个可见位置对，
-全量因果掩码 则有 $15$ 个。
+全量因果掩码则有 $15$ 个。
 这里的 $12/15$ 是可见位置对数。实际显存和运行时间仍取决于实现、精度、Kernel 与设备。
 运行 \texttt{python3 scripts/architecture\_demo.py} 可复算本章的 RoPE、MoE 权重、MLA 式缓存和窗口掩码。
 

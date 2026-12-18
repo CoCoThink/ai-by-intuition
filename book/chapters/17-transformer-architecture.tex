@@ -142,7 +142,7 @@ FFN 的中间表示记为 $F_{\rm mid}$，与整个 Block 的输出相区分。
 \item \textbf{分配并读取}：逐行 Softmax 后乘 $V$；多头则拼接并做输出投影（第~\ref*{intro:self-attention}~章及第~\ref*{intro:position-multihead}~章）。
 \item \textbf{做第一次残差}：把注意力结果加回输入，形状仍为 $T\times d$（第~\ref*{intro:transformer-architecture}~章）。
 \item \textbf{经过 FFN 和第二次残差}：再次归一化、逐行非线性变换，再与旁路相加（第~\ref*{intro:ffn-output-head}~章）。
-\item \textbf{产生词表概率}：输出头给每个位置 $|\mathcal V|$ 个 logits，再做 Softmax（第~\ref*{intro:transformer-forward-pass}~章及第~\ref*{intro:language-model-training}~章）。
+\item \textbf{产生词表概率}：输出头给每个位置 $|\mathcal V|$ 个 logits，再做 Softmax（第~\ref*{intro:ffn-output-head}~章及第~\ref*{intro:transformer-forward-pass}~章）。
 \item \textbf{选择训练或生成}：训练用错位目标计算交叉熵并反传；生成只为下一位置选 Token、追加上下文（训练见第~\ref*{intro:language-model-training}~章；生成见第~\ref*{intro:autoregressive-generation}~章）。
 \end{enumerate}
 
@@ -211,9 +211,8 @@ Decoder 的四个位置可以并行计算，
 \end{example}
 
 原始 Encoder--Decoder 使用两种可见性规则：
-\textbf{Decoder Self-Attention} 采用因果遮挡。
-
-\textbf{Cross-Attention} 可访问整段已输入的源语句，并遮挡源语句的 Padding。
+\textbf{Decoder Self-Attention} 采用因果遮挡；
+\textbf{Encoder Self-Attention} 与 \textbf{Cross-Attention} 可访问整段已输入的源语句，只遮挡源语句的 Padding。
 原论文与现代模型在 Norm 放置、位置编码、层数等细节上各有设计；
 对照时先认清数据流，而不是把架构图所有框都当成同一配置。
 
@@ -229,4 +228,4 @@ Decoder 的四个位置可以并行计算，
 \par\smallskip
 一个常见的 Transformer Block 由注意力、逐 Token 的前馈网络、残差与归一化构成，
 整个语言模型还需要 Token 表示与输出头。
-现在网络的\textbf{组件清单}已经齐了，下一章先辨清Block 内的 FFN 与最终输出头为何不是一回事。
+现在网络的\textbf{组件清单}已经齐了，下一章先辨清 Block 内的 FFN 与最终输出头为何不是一回事。

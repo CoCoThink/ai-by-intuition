@@ -113,7 +113,7 @@ $K$ 的两行表示前驱 $A,C$，$V$ 的两行表示同一记录中的后继 $B
 后面还要除以 $\sqrt2$，所以先把末尾 $A$ 的前两项乘上固定的 $\sqrt2\ln9$，形成查询
 $\vect{q}_A^\top=(\sqrt2\ln9,0)$。
 现在用这个查询匹配前驱，再读出对应的后继：
-沿用第~\ref*{intro:position-multihead}~章的缩放点积 Attention 计算：
+沿用式~\eqref{eq:attention-transformer} 的缩放点积 Attention 计算：
 \[
 s=\frac{\vect{q}_A^\top K^\top}{\sqrt2}=(\ln9,0),\qquad
 \alpha=\softmax(s)=(0.9,0.1),\qquad c=\alpha V=(0.9,0.1).

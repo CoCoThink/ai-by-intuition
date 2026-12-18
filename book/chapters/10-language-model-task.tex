@@ -58,7 +58,7 @@ ID 只是查词表的编号；即使重新编号，输入与目标的文字对�
 回到生成场景，提示 $[2,4,5]$ 仍然对应第三行；只取这一行预测提示之后的一个 Token。
 
 \par\noindent\begin{minipage}{\linewidth}
-\tagstructbegin{tag=Figure,alttext={训练输入 Token ID 二、四、五经过带因果遮罩的预测模型，得到三行五列候选分数；第 1、2、3 行分别预测 ID 四、五、三。目标用于评分。生成时只取提示末尾的第 3 行，预测一个下一 Token。}}
+\tagstructbegin{tag=Figure,alttext={训练输入 Token ID 二、四、五经过带因果掩码的预测模型，得到三行五列候选分数；第 1、2、3 行分别预测 ID 四、五、三。目标用于评分。生成时只取提示末尾的第 3 行，预测一个下一 Token。}}
 \begin{center}
 \begin{tikzpicture}[>=Latex,node distance=6mm,
  n/.style={draw=linegray,rounded corners=2pt,fill=white,align=center,
@@ -78,7 +78,8 @@ ID 只是查词表的编号；即使重新编号，输入与目标的文字对�
 \end{minipage}\par
 
 虽然训练输入数组 $[2,4,5]$ 同时含有三个位置，\textbf{每行能读取的范围不同}。
-因果遮罩让第~1 行只读第~1 个位置，第~2 行读前两个位置，第~3 行读全部三个位置。
+第~1 行只读第~1 个位置，第~2 行读前两个位置，第~3 行读全部三个位置；
+这种只许读取前缀的限制叫\textbf{因果掩码}，具体做法见\hyperref[concept:causal-mask]{批量注意力一章}。
 例如，第一行的正确目标 ID $4$ 恰好出现在输入的第~2 个位置，
 但第一行不能读取那里；目标只在后续评分时使用，不会泄漏给预测模型。
 这也解释了训练和生成的区别：训练已知整段文本，能评价所有位置；生成没有后续答案，只用提示末尾那行继续预测。
