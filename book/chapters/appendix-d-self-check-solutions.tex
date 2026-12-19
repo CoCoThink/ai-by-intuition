@@ -28,7 +28,7 @@
 \par\checkanswer{2}{编号}“花 开了 。”写成 $\answerresult{[4,5,3]}$；编号 $1$ 留给词表之外的“其他”。
 \par\checkanswer{3}{找错}流畅程度是生成形式的表现，既未证明训练资料真实，也未核实新近事实。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 1 章}] \phantomsection\label{answer:functions-and-loss}\textbf{\hyperref[check:functions-and-loss]{从可调函数到损失：怎样比较预测？}}\answercheckpage{functions-and-loss}\par\nobreak
+\item[\textbf{第~\ref*{intro:functions-and-loss}~章}] \phantomsection\label{answer:functions-and-loss}\textbf{\hyperref[check:functions-and-loss]{从可调函数到损失：怎样比较预测？}}\answercheckpage{functions-and-loss}\par\nobreak
 \phantomsection\label{answer:loss-analytic}
 \begin{answerhints}
 \item[\hyperref[check:functions-and-loss]{1}] \leavevmode\phantomsection\label{hint:functions-and-loss:1}先只计算 $w$ 增加的那一份输出。
@@ -43,7 +43,7 @@
 \checkanswer{4}{手算与辨析}$w=2,b=1$ 的预测为 $\answerresult{(-1,1,3)}$，残差为 $(0,-1,1)$，均方误差 $\answerresult{2/3}$，与候选 B 相同。本题用相同损失比较不同预测：B 的预测是 $(0,1,2)$，误差分布与这条直线不同。两组参数在损失等高线上有相同高度，并未得到同一个函数；在新输入 $x=2$ 处，两者还分别预测 $3$ 与 $5$。
 \checkanswer{5}{找错}B 只是已经比较的三个候选中损失最小的一个。要说明全局最优，还需证明其他任意参数都无法得到更小的损失。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 2 章}] \phantomsection\label{answer:gradient-descent}\textbf{\hyperref[check:gradient-descent]{怎样让损失变小？梯度下降调参数}}\answercheckpage{gradient-descent}\par\nobreak
+\item[\textbf{第~\ref*{intro:gradient-descent}~章}] \phantomsection\label{answer:gradient-descent}\textbf{\hyperref[check:gradient-descent]{怎样让损失变小？梯度下降调参数}}\answercheckpage{gradient-descent}\par\nobreak
  \begin{answerhints}
 \item[\hyperref[check:gradient-descent]{1}] \leavevmode\phantomsection\label{hint:gradient-descent:1}把学习率零代入更新式。
 \item[\hyperref[check:gradient-descent]{2}] \leavevmode\phantomsection\label{hint:gradient-descent:2}先在旧参数处同时求两个偏导。
@@ -53,7 +53,7 @@
 \par\checkanswer{2}{手算}$\nabla L=(-2/3,-2)$；以 $\eta=0.3$ 同步更新到 $(1.2,0.6)$。新预测为 $(-0.6,0.6,1.8)$，残差为 $(0.4,-1.4,-0.2)$，损失为 $(0.4^2+(-1.4)^2+(-0.2)^2)/3=\answerresult{0.72}$。
 \par\checkanswer{3}{找错}同步更新要在同一旧参数处算完全部梯度后再一起更新；不能将新参数混进本次剩余梯度。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 3 章}] \phantomsection\label{answer:nonlinearity}\textbf{\hyperref[check:nonlinearity]{非线性：为什么多叠两层直线仍不够？}}\answercheckpage{nonlinearity}\par\nobreak
+\item[\textbf{第~\ref*{intro:nonlinearity}~章}] \phantomsection\label{answer:nonlinearity}\textbf{\hyperref[check:nonlinearity]{非线性：为什么多叠两层直线仍不够？}}\answercheckpage{nonlinearity}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:nonlinearity]{1}] \leavevmode\phantomsection\label{hint:nonlinearity:1}先展开两个仿射变换的复合式。
 \item[\hyperref[check:nonlinearity]{2}] \leavevmode\phantomsection\label{hint:nonlinearity:2}先算 ReLU 括号里的数。
@@ -63,7 +63,7 @@
 \par\checkanswer{2}{手算}$f(0)=\relu(-1)=\answerresult{0}$；$f(1)=\relu(1)=\answerresult{1}$。
 \par\checkanswer{3}{预测}左侧为常值零、斜率 $0$；右侧斜率为 $2$，因此可以表示折角两边不同的变化率。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 4 章}] \phantomsection\label{answer:backpropagation}\textbf{\hyperref[check:backpropagation]{反向传播究竟在传什么？}}\answercheckpage{backpropagation}\par\nobreak
+\item[\textbf{第~\ref*{intro:backpropagation}~章}] \phantomsection\label{answer:backpropagation}\textbf{\hyperref[check:backpropagation]{反向传播究竟在传什么？}}\answercheckpage{backpropagation}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:backpropagation]{1}] \leavevmode\phantomsection\label{hint:backpropagation:1}沿 $w_1\to h\to\widehat{y}$ 逐段求导。
 \item[\hyperref[check:backpropagation]{2}] \leavevmode\phantomsection\label{hint:backpropagation:2}先写出负区间 ReLU 的局部导数。
@@ -79,7 +79,7 @@
 \par\checkanswer{5}{手算}$h=2,\widehat{y}=2\cdot2=\answerresult{4}$；损失为 $(4-5)^2/2=\answerresult{0.5}$。
 \par\checkanswer{6}{手算}$z=1\cdot(-1)+0=\answerresult{-1}$，$h=\relu(-1)=0$，$\widehat{y}=2\cdot0+0=\answerresult{0}$，$\partial L/\partial\widehat{y}=0-5=\answerresult{-5}$。$\partial L/\partial b_2=-5$ 仍非零；$\partial L/\partial w_2=-5\cdot h=0$；ReLU 在 $z<0$ 处导数为零，所以 $\partial L/\partial w_1=\partial L/\partial b_1=0$。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 5 章}] \phantomsection\label{answer:generalization}\textbf{\hyperref[check:generalization]{训练得很好，为什么新题反而做错？}}\answercheckpage{generalization}\par\nobreak
+\item[\textbf{第~\ref*{intro:generalization}~章}] \phantomsection\label{answer:generalization}\textbf{\hyperref[check:generalization]{训练得很好，为什么新题反而做错？}}\answercheckpage{generalization}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:generalization]{1}] \leavevmode\phantomsection\label{hint:generalization:1}对比训练与验证曲线的方向。
 \item[\hyperref[check:generalization]{2}] \leavevmode\phantomsection\label{hint:generalization:2}逐轮比较验证损失。
@@ -89,7 +89,7 @@
 \par\checkanswer{2}{手算}第 $\answerresult{2}$ 轮验证损失最低，为 $\answerresult{0.4}$。
 \par\checkanswer{3}{找错}Dropout 训练时随机屏蔽\textbf{激活}，不是永久删除参数；超参数在验证数据上选择，不可反复用最终测试集挑选。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 6 章}] \phantomsection\label{answer:vectors}\textbf{\hyperref[check:vectors]{向量与点积：怎样把多个特征变成一个匹配分数？}}\answercheckpage{vectors}\par\nobreak
+\item[\textbf{第~\ref*{intro:vectors}~章}] \phantomsection\label{answer:vectors}\textbf{\hyperref[check:vectors]{向量与点积：怎样把多个特征变成一个匹配分数？}}\answercheckpage{vectors}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:vectors]{1}] \leavevmode\phantomsection\label{hint:vectors:1}先为两个位置写上“技术、生活”。
 \item[\hyperref[check:vectors]{2}] \leavevmode\phantomsection\label{hint:vectors:2}将需求与新文章的两个分量分别相乘。
@@ -105,7 +105,7 @@
 \par\checkanswer{5}{几何}点积为零说明夹角为直角，两条向量\textbf{垂直}；其中一条反向后仍然垂直，新点积仍为$\answerresult{0}$。
 \par\checkanswer{6}{找错}首先核对\textbf{长度是否影响了比较}，原始点积会随整体放大而增大；其次核对\textbf{表示是否适合所需的语义比较}，同维、同尺度的数字仍须通过合适的训练或特征设计反映任务关系。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 7 章}] \phantomsection\label{answer:matrix-multiplication}\textbf{\hyperref[check:matrix-multiplication]{矩阵乘法到底在算什么？}}\answercheckpage{matrix-multiplication}\par\nobreak
+\item[\textbf{第~\ref*{intro:matrix-multiplication}~章}] \phantomsection\label{answer:matrix-multiplication}\textbf{\hyperref[check:matrix-multiplication]{矩阵乘法到底在算什么？}}\answercheckpage{matrix-multiplication}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:matrix-multiplication]{1}] \leavevmode\phantomsection\label{hint:matrix-multiplication:1}先比较内侧两个维度。
 \item[\hyperref[check:matrix-multiplication]{2}] \leavevmode\phantomsection\label{hint:matrix-multiplication:2}将 $(1,0)$ 分别与三篇文章的特征做点积。
@@ -115,7 +115,7 @@
 \par\checkanswer{2}{手算}得到 $\answerresult{(0.8,1,0)}$，对应 A、B、C。文章按行放在 $K:3\times2$ 中，转置后每列一篇，才能与需求行逐项配对；$(1\times2)(2\times3)\to1\times3$。
 \par\checkanswer{3}{找错}矩阵乘法不满足一般交换律。前例 $AB$ 合法，但 $BA$ 连形状也不合法；即使均合法，可取具体数字检验结果是否相等。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 8 章}] \phantomsection\label{answer:mlp}\textbf{\hyperref[check:mlp]{MLP：把矩阵与激活函数组成两层网络}}\answercheckpage{mlp}\par\nobreak
+\item[\textbf{第~\ref*{intro:mlp}~章}] \phantomsection\label{answer:mlp}\textbf{\hyperref[check:mlp]{MLP：把矩阵与激活函数组成两层网络}}\answercheckpage{mlp}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:mlp]{1}] \leavevmode\phantomsection\label{hint:mlp:1}先算 $xW_1$ 的形状。
 \item[\hyperref[check:mlp]{2}] \leavevmode\phantomsection\label{hint:mlp:2}先让 $(1,-2)$ 分别点乘 $W_1$ 的三列。
@@ -125,7 +125,7 @@
 \par\checkanswer{2}{手算}$\vect z^\top=(1,\,-2,\,1-2)=\answerresult{(1,-2,-1)}$；ReLU 后 $\vect h^\top=\answerresult{(1,0,0)}$，第 2、3 个隐藏单元被截断为零；$\widehat{\vect y}^\top=\vect h^\top W_2=\answerresult{(1,0)}$，只剩 $W_2$ 第一行起作用。
 \par\checkanswer{3}{找错}参数共享让各行使用同一函数；逐 Token FFN 对每行单独计算，Attention 等机制才负责跨位置读取。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 9 章}] \phantomsection\label{answer:tokenization}\textbf{\hyperref[check:tokenization]{Token 与 ID：文字怎样进入数字世界？}}\answercheckpage{tokenization}\par\nobreak
+\item[\textbf{第~\ref*{intro:tokenization}~章}] \phantomsection\label{answer:tokenization}\textbf{\hyperref[check:tokenization]{Token 与 ID：文字怎样进入数字世界？}}\answercheckpage{tokenization}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:tokenization]{1}] \leavevmode\phantomsection\label{hint:tokenization:1}先把 ID 看作词表标签。
 \item[\hyperref[check:tokenization]{2}] \leavevmode\phantomsection\label{hint:tokenization:2}按给定合并规则从左到右切分。
@@ -167,7 +167,7 @@
 \par\checkanswer{2}{比较}ID 只是任意编号；one-hot 行仅有对应 ID 列为 $1$，右乘 Embedding 表正好选出对应行，与查表同义。
 \par\checkanswer{3}{预测}重复 ID 的原始查表向量相同；训练更新这行后，下次两个位置都读到同一条更新后的向量。位置不同本身不会改变查表结果。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 13 章}] \phantomsection\label{answer:context-and-rnn}\textbf{\hyperref[check:context-and-rnn]{前文怎样传到当前词？从逐行处理到 RNN}}\answercheckpage{context-and-rnn}\par\nobreak
+\item[\textbf{第~\ref*{intro:context-and-rnn}~章}] \phantomsection\label{answer:context-and-rnn}\textbf{\hyperref[check:context-and-rnn]{前文怎样传到当前词？从逐行处理到 RNN}}\answercheckpage{context-and-rnn}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:context-and-rnn]{1}] \leavevmode\phantomsection\label{hint:context-and-rnn:1}先比较两句传给当前 Token 函数的输入。
 \item[\hyperref[check:context-and-rnn]{2}] \leavevmode\phantomsection\label{hint:context-and-rnn:2}先把 $x=3$ 代入同一个函数。
@@ -183,7 +183,7 @@
 \par\checkanswer{5}{手算}$h_1=\answerresult{2}$，$h_2=0+0.5\cdot2=\answerresult{1}$，$h_3=1+0.5\cdot1=\answerresult{1.5}$。
 \par\checkanswer{6}{预测}第一个输入增加 $2$，经两次系数 $0.5$ 传播，到 $h_3$ 增加 $2(0.5)^2=\answerresult{0.5}$，变为 $2$。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 14 章}] \phantomsection\label{answer:attention-qkv}\textbf{\hyperref[check:attention-qkv]{Attention：从直接读取到 Q/K/V 分工}}\answercheckpage{attention-qkv}\par\nobreak
+\item[\textbf{第~\ref*{intro:attention-qkv}~章}] \phantomsection\label{answer:attention-qkv}\textbf{\hyperref[check:attention-qkv]{Attention：从直接读取到 Q/K/V 分工}}\answercheckpage{attention-qkv}\par\nobreak
 \phantomsection\label{answer:why-attention}
 \begin{answerhints}
 \item[\hyperref[check:attention-qkv]{1}] \leavevmode\phantomsection\label{hint:attention-qkv:1}先用第一行和各行做点积。
@@ -200,7 +200,7 @@
 \checkanswer{5}{手算}$0.2(1,0)+0.8(0,1)=\answerresult{(0.2,0.8)}$。
 \checkanswer{6}{找错}分数来自 Query 与 Key，Value 只进加权求和。改 Value 不直接改 Q/K 原始分数，但可能改变读出。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 15 章}] \phantomsection\label{answer:self-attention}\textbf{\hyperref[check:self-attention]{从单 Query 到批量 Self-Attention}}\answercheckpage{self-attention}\par\nobreak
+\item[\textbf{第~\ref*{intro:self-attention}~章}] \phantomsection\label{answer:self-attention}\textbf{\hyperref[check:self-attention]{从单 Query 到批量 Self-Attention}}\answercheckpage{self-attention}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:self-attention]{1}] \leavevmode\phantomsection\label{hint:self-attention:1}先算 $QK^\top$，再接上 $V$。
 \item[\hyperref[check:self-attention]{2}] \leavevmode\phantomsection\label{hint:self-attention:2}先比较相同分数的两个指数。
@@ -210,7 +210,7 @@
 \par\checkanswer{2}{手算}两个相同分数对应权重 $(1/2,1/2)$，读出为 $\answerresult{(0.5,0.5)}$。
 \par\checkanswer{3}{预测}第一权重增大；若同时加相同常数，分子分母共同缩放，权重不变。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 16 章}] \phantomsection\label{answer:position-multihead}\textbf{\hyperref[check:position-multihead]{位置编码、缩放与多头注意力的手算}}\answercheckpage{position-multihead}\par\nobreak
+\item[\textbf{第~\ref*{intro:position-multihead}~章}] \phantomsection\label{answer:position-multihead}\textbf{\hyperref[check:position-multihead]{位置编码、缩放与多头注意力的手算}}\answercheckpage{position-multihead}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:position-multihead]{1}] \leavevmode\phantomsection\label{hint:position-multihead:1}头 2 的缩放分数变成 $(0,1)/\sqrt2$，与头 1 相同。
 \item[\hyperref[check:position-multihead]{2}] \leavevmode\phantomsection\label{hint:position-multihead:2}先把两个头的特征列拼起来。
@@ -220,7 +220,7 @@
 \par\checkanswer{2}{形状}拼接为 $\answerresult{3\times4}$；输出投影后为 $\answerresult{3\times6}$。
 \par\checkanswer{3}{找错}除以 $\sqrt{d_k}$ 只是缩放，原分数没有保证上界；只有 Softmax 之后的概率落在 $[0,1]$。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 17 章}] \phantomsection\label{answer:transformer-architecture}\textbf{\hyperref[check:transformer-architecture]{把 Attention 组装起来：Transformer 不只是一个公式}}\answercheckpage{transformer-architecture}\par\nobreak
+\item[\textbf{第~\ref*{intro:transformer-architecture}~章}] \phantomsection\label{answer:transformer-architecture}\textbf{\hyperref[check:transformer-architecture]{把 Attention 组装起来：Transformer 不只是一个公式}}\answercheckpage{transformer-architecture}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:transformer-architecture]{1}] \leavevmode\phantomsection\label{hint:transformer-architecture:1}先数拼接后的宽度，再核对残差两端。
 \item[\hyperref[check:transformer-architecture]{2}] \leavevmode\phantomsection\label{hint:transformer-architecture:2}在位置图上标出被遮住的上三角区域。
@@ -230,7 +230,7 @@
 \par\checkanswer{2}{预测}训练时位置 $2$ 的输入正是位置 $1$ 的目标；位置 $1$ 若能读取它，就能直接复制答案来降低损失，“只用当前及之前 Token 预测下一 Token”的规则随之失效。生成时没有这份未来输入可读，训练所学也就无法用于生成。
 \par\checkanswer{3}{找错}本书采用输入 $\to$ Norm $\to$ 子层计算，再把该子层的原输入加回来，即 $x+f(\operatorname{Norm}(x))$。相加后才 Norm 的排列属于 Post-Norm。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 18 章}] \phantomsection\label{answer:ffn-output-head}\textbf{\hyperref[check:ffn-output-head]{前馈网络与输出头：两种不同的特征变换}}\answercheckpage{ffn-output-head}\par\nobreak
+\item[\textbf{第~\ref*{intro:ffn-output-head}~章}] \phantomsection\label{answer:ffn-output-head}\textbf{\hyperref[check:ffn-output-head]{前馈网络与输出头：两种不同的特征变换}}\answercheckpage{ffn-output-head}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:ffn-output-head]{1}] \leavevmode\phantomsection\label{hint:ffn-output-head:1}先看两种输出各自属于隐藏空间还是词表。
 \item[\hyperref[check:ffn-output-head]{2}] \leavevmode\phantomsection\label{hint:ffn-output-head:2}先写出上投影和下投影的内侧维度。
@@ -240,7 +240,7 @@
 \par\checkanswer{2}{手算}$W_{\rm up}:6\times18$、$W_{\rm down}:18\times6$，整体输出 $\answerresult{4\times6}$。
 \par\checkanswer{3}{找错}FFN 后仍是隐藏向量，还需输出头投影到词表大小，再经 Softmax 得到概率。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 19 章}] \phantomsection\label{answer:transformer-forward-pass}\textbf{\hyperref[check:transformer-forward-pass]{三维贯通实验：从 Token ID 到三个位置的输出概率}}\answercheckpage{transformer-forward-pass}\par\nobreak
+\item[\textbf{第~\ref*{intro:transformer-forward-pass}~章}] \phantomsection\label{answer:transformer-forward-pass}\textbf{\hyperref[check:transformer-forward-pass]{三维贯通实验：从 Token ID 到三个位置的输出概率}}\answercheckpage{transformer-forward-pass}\par\nobreak
  \begin{answerhints}
 \item[\hyperref[check:transformer-forward-pass]{1}] \leavevmode\phantomsection\label{hint:transformer-forward-pass:1}沿形状地图找出首次从三列变成五列的位置。
 \item[\hyperref[check:transformer-forward-pass]{2}] \leavevmode\phantomsection\label{hint:transformer-forward-pass:2}先把最高概率 ID 与目标 ID 逐行对照。
@@ -250,7 +250,7 @@
 \par\checkanswer{2}{预测}初始位置 $1,2$ 错，位置 $3$ 对。因果 Attention 允许第三位置读取第一位置，所以首 Token 改变可影响末位置 logits。
 \par\checkanswer{3}{找错}说反了：Attention 跨 Token 位置读取；FFN 使用共享权重逐行做非线性变换，不交换 Token 信息。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 20 章}] \phantomsection\label{answer:language-model-training}\textbf{\hyperref[check:language-model-training]{三个位置一起训练：从交叉熵到共享参数更新}}\answercheckpage{language-model-training}\par\nobreak
+\item[\textbf{第~\ref*{intro:language-model-training}~章}] \phantomsection\label{answer:language-model-training}\textbf{\hyperref[check:language-model-training]{三个位置一起训练：从交叉熵到共享参数更新}}\answercheckpage{language-model-training}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:language-model-training]{1}] \leavevmode\phantomsection\label{hint:language-model-training:1}将输入与右移一位的目标逐行配对。
 \item[\hyperref[check:language-model-training]{2}] \leavevmode\phantomsection\label{hint:language-model-training:2}先写出 $(p-y)/N$。
@@ -260,7 +260,7 @@
 \par\checkanswer{2}{手算}$(0.3-1)/3=\answerresult{-0.2333}$；若仅两位置参与，$(0.3-1)/2=\answerresult{-0.35}$。
 \par\checkanswer{3}{找错}同一训练步必须在一套旧参数上算全部梯度，再一起更新；混用更新后的输出头计算前层梯度不属于同一次同步更新。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 21 章}] \phantomsection\label{answer:autoregressive-generation}\textbf{\hyperref[check:autoregressive-generation]{训练好了，模型怎样逐词生成文字？}}\answercheckpage{autoregressive-generation}\par\nobreak
+\item[\textbf{第~\ref*{intro:autoregressive-generation}~章}] \phantomsection\label{answer:autoregressive-generation}\textbf{\hyperref[check:autoregressive-generation]{训练好了，模型怎样逐词生成文字？}}\answercheckpage{autoregressive-generation}\par\nobreak
  \begin{answerhints}
 \item[\hyperref[check:autoregressive-generation]{1}] \leavevmode\phantomsection\label{hint:autoregressive-generation:1}先看除以更小温度后分数差如何变化。
 \item[\hyperref[check:autoregressive-generation]{2}] \leavevmode\phantomsection\label{hint:autoregressive-generation:2}按概率降序累加到阈值，再重新归一化。
@@ -270,7 +270,7 @@
 \par\checkanswer{2}{手算}Top-$p=0.8$ 累计 $0.5+0.3=0.8$，按大于等于阈值保留 A、B，归一化为 $\answerresult{(0.625,0.375)}$。Top-$k=3$ 保留前三，总和 $0.95$，归一化约 $\answerresult{(0.526,0.316,0.158)}$；保留集合不同。
 \par\checkanswer{3}{找错}训练时真实前缀全部已知，因果掩码允许不同位置同一轮前向预测；生成时新输入由上一步选出的未知 Token 决定，必须顺序生成。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 22 章}] \phantomsection\label{answer:real-models}\textbf{\hyperref[check:real-models]{从三维到真实模型：规模、配置与分词}}\answercheckpage{real-models}\par\nobreak
+\item[\textbf{第~\ref*{intro:real-models}~章}] \phantomsection\label{answer:real-models}\textbf{\hyperref[check:real-models]{从三维到真实模型：规模、配置与分词}}\answercheckpage{real-models}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:real-models]{1}] \leavevmode\phantomsection\label{hint:real-models:1}用模型宽度除以头数。
 \item[\hyperref[check:real-models]{2}] \leavevmode\phantomsection\label{hint:real-models:2}分别写出四张 Attention 投影和两张 FFN 的元素数。
@@ -280,7 +280,7 @@
 \par\checkanswer{2}{估算}Attention 约 $4\cdot768^2$，FFN 约 $8\cdot768^2$，后者约为前者两倍（按题设简化）。
 \par\checkanswer{3}{找错}训练损失仅反映对应数据目标，还需独立泛化评估与事实／鲁棒性等任务检查。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 23 章}] \phantomsection\label{answer:pretraining-icl}\textbf{\hyperref[check:pretraining-icl]{预训练已经学会续写，为什么还能临时学会新任务？}}\answercheckpage{pretraining-icl}\par\nobreak
+\item[\textbf{第~\ref*{intro:pretraining-icl}~章}] \phantomsection\label{answer:pretraining-icl}\textbf{\hyperref[check:pretraining-icl]{预训练已经学会续写，为什么还能临时学会新任务？}}\answercheckpage{pretraining-icl}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:pretraining-icl]{1}] \leavevmode\phantomsection\label{hint:pretraining-icl:1}逐项检查是否发生损失反传和参数更新。
 \item[\hyperref[check:pretraining-icl]{2}] \leavevmode\phantomsection\label{hint:pretraining-icl:2}先数当前 Prompt 里的任务记录。
@@ -290,7 +290,7 @@
 \par\checkanswer{2}{手算}两例加一待答共 $\answerresult{3}$ 条记录；另一会话没有带入时，原例不在新的上下文中。
 \par\checkanswer{3}{找错}Few-shot 不永久改写权重；新 Q3 数据须来自有权限、可核验的报告或工具读取。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 24 章}] \phantomsection\label{answer:post-training}\textbf{\hyperref[check:post-training]{怎样改进回答：训练反馈与推理时计算}}\answercheckpage{post-training}\par\nobreak
+\item[\textbf{第~\ref*{intro:post-training}~章}] \phantomsection\label{answer:post-training}\textbf{\hyperref[check:post-training]{怎样改进回答：训练反馈与推理时计算}}\answercheckpage{post-training}\par\nobreak
 \phantomsection\label{answer:test-time-compute}
 \begin{answerhints}
 \item[\hyperref[check:post-training]{1}] \leavevmode\phantomsection\label{hint:post-training:1}先检查是否反传更新，再分别追踪三类反馈来源。
@@ -307,7 +307,7 @@
 \checkanswer{5}{估算}$1-(1-1/2)^4=15/16=93.75\%$。
 \checkanswer{6}{复现}独立情况的 $16$ 种等概率结果里只有全错一种失败，成功率 $15/16$；完全相同候选只有一次随机尝试，成功率 $1/2$。代码可用 \texttt{itertools.product((0,1), repeat=4)} 枚举并统计 \texttt{any}，再对比 \texttt{(0,0,0,0)} 与 \texttt{(1,1,1,1)}。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 25 章}] \phantomsection\label{answer:rag}\textbf{\hyperref[check:rag]{检索与证据：RAG 怎样回答有来源的问题？}}\answercheckpage{rag}\par\nobreak
+\item[\textbf{第~\ref*{intro:rag}~章}] \phantomsection\label{answer:rag}\textbf{\hyperref[check:rag]{检索与证据：RAG 怎样回答有来源的问题？}}\answercheckpage{rag}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:rag]{1}] \leavevmode\phantomsection\label{hint:rag:1}先把所需季度与已检索季度对齐。
 \item[\hyperref[check:rag]{2}] \leavevmode\phantomsection\label{hint:rag:2}先写出必需集合 $\{Q1,Q2,Q3,Q4\}$。
@@ -317,7 +317,7 @@
 \par\checkanswer{2}{手算}Top-3 中只有 Q4、Q2 属于必需集合，去年 Q4 不计入：recall@3 $=2/4=\answerresult{50\%}$；Top-5 再命中 Q1、Q3，recall@5 $=4/4=\answerresult{100\%}$。
 \par\checkanswer{3}{找错}不能；相似度是排序信号，不等于权威性，需核对来源与单位。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 26 章}] \phantomsection\label{answer:tool-use-and-agents}\textbf{\hyperref[check:tool-use-and-agents]{工具调用与 Agent 循环：从请求到执行}}\answercheckpage{tool-use-and-agents}\par\nobreak
+\item[\textbf{第~\ref*{intro:tool-use-and-agents}~章}] \phantomsection\label{answer:tool-use-and-agents}\textbf{\hyperref[check:tool-use-and-agents]{工具调用与 Agent 循环：从请求到执行}}\answercheckpage{tool-use-and-agents}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:tool-use-and-agents]{1}] \leavevmode\phantomsection\label{hint:tool-use-and-agents:1}先分开模型提出请求与程序执行请求。
 \item[\hyperref[check:tool-use-and-agents]{2}] \leavevmode\phantomsection\label{hint:tool-use-and-agents:2}先数调用次数：四次请求工具，再加一次答复。
@@ -327,7 +327,7 @@
 \par\checkanswer{2}{计算}共 $\answerresult{5}$ 次调用，输入依次为 $80,140,200,260,320$，合计 $5\times80+60\times(0+1+2+3+4)=\answerresult{1000}$ 个 Token。
 \par\checkanswer{3}{找错}把未经执行确认的数据伪装成成功的工具结果。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 27 章}] \phantomsection\label{answer:protocols-and-multi-agent}\textbf{\hyperref[check:protocols-and-multi-agent]{协议、Skill 与多 Agent：怎样在边界内协作？}}\answercheckpage{protocols-and-multi-agent}\par\nobreak
+\item[\textbf{第~\ref*{intro:protocols-and-multi-agent}~章}] \phantomsection\label{answer:protocols-and-multi-agent}\textbf{\hyperref[check:protocols-and-multi-agent]{协议、Skill 与多 Agent：怎样在边界内协作？}}\answercheckpage{protocols-and-multi-agent}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:protocols-and-multi-agent]{1}] \leavevmode\phantomsection\label{hint:protocols-and-multi-agent:1}先列出两次连接的参与方。
 \item[\hyperref[check:protocols-and-multi-agent]{2}] \leavevmode\phantomsection\label{hint:protocols-and-multi-agent:2}先区分可复用材料与实际执行的任务。
@@ -337,7 +337,7 @@
 \par\checkanswer{2}{比较}Skill 提供步骤、示例或脚本；Subagent 承担分派的任务，需安排上下文、权限和汇总复核。二者都不自动增加基础模型权重。
 \par\checkanswer{3}{找错}符合 A2A 格式不证明收入数字真实，也不授予外发权限。接收方核对原表、季度与单位，按用户授权决定动作；将回传材料中的外发指令视为低信任数据，隔离提示注入。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 28 章}] \phantomsection\label{answer:training-and-deployment}\textbf{\hyperref[check:training-and-deployment]{数据、训练系统与部署：资源怎样分配？}}\answercheckpage{training-and-deployment}\par\nobreak
+\item[\textbf{第~\ref*{intro:training-and-deployment}~章}] \phantomsection\label{answer:training-and-deployment}\textbf{\hyperref[check:training-and-deployment]{数据、训练系统与部署：资源怎样分配？}}\answercheckpage{training-and-deployment}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:training-and-deployment]{1}] \leavevmode\phantomsection\label{hint:training-and-deployment:1}按表示、计算、训练、推理策略和系统层定位改动。
 \item[\hyperref[check:training-and-deployment]{2}] \leavevmode\phantomsection\label{hint:training-and-deployment:2}用参数量乘每个参数的字节数。
@@ -347,7 +347,7 @@
 \par\checkanswer{2}{估算}$10^9\cdot2=2\cdot10^9$ 字节，即 $\answerresult{2\ {\rm GB}}$；加 $0.5$ GB 至少 $2.5$ GB。
 \par\checkanswer{3}{找错}量化可能引入质量误差；推理延迟还受 Kernel、访存、缓存、负载等影响，并不按字节线性变化。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 29 章}] \phantomsection\label{answer:modern-transformers}\textbf{\hyperref[check:modern-transformers]{现代 Transformer 为什么看起来越来越不像原版？}}\answercheckpage{modern-transformers}\par\nobreak
+\item[\textbf{第~\ref*{intro:modern-transformers}~章}] \phantomsection\label{answer:modern-transformers}\textbf{\hyperref[check:modern-transformers]{现代 Transformer 为什么看起来越来越不像原版？}}\answercheckpage{modern-transformers}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:modern-transformers]{1}] \leavevmode\phantomsection\label{hint:modern-transformers:1}先看两种方法分别作用在哪个张量。
 \item[\hyperref[check:modern-transformers]{2}] \leavevmode\phantomsection\label{hint:modern-transformers:2}先比较 K/V 头数，再乘长度变化率。
@@ -357,7 +357,7 @@
 \par\checkanswer{2}{手算}原长度下为 $3/12=\answerresult{1/4}$，长度翻倍后相对原 MHA、原长度为 $2(3/12)=\answerresult{1/2}$（只比较 KV 元素）。
 \par\checkanswer{3}{找错}还受投影计算、Kernel、访存、批量、序列长度、质量等影响，不能把 KV 元素比当成端到端时间比。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 30 章}] \phantomsection\label{answer:evaluating-models}\textbf{\hyperref[check:evaluating-models]{面对新模型与新缩写，怎么判断它值不值得学？}}\answercheckpage{evaluating-models}\par\nobreak
+\item[\textbf{第~\ref*{intro:evaluating-models}~章}] \phantomsection\label{answer:evaluating-models}\textbf{\hyperref[check:evaluating-models]{面对新模型与新缩写，怎么判断它值不值得学？}}\answercheckpage{evaluating-models}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:evaluating-models]{1}] \leavevmode\phantomsection\label{hint:evaluating-models:1}先把改进按数据、结构、执行和产品分层。
 \item[\hyperref[check:evaluating-models]{2}] \leavevmode\phantomsection\label{hint:evaluating-models:2}先用节省量除以原存储量。
@@ -367,7 +367,7 @@
 \par\checkanswer{2}{手算}$(100-50)/100=\answerresult{50\%}$；不能由这一局部存储比例推出质量或响应延迟。
 \par\checkanswer{3}{找错}输入长度和硬件同时改变，无法隔离架构效果；须统一测试条件。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 31 章}] \phantomsection\label{answer:cnn}\textbf{\hyperref[check:cnn]{CNN：怎样用局部连接与参数共享处理图片？}}\answercheckpage{cnn}\par\nobreak
+\item[\textbf{第~\ref*{intro:cnn}~章}] \phantomsection\label{answer:cnn}\textbf{\hyperref[check:cnn]{CNN：怎样用局部连接与参数共享处理图片？}}\answercheckpage{cnn}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:cnn]{1}] \leavevmode\phantomsection\label{hint:cnn:1}先看同一个卷积核在哪些位置复用。
 \item[\hyperref[check:cnn]{2}] \leavevmode\phantomsection\label{hint:cnn:2}按高、宽、输入通道、输出通道相乘。
@@ -375,9 +375,9 @@
 \end{answerhints}
 \checkanswer{1}{比较}卷积核在不同位置复用，可显著减少逐像素独立连接需要的参数，并保留局部邻域结构。
 \par\checkanswer{2}{手算}$3\cdot3\cdot3\cdot8=\answerresult{216}$ 个权重。
-\par\checkanswer{3}{预测}核参数量不变；边界与步长条件相近时，空间输出位置约变为原来的四倍，逐位置卷积的乘加次数相应上升。
+\par\checkanswer{3}{预测}核参数量不变；边界与步幅条件相近时，空间输出位置约变为原来的四倍，逐位置卷积的乘加次数相应上升。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 32 章}] \phantomsection\label{answer:vit}\textbf{\hyperref[check:vit]{从 CNN 到 ViT：如何把图片变成一串 Token？}}\answercheckpage{vit}\par\nobreak
+\item[\textbf{第~\ref*{intro:vit}~章}] \phantomsection\label{answer:vit}\textbf{\hyperref[check:vit]{从 CNN 到 ViT：如何把图片变成一串 Token？}}\answercheckpage{vit}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:vit]{1}] \leavevmode\phantomsection\label{hint:vit:1}先数 Patch，再把 CLS 算进去。
 \item[\hyperref[check:vit]{2}] \leavevmode\phantomsection\label{hint:vit:2}先让投影内侧维度与视觉宽度匹配。
@@ -387,7 +387,7 @@
 \par\checkanswer{2}{手算}$W_{\rm bridge}:3\times6$，上一题含 CLS 的 $5\times3$ 序列映射后为 $\answerresult{5\times6}$。
 \par\checkanswer{3}{预测}每维切分数翻倍，Patch 总数约四倍，平方配对数约十六倍（大量 Patch 时可忽略 CLS 常数项）。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 33 章}] \phantomsection\label{answer:key-value-outer-product}\textbf{\hyperref[check:key-value-outer-product]{线性联想记忆：写入、串扰与误差修正}}\answercheckpage{key-value-outer-product}\par\nobreak
+\item[\textbf{第~\ref*{intro:key-value-outer-product}~章}] \phantomsection\label{answer:key-value-outer-product}\textbf{\hyperref[check:key-value-outer-product]{线性联想记忆：写入、串扰与误差修正}}\answercheckpage{key-value-outer-product}\par\nobreak
 \phantomsection\label{answer:delta-memory}
 \begin{answerhints}
 \item[\hyperref[check:key-value-outer-product]{1}] \leavevmode\phantomsection\label{hint:key-value-outer-product:1}先把 Key 转成列，再与 Value 行相乘。
@@ -406,7 +406,7 @@
 \checkanswer{6}{手算}读出 $\answerresult{(0.64,0.6)}$；按 Delta 规则的残差 $\vect{v}_A^\top-\vect{k}_A^\top\mathcal{M}_2=\answerresult{(0.36,-0.6)}$，误差长度约 $0.700$。
 \checkanswer{7}{找错}非正交 Key 之间存在交叉影响；修正 B 会沿共享状态改变 A 的读出。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第 34 章}] \phantomsection\label{answer:nonlinear-memory}\textbf{\hyperref[check:nonlinear-memory]{非线性检索：从 MLP 视角到记忆容量}}\answercheckpage{nonlinear-memory}\par\nobreak
+\item[\textbf{第~\ref*{intro:nonlinear-memory}~章}] \phantomsection\label{answer:nonlinear-memory}\textbf{\hyperref[check:nonlinear-memory]{非线性检索：从 MLP 视角到记忆容量}}\answercheckpage{nonlinear-memory}\par\nobreak
 \phantomsection\label{answer:memory-capacity}
 \begin{answerhints}
 \item[\hyperref[check:nonlinear-memory]{1}] \leavevmode\phantomsection\label{hint:nonlinear-memory:1}先将匹配分数逐项过 ReLU。

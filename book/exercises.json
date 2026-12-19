@@ -1381,7 +1381,7 @@
     "slug": "cnn",
     "difficulty": "标准",
     "minutes": 20,
-    "question": "\\textbf{【NumPy 从零实现／滑窗干预】}单通道 $X=\\begin{bmatrix}1&2&0\\\\0&1&3\\\\2&1&1\\end{bmatrix}$，核 $K=\\begin{bmatrix}1&0\\\\0&-1\\end{bmatrix}$，步长为 $1$、无填充、无偏置，不翻转核。\n先手算输出第一行，再用循环与 NumPy 实现完整二维互相关，不调用卷积库。\n把输入中心像素增加 $1$，预测输出哪些项会变、各变多少，再运行核对；说明权重共享与局部感受野怎样同时体现。",
+    "question": "\\textbf{【NumPy 从零实现／滑窗干预】}单通道 $X=\\begin{bmatrix}1&2&0\\\\0&1&3\\\\2&1&1\\end{bmatrix}$，核 $K=\\begin{bmatrix}1&0\\\\0&-1\\end{bmatrix}$，步幅为 $1$、无填充、无偏置，不翻转核。\n先手算输出第一行，再用循环与 NumPy 实现完整二维互相关，不调用卷积库。\n把输入中心像素增加 $1$，预测输出哪些项会变、各变多少，再运行核对；说明权重共享与局部感受野怎样同时体现。",
     "solution": "第一行输出为 $(\\answerresult{0},\\answerresult{-1})$，完整输出为 $\\left[\\begin{smallmatrix}0&-1\\\\-1&0\\end{smallmatrix}\\right]$。\\par\\nobreak\n\\begin{verbatim}\nimport numpy as np\ndef correlate(x, kernel):\n    kh, kw = kernel.shape\n    out = np.zeros((x.shape[0]-kh+1, x.shape[1]-kw+1))\n    for i in range(out.shape[0]):\n        for j in range(out.shape[1]):\n            out[i, j] = (x[i:i+kh, j:j+kw]*kernel).sum()\n    return out\nx = np.array([[1., 2., 0.], [0., 1., 3.], [2., 1., 1.]])\nkernel = np.array([[1., 0.], [0., -1.]])\nbefore = correlate(x, kernel)\nchanged = x.copy()\nchanged[1, 1] += 1\ndelta = correlate(changed, kernel) - before\n\\end{verbatim}\n\\textbf{像素影响图：}输出增量为 $\\left[\\begin{smallmatrix}-1&0\\\\0&1\\end{smallmatrix}\\right]$。\n中心像素在左上窗口乘 $-1$、在右下窗口乘 $1$；另外两个窗口对应的核系数为零，故输出不变。\n所有窗口共用四个参数；局部输入位置与核系数共同决定一次干预怎样传到输出。",
     "hint": "用同一张核遍历四个窗口，保留输入与输出坐标的对应。"
   },

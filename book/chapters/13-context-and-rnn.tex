@@ -77,17 +77,13 @@ RNN（循环神经网络）是一种按顺序处理输入的网络：
 同一个更新函数在不同位置重复使用，状态则随输入不断变化。
 \end{idea}
 
-\subsection{怎样把缺少的前文送进当前位置？}
-
-前面已经看到，预测若依赖前文，就要把前文的信息送进输入；
-独立逐行处理的 \conceptlink{mlp}{MLP} 只接收当前位置的 \conceptlink{embedding}{Embedding}。
-RNN 的做法是依次阅读“春天、花、开了”，每次带着上一份状态；
-读到第三个词时，就能利用前两个词留下的信息。
-
 \subsection{用上一时刻的状态处理新输入}
 \phantomsection\label{concept:hidden-state}
 
-RNN 依次进行三个状态更新：
+独立逐行处理的 \conceptlink{mlp}{MLP} 只接收当前位置的 \conceptlink{embedding}{Embedding}。
+RNN 则依次阅读“春天、花、开了”，每次带着上一份状态；
+读到第三个词时，就能利用前两个词留下的信息。
+具体来说，它依次进行三个状态更新：
 \begin{enumerate}
 \item 读第一个 Token，把它的信息写入一份状态（笔记）。
 \item 读第二个 Token，参考第一步的状态，得到\textbf{更新后的}状态。

@@ -322,7 +322,7 @@ Key 在 $n=5$。点积里的相对旋转角是多少个 $\theta$？
 \subsubsection*{第~\ref*{intro:cnn}~章 · CNN：怎样用局部连接与参数共享处理图片？\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:cnn}~页）}}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{C-125.}] \leavevmode\phantomsection\label{exercise:C-125}\label{exercise:convolution-output-shape}\exercisemeta{基础}{3}{\hyperref[hint:convolution-output-shape]{提示} · \hyperref[solution:C-125]{解答第~\pageref*{solution:C-125}~页}}\textbf{【手算】} $4\times4$ 图片上使用 $2\times2$ 卷积核，stride 为 1、padding 为 0，输出图像宽高是多少？如果卷积核只有一个输入通道和一个输出通道，权重有几个？
-\item[\textbf{C-126.}] \leavevmode\phantomsection\label{exercise:C-126}\label{exercise:convolution-shared-kernel}\exercisemeta{标准}{20}{\hyperref[hint:convolution-shared-kernel]{提示} · \hyperref[solution:C-126]{解答第~\pageref*{solution:C-126}~页}}\textbf{【NumPy 从零实现／滑窗干预】}单通道 $X=\begin{bmatrix}1&2&0\\0&1&3\\2&1&1\end{bmatrix}$，核 $K=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$，步长为 $1$、无填充、无偏置，不翻转核。
+\item[\textbf{C-126.}] \leavevmode\phantomsection\label{exercise:C-126}\label{exercise:convolution-shared-kernel}\exercisemeta{标准}{20}{\hyperref[hint:convolution-shared-kernel]{提示} · \hyperref[solution:C-126]{解答第~\pageref*{solution:C-126}~页}}\textbf{【NumPy 从零实现／滑窗干预】}单通道 $X=\begin{bmatrix}1&2&0\\0&1&3\\2&1&1\end{bmatrix}$，核 $K=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$，步幅为 $1$、无填充、无偏置，不翻转核。
 先手算输出第一行，再用循环与 NumPy 实现完整二维互相关，不调用卷积库。
 把输入中心像素增加 $1$，预测输出哪些项会变、各变多少，再运行核对；说明权重共享与局部感受野怎样同时体现。
 \item[\textbf{C-127.}] \leavevmode\phantomsection\label{exercise:C-127}\label{exercise:pooling-detail-loss}\exercisemeta{标准}{5}{\hyperref[hint:pooling-detail-loss]{提示} · \hyperref[solution:C-127]{解答第~\pageref*{solution:C-127}~页}}\textbf{方案：}图像分类时，何时可能使用池化减小空间分辨率？指出它可能丢失的一类细节信息。

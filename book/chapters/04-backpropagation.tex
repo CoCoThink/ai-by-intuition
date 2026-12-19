@@ -213,8 +213,6 @@ L'&=\frac12(5.30-5)^2=0.045.
 但逐一写所有乘法和导数会非常繁琐。
 后面会用\textbf{向量和矩阵}表达同样的计算，而不改变学习机制本身。
 
-% The earlier backpropagation lesson belongs to this same numbered chapter.
-% Keep both complete exercise sets after section 5.5, not before it.
 \chapterchecktasks{backpropagation}{基础与贯通复算}{
 \item \textbf{计算：}设 $h=w_1x,\widehat{y}=w_2h$。当 $x=3,w_2=2$ 时，按链式法则求 $\partial\widehat{y}/\partial w_1$。\chapterinlinehint{沿输出到隐藏层、隐藏层到权重逐段求导。}
 \item \textbf{预测：}在 $h=\relu(z)$ 且 $z=-2$ 时，从输出侧传来的梯度经过这条 ReLU 分支传向 $z$ 后还剩多少？\chapterinlinehint{先看该输入处 ReLU 的局部导数。}
