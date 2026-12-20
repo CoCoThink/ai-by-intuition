@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Existing reproduction, accessibility, figure and release regressions.
+"""Existing reproduction, accessibility and figure regressions.
+
+Workflow wiring and release invariants live in check_workflows.py.
 
 Kept separate from the canonical inventory checks so curriculum changes do not
 remove independent mathematical and publication regression coverage.
@@ -19,45 +21,6 @@ def includes(body, needle, where):
     if needle not in body: fail(f'Missing {needle!r} in {where}')
 
 def validate_existing_regressions(main, sources):
-    # The manual release gate must consume exactly the PDF artifact built here.
-    production = (ROOT / ".github/workflows/build-latex.yml").read_text(encoding="utf8")
-    includes(production, "export BOOK_BUILD_SHA='${{ github.sha }}'", "container source SHA")
-    includes(production, "bash ../scripts/build_book.sh", "shared build entry point")
-    release = (ROOT / ".github/workflows/publish-release.yml").read_text(encoding="utf8")
-    for workflow in (production, release):
-        includes(workflow, "ai-by-intuition-book", "matching build/release artifact")
-        includes(workflow, "AI-by-Intuition-Book.pdf", "matching build/release PDF filename")
-    if 'summary["pages"] == 99' in release or "1,472/1,472" in release:
-        fail("Release gate still hard-codes obsolete PDF statistics")
-    includes(release, 'summary["pages"] == actual_pages', "PDF page and audit reconciliation")
-    includes(release, "failedRules", "PDF/UA-2 release audit enforcement")
-    # Regression gate: each build must check the *last* latexmk log and
-    # extracted full PDF, not merely the presence of source-level labels.
-    includes(production, "python3 scripts/check_latex_references.py --self-test",
-             "reference-gate positive/negative fixture test")
-    includes(production, "python3 scripts/check_chapter_crossrefs.py --self-test",
-             "stale chapter-number regression tests")
-    includes(production, "python3 scripts/check_part_references.py --self-test",
-             "Roman/Chinese/Arabic part-reference regression canaries")
-    includes(production, "python3 scripts/check_part_references.py\n",
-             "mandatory semantic part reference gate")
-
-    includes(production, "python3 scripts/check_chapter_crossrefs.py\n",
-             "mandatory source-order chapter reference check")
-
-    includes(production, "Reject unresolved cross-references in final LaTeX log and PDF",
-             "mandatory final cross-reference gate")
-    includes(production, "--log book/build/main.log",
-             "reference-gate final LaTeX log")
-    includes(production, "--pdf book/build/AI-by-Intuition-Book.pdf",
-             "reference-gate rendered PDF")
-    gate_source = ROOT / "scripts" / "check_latex_references.py"
-    if not gate_source.is_file():
-        fail("Missing final-log/PDF unresolved-reference gate")
-    import ast
-    ast.parse(gate_source.read_text(encoding="utf-8"))
-
-
     notebook = subprocess.run([sys.executable, str(ROOT / 'scripts/check_p2_notebook.py')],
                               cwd=ROOT, capture_output=True, text=True)
     if notebook.returncode:
@@ -392,4 +355,4 @@ def validate_existing_regressions(main, sources):
         encoding="utf-8")
     includes(weight_figure, "coltitle=ink", "figure 10 dark title on light background")
     includes(sources["appendix-a-symbols"], r"\beta=1/\tau", "inverse-temperature definition")
-    print("Existing regressions passed: reproducible examples, proof provenance, directed figures, glossary targets and release gates")
+    print("Existing regressions passed: reproducible examples, proof provenance, directed figures, glossary targets")

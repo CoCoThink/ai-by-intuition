@@ -190,7 +190,6 @@ python3 scripts/validate_mathml_af.py book/build/main.pdf --minimum 1000
 
 - `book/figures/`：TikZ 教学图，每张有语义的图都带 Figure、Caption 与中文替代文字。
 - `book/smoke-tagging.tex`：CI 在整书构建前编译的最小 Tagged PDF 冒烟测试。
-- `book/smoke-mathml*.tex`：仅由手动兼容性工作流使用，复现 LuaMML 的已知限制（见[无障碍验收](#无障碍机器验收与边界)）。
 
 ## 生成文件
 
@@ -239,10 +238,9 @@ python3 scripts/validate_mathml_af.py book/build/main.pdf --minimum 1000
 | 工作流 | 触发 | 作用 |
 |---|---|---|
 | [Build one PDF book](.github/workflows/build-latex.yml) | 改动 `book/`、`scripts/` 或该工作流 | 源码检查 → 最小 Tagged 冒烟测试 → 整书构建 → 成品检查 → MathML、灰度、色觉模拟、veraPDF；成功时上传 `ai-by-intuition-book` 与 `pdfua2-machine-audit` |
-| [Review dated assertions](.github/workflows/check-dated-claims.yml) | 每周一 03:17 UTC，以及改动断言、来源或正文 | 检查断言到期日，并比较 MCP 官方当前修订与书中版本 |
+| [Review dated assertions](.github/workflows/check-dated-claims.yml) | 每周一 03:17 UTC，以及改动断言、来源或正文 | 检查断言到期日，并联网比较 MCP 官方当前修订与书中版本；整书构建只做离线的到期检查 |
 | [Check Markdown links](.github/workflows/check-docs.yml) | 改动 Markdown | 本地链接目标存在、README 含许可声明 |
 | [Real GPT-2 reproducibility experiment](.github/workflows/gpt2-real-experiment.yml) | 手动，或改动该实验 | 下载固定修订的 GPT-2 权重做一次真实推理，结果见[下方记录](#gpt-2-真实权重实验)；不阻断 PDF 构建 |
-| [Diagnose historical LuaMML compatibility](.github/workflows/check-compatibility.yml) | 手动 | 复现原生 `align*` 的 LuaMML 断言失败（见下文限制） |
 | [Publish validated book](.github/workflows/publish-release.yml) | 手动 | 从选定的成功构建创建新 Release，见[正式发布](#正式发布) |
 
 路径过滤决定是否触发整书构建：只改 Markdown 不会编译 PDF。不要把“未触发”说成“已通过”。
@@ -276,7 +274,7 @@ python3 scripts/validate_mathml_af.py book/build/main.pdf --minimum 1000
 
 这些只覆盖机器可验证的规则。项目不安排真实读屏器体验测试，机器通过不代表辅助阅读器中的实际体验已经验证。
 
-**已知限制：**TeX Live 2026 的 LuaMML 处理原生 `amsmath` 的 `align*` 时触发 `luamml-amsmath.lua:63: assertion failed`。正文改用 `aligned` 组合；`book/smoke-mathml*.tex` 由手动兼容工作流复现该问题，升级 LaTeX 或 LuaMML 后重新运行。
+**已知限制：**TeX Live 2026 的 LuaMML 处理原生 `amsmath` 的 `align*` 时触发 `luamml-amsmath.lua:63: assertion failed`。正文改用 `aligned` 组合；整书构建遇到 `align*` 会直接报出该断言，升级 LaTeX 或 LuaMML 后可在最小文档中试用 `align*` 复查。
 
 不要通过移除 `\DocumentMetadata`、关闭标签、删掉替代文字或降低阈值来让 CI 通过。
 
@@ -306,7 +304,7 @@ python3 scripts/print_proof.py book/build/main.pdf --all --scale 1100 --out-dir 
 ## 带日期断言与来源
 
 - 断言清单的唯一来源是 [dated-claims.json](book/dated-claims.json)，附录 G 的表格由 `python3 scripts/check_dated_claims.py --write` 生成。复查周期为“90 天或出现新修订，以先到者为准”。
-- 每周的定时工作流与每次整书构建都会检查到期日期；MCP 官方入口指向新修订时也会失败。处理方式：先重新阅读规范、核对正文示例和请求字段，再更新版本与 `checked_utc`。编译日期、链接可访问或 CI 成功都不能替代内容核验，也不要为了解除门禁直接改日期。
+- 每周的定时工作流与每次整书构建都会检查到期日期；定时工作流还会联网比较 MCP 官方入口，指向新修订时失败。处理方式：先重新阅读规范、核对正文示例和请求字段，再更新版本与 `checked_utc`。编译日期、链接可访问或 CI 成功都不能替代内容核验，也不要为了解除门禁直接改日期。
 - 附录 F 的逐条链接记录在 [source-audit.json](book/source-audit.json)；网页清单 [REFERENCES.md](docs/REFERENCES.md) 与二维码由 `python3 scripts/generate_reference_assets.py` 生成。
 
 ## 复算与题号
