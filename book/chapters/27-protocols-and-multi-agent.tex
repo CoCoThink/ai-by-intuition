@@ -28,7 +28,7 @@
 \end{center}
 角色划分见\href{https://modelcontextprotocol.io/specification/2026-07-28/architecture/index}{MCP 架构规范}。
 
-\subsubsection*{\texorpdfstring{{\symboliconfont ★}}{★} 进阶阅读：最小 MCP 消息}
+\subsubsection*{\texorpdfstring{{\symboliconfont ★}}{★} 进阶阅读：一次工具调用的 MCP 消息长什么样？}
 以下按 MCP 2026-07-28 版展示一次工具调用的 JSON-RPC 消息体。
 新版把版本与能力放进每个请求，移除了 \texttt{initialize} 握手和协议级会话。
 客户端可先用 \texttt{server/discover} 查询支持的版本，再用 \texttt{tools/list} 发现工具；

@@ -427,7 +427,7 @@ x\ \longrightarrow\ \mu=\tfrac13\sum_i x_i
 
 \subsection{\texorpdfstring{{\symboliconfont ★}}{★}选读：回到上下文缺口，去掉 Attention 会怎样？}
 \label{experiment:context-training}
-\subsubsection*{第一级：有无前文读取通路}
+\subsubsection*{\texorpdfstring{第一级：没有前文读取通路，损失停在 $\ln2$}{第一级：没有前文读取通路，损失停在 ln 2}}
 复用第~\ref*{intro:context-gap}~章的两条冲突样本，
 只监督相同位置的“花”，目标依前文分别为“开了／谢了”。
 主线三位置训练用于核对完整计算图；本实验专门检验跨位置信息的作用。

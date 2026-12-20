@@ -18,7 +18,7 @@ $K:T_k\times d_k$，Value 按行排成 $V:T_k\times d_v$。
 \end{equation}
 这与前面 $\softmax(QK^\top)V$ 采用同一个行向量约定。
 
-\subsubsection{两条二维记忆，手算一次}
+\subsubsection{两条二维记忆：ReLU 筛掉负匹配}
 Key 沿用上一章，Value 改为 $(2,1),(0,3)$，查询与两张表为
 \[
 \vect{x}^\top=(1,-1),\quad
@@ -42,7 +42,7 @@ V=\begin{bmatrix}2&1\\0&3\end{bmatrix}.
 \end{example}
 ReLU 是作用于分数，而不是事先作用于 Key 矩阵。
 
-\subsubsection{从二维推广到不同维度}
+\subsubsection{推广到任意维度：形状怎样对齐？}
 $T_k$ 是记忆条数，$d_k$ 是每条 Key 的宽度，$d_v$ 是 Value 的宽度。
 \[
 (1\times d_k)(d_k\times T_k)(T_k\times d_v)=(1\times d_v).
