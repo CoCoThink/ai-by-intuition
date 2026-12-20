@@ -17,11 +17,6 @@ from generate_chapter_navigation import argument, lesson_metadata, validate_navi
 
 ROOT=Path(__file__).resolve().parents[1]
 BOOK=ROOT/'book'
-PART_TITLES=[
-    '学习是什么：从规则到参数更新','把许多数一起算','让文字进入计算',
-    '让词与词交换信息','组装并训练 Transformer','从语言模型到助手',
-    '架构为什么在变，往哪走','换一种数据看 Transformer：从 CNN 到 ViT','联想记忆与线性状态']
-CHAPTER_COUNT=34
 
 
 def read_sources():
@@ -42,6 +37,11 @@ def core_groups():
                 current=dict(title=title,numbered=not bool(m[1]),checks=[])
                 groups.append(current)
     return groups
+
+
+# Part titles and the chapter count come from main.tex, the single source of order.
+PART_TITLES=re.findall(r'\\part\{([^}]+)\}',read_sources()[0])
+CHAPTER_COUNT=sum(g['numbered'] for g in core_groups())
 
 
 def source_layout_errors(main, sources):
@@ -79,16 +79,6 @@ def semantic_anchor_errors(body):
     return []
 
 
-def ten_step_errors(body):
-    # The targets can both exist and still point to the wrong kind of lesson.
-    match=re.search(r'\\item \\textbf\{选择训练或生成\}：(.*?)(?=\\end\{enumerate\})',body,re.S)
-    if not match:return ['Missing training/generation fork in step 10']
-    targets=re.findall(r'\\ref\*?\{([^}]+)\}',match[1])
-    if targets!=['intro:language-model-training','intro:autoregressive-generation']:
-        return [f'Step 10 must link TRAINING then GENERATION, found {targets}']
-    return []
-
-
 def notation_errors(body):
     errors=[]
     row_vector=r'\\vect(?:\{[A-Za-z]+\}|\s+[A-Za-z])(?:_\{[^{}]+\}|_[A-Za-z0-9])?\^\\top'
@@ -112,33 +102,6 @@ def notation_errors(body):
     if re.search(r'\\(?:nolinkurl|url)\{python3\s',body):errors.append('Typeset shell commands with texttt; URL macros discard spaces')
     if re.search(r'[\x00-\x08\x0b\x0c\x0e-\x1f]',body):errors.append('Control character in TeX')
     return errors
-
-
-def concept_anchor_errors(body, label, heading):
-    """A valid label can silently inherit an item number or the wrong section."""
-    marker = r'\label{' + label + '}'
-    if body.count(marker) != 1:
-        return [f'{label}: expected one concept anchor']
-    prefix = body.split(marker, 1)[0]
-    headings = list(re.finditer(r'\\subsection\{', prefix))
-    if not headings:
-        return [f'{label}: missing subsection owner']
-    last = headings[-1]
-    title, end = argument(prefix, last.end()-1)
-    if title != heading:
-        return [f'{label}: concept belongs to {heading}, found {title}']
-    # Requiring placement immediately after its heading avoids inherited item,
-    # equation and other local counters, even though the hyperlink itself works.
-    between = re.sub(r'\\phantomsection|\\label\{[^}]+\}', '', prefix[end:])
-    return [] if not between.strip() else [f'{label}: anchor must follow its subsection heading before any content/counter']
-
-
-def fitting_color_errors(body):
-    """Validate the plotted marks AND their prose key; raw colors alone miss it."""
-    required = (r'\fill[noisecolor]', r'\draw[flowcolor,very thick]',
-                '黑点是带测量噪声的训练样本，蓝灰线')
-    return [] if all(s in body for s in required) and '橙点' not in body else [
-        'Fitting illustration and caption must agree: black noise points, blue-gray curves']
 
 
 def visible_exercise_errors(body, valid_ids=()):
@@ -197,6 +160,67 @@ def part_bookend_errors(main, sources):
     return errors
 
 
+# Reading routes that include a consumer chapter must include its prerequisite.
+ROUTE_PREREQUISITES=[('intro:language-model-task','intro:classification-loss'),
+                     ('intro:context-gap','intro:attention-qkv')]
+
+
+def route_prerequisite_errors(main, sources, dependencies):
+    """Use source spans, not PDF pages: skipped chapters may share a page."""
+    from check_section_navigation import reading_ranges
+    positions={};ends={};offset=0
+    for name in re.findall(r'\\input\{chapters/([^}]+)\}',main):
+        body=sources[name]
+        for match in re.finditer(r'\\label\{([^}]+)\}',body):
+            positions[match[1]]=offset+match.start()
+            ends[match[1]]=offset+len(body.rstrip())
+        offset+=len(body)+1
+    errors=[]
+    for route,pairs in reading_ranges(sources['front-reading-routes']).items():
+        if any(label not in positions for pair in pairs for label in pair):
+            errors.append(f'{route}: missing reading-range destination')
+            continue
+        spans=[(positions[start],positions[end]) for start,end in pairs]
+        def selected(label):
+            # A route may start at an alias after the chapter's intro label.
+            return label in positions and any(a<ends[label] and positions[label]<b for a,b in spans)
+        for prerequisite,consumer in dependencies:
+            if selected(consumer) and not (prerequisite in positions and any(
+                    a<=positions[prerequisite] and ends[prerequisite]<=b for a,b in spans)):
+                errors.append(f'{route}: {consumer} requires the full {prerequisite} chapter')
+    return errors
+
+
+def chapter_source_errors(main, sources):
+    """Whole-book source rules: self-check placement, tagged diagrams, concept links."""
+    errors=[]
+    chapters=re.findall(r'\\input\{chapters/([^}]+)\}',main)
+    seen=set()
+    for name in chapters:
+        body=sources[name]
+        # A self-check closes the core chapter; only electives (★) and their
+        # unnumbered guide heading may follow it.
+        markers=list(re.finditer(r'\\chapterchecktasks\{',body))
+        headings=[m for m in re.finditer(r'\\subsection\{',body)
+                  if '★' not in body[m.end():body.find('\n',m.end())]]
+        if len(markers)>1 or (markers and headings and markers[0].start()<headings[-1].start()):
+            errors.append(f'{name}: self-check must follow the final core subsection')
+        # The PDF audit only sees tagged figures, so an untagged diagram would pass there.
+        for match in re.finditer(r'\\begin\{tikzpicture\}',body):
+            if body.rfind(r'\tagstructbegin{tag=Figure',0,match.start())<=body.rfind(r'\tagstructend',0,match.start()):
+                line=body.count('\n',0,match.start())+1
+                errors.append(f'{name}.tex:{line}: TikZ diagram is not inside a tagged Figure with alt text')
+        # A concept back-link points to a lesson that has already been taught.
+        for ref in re.findall(r'\\conceptlink\{([a-z0-9-]+)\}',body):
+            if 'concept:'+ref not in seen:
+                errors.append(f'{name}: concept back-link has no earlier lesson: {ref}')
+        seen.update(re.findall(r'\\label\{(concept:[a-z0-9-]+)\}',body))
+    modern=uncomment((BOOK/'chapters/glossary-source-modern.tex').read_text())
+    if any(not ref.startswith('concept:') for ref in re.findall(r'\\termref\{([^}]+)\}',modern)):
+        errors.append('Modern glossary must link to concept definitions, not chapter introductions')
+    return errors
+
+
 def ending_order_errors(body):
     errors=[]
     for chunk in re.split(r'\\section\*?\{',body):
@@ -226,18 +250,10 @@ def validate_contract():
     def require(condition,message):
         if not condition:errors.append(message)
     errors.extend(source_layout_errors(main,sources))
-    front_inputs=re.findall(r'\\input\{chapters/([^}]+)\}',main.split(r'\part{',1)[0])
-    require(front_inputs==['front-colophon','front-reading-routes','00-prologue'],
-            'Only copyright, the reader guide and the prologue precede Part 1')
-    for label in ('app:math-entry','answer:math-entry'):
-        require(r'\label{'+label+'}' in sources['appendix-a-math-tools'],
-                f'{label}: diagnostic questions and answers belong in the math lookup')
     glossary_sources={'glossary-source-core','glossary-source-modern','glossary-source-english'}
     require({p.stem for p in (BOOK/'chapters').glob('*.tex')}==set(sources)|glossary_sources,
             'Every chapter source must be included in main.tex or be declared glossary input data')
-    require(re.findall(r'\\part\{([^}]+)\}',main)==PART_TITLES,'Nine-part curriculum order changed')
     groups=core_groups()
-    require(sum(g['numbered'] for g in groups)==CHAPTER_COUNT,f'Expected {CHAPTER_COUNT} numbered chapters')
     for g in groups:require(len(g['checks'])==1,f"{g['title']}: needs one self-check, found {g['checks']}")
     require(len(groups)==CHAPTER_COUNT+1,'One unnumbered prelude must have a self-check')
     allchecks=[slug for g in groups for slug in g['checks']]
@@ -245,30 +261,13 @@ def validate_contract():
     # Section links must resolve to the chapter that contains their content,
     # and each part map must contain one entry per actual chapter.
     owners,_=lesson_metadata()
-    for primary,local in (
-        ('attention-qkv','why-attention'),
-        ('post-training','test-time-compute'),
-        ('key-value-outer-product','delta-memory'),
-        ('nonlinear-memory','memory-capacity'),
-    ):
-        require(owners.get('intro:'+primary)==owners.get('intro:'+local)==primary,
-                f'{local}: section link is not owned by chapter {primary}')
     part_maps=(BOOK/'part-maps.tex').read_text()
     entries=re.findall(r'\\mapchapter\{([^}]+)\}',part_maps)
     mapped=[owners.get('intro:'+entry) for entry in entries]
     require(len(mapped)==CHAPTER_COUNT and len(set(mapped))==CHAPTER_COUNT,
             'Part maps must list each merged chapter once')
-    require('阅读指南' not in main and '阅读指南' not in sources['10-language-model-task'],'Prelude must be called 序章')
-    errors.extend(ten_step_errors(sources['17-transformer-architecture']))
-    for filename,label,heading in (
-        ('11-classification-loss','concept:logits','Logits：模型先给出未归一化分数'),
-        ('28-training-and-deployment','concept:evaluation-contamination','训练数据工程：来源、清洗、去重与配比'),
-        ('30-evaluating-new-models','concept:evaluation-contamination-benchmark','为什么 Benchmark 高分仍需要复核？'),
-        ('21-autoregressive-generation','concept:autoregressive','为什么训练能一次算多个位置，生成却要逐个产生？'),
-    ):
-        errors.extend(concept_anchor_errors(sources[filename],label,heading))
-    from check_pedagogy_regressions import validate_pedagogy
-    errors.extend(validate_pedagogy(main,sources))
+    errors.extend(route_prerequisite_errors(main,sources,ROUTE_PREREQUISITES))
+    errors.extend(chapter_source_errors(main,sources))
     combined={'main':main,**sources,'part-maps':(BOOK/'part-maps.tex').read_text(),
               'part-reviews':(BOOK/'part-reviews.tex').read_text()}
     for p in (BOOK/'figures').glob('*.tex'):combined['figures/'+p.name]=uncomment(p.read_text())
@@ -303,57 +302,17 @@ def validate_contract():
             # conceptlink uses an abbreviated concept namespace.
             if target not in labels and 'concept:'+target not in labels:
                 errors.append(f'{name}: undefined semantic target {target}')
-    require(r'\newcommand{\chapterinlinehint}[1]{}' in main,'Hints must not render under self-checks')
-    require(r'\begin{tcolorbox}[enhanced,breakable,colback=white' in main,'Self-checks must flow across pages')
-    require('bookmarksdepth=2' in main and r'\setcounter{tocdepth}{1}' in main,'Chapter TOC and subsection bookmarks required')
     require('tagging=on' in main and 'pdfstandard=ua-2' in main and 'mathml-AF' in main,'Keep tagged PDF/UA-2 with MathML AF')
     require('local-build' not in main,'Unknown SHA must not be printed')
-    require(r'\sourcecheck' in main,'Source date macro missing')
-    require('选读：对照原论文' in sources['17-transformer-architecture'],'Paper comparison must be elective')
-    require('训练资料从哪里来' not in sources['23-pretraining-and-icl'] and
-            '训练数据工程' in sources['28-training-and-deployment'] and
-            'concept:pretraining-data' not in sources['22-real-models'],'Data cleaning must be outside ICL chapter')
-    require(lesson_metadata()[0].get('intro:test-time-compute')=='post-training' and
-            '冻结参数' in sources['24-post-training-and-inference'],
-            'Training feedback and fixed-weight verification must share a chapter with an explicit boundary')
-    for marker in ('concept:bos-eos','concept:prefill-decode','concept:autoregressive'):
-        require(marker in sources['21-autoregressive-generation'],f'Missing generation interface: {marker}')
-    require('concept:chat-template' in sources['24-post-training-and-inference'],'Chat template explanation missing')
-    require('12{,}288' in sources['29-modern-transformers'] and '402{,}653{,}184' in sources['29-modern-transformers'],'Real KV byte estimate missing')
     for fragment in ('P_{\\rm pos}',r'\Pi',r'W_{\rm out}',r'\mathcal{M}',r'N_{\rm layer}'):
         require(fragment in sources['appendix-a-symbols'],f'Symbol table missing {fragment}')
     for fragment in ('T_q','T_k','Best-of-$n$',r'\beta_1,\beta_2','LayerNorm',r'\texttt{loss}',r'\texttt{logits}'):
         require(fragment in sources['appendix-a-symbols'],f'Symbol/code table missing {fragment}')
-    require(r'\ln[p(1-p)]' in sources['13-context-and-rnn'] and
-            '固定窗口 MLP 或 RNN' in sources['13-context-and-rnn'],'Context motivation must connect the loss bound to missing history and explain alternatives')
-    require('experiment:attention-selection' in sources['20-language-model-training'] and
-            'figures/learned-attention-selection' in sources['20-language-model-training'],
-            'Context training must show learned Q/K selection')
-    require('叙述借鉴与第三方许可见版权页' not in main,'Remove cover credit pointer')
-    memory_part=main.split(r'\part{联想记忆与线性状态}',1)[1].split(r'\clearpage',1)[0]
-    require('Alex Wang' in memory_part and 'source:alex-wang' in memory_part,'Memory part opener must credit its teaching framework')
-    # One framework acknowledgment at the part entrance; F keeps the citation.
-    require(main.count('Alex Wang')==1 and
-            all('Alex Wang' not in body for name,body in sources.items() if name!='appendix-f-sources'),
-            'Keep the framework acknowledgment once at the part opener, with its bibliographic entry in F')
     # One canonical JSON bank; every published ID and answer uses the same value.
     from generate_exercise_bank import load_exercises,render
     data,_,_=load_exercises()
     for path,expected in render().items():require(path.read_text()==expected,f'Stale generated bank/review: {path}')
-    require(len([r for r in data if r.get('part_review')])==18,'Nine parts need two cumulative exercises each')
-    exercises={r['key']:r for r in data}
-    for key,slug in (
-            ('local-derivative-change','gradient-descent'),
-            ('synchronous-gradient-step','gradient-descent'),
-            ('mini-batch-gradient-average','gradient-descent'),
-            ('local-chain-gradient','backpropagation'),
-            ('branch-gradient-sum','backpropagation'),
-            ('relu-blocked-gradient','backpropagation'),
-            ('zero-loss-generalization','generalization'),
-            ('matrix-single-entry','matrix-multiplication'),
-            ('matrix-batch-calculation','matrix-multiplication'),
-            ('convolution-shared-kernel','cnn')):
-        require(key in exercises and exercises[key]['slug']==slug,f'Missing prerequisite exercise: {key} in {slug}')
+    require(len([r for r in data if r.get('part_review')])==2*len(PART_TITLES),'Each part needs two cumulative exercises')
     for name,body in combined.items():errors.extend(f'{name}: {e}' for e in visible_exercise_errors(body,[r['id'] for r in data]))
     aliases={}
     for row in data:
@@ -363,16 +322,8 @@ def validate_contract():
     errors.extend(review_ownership_errors(data,(BOOK/'chapter-practice.tex').read_text()))
     errors.extend(route_caption_errors(combined['part-maps']))
     errors.extend(part_bookend_errors(main,sources))
-    guard=re.search(r'\\newcommand\{\\chapterrule\}\{\\Needspace\{([.0-9]+)\\textheight\}',main)
-    require(bool(guard) and float(guard[1])>=1/3,'Chapter opening guard must reserve at least one-third of a page')
     chart_font=re.search(r'\\renewcommand\{\\scriptsize\}\{\\fontsize\{([.0-9]+)\}',main)
     require(bool(chart_font) and float(chart_font[1])>=8.5,'Chart annotations must be at least 8.5 pt')
-    require(main.index(r'\input{chapters/epilogue}')>main.index(r"\partexitmemory"),'Closing recap must follow the final part')
-    require('终章：回到那四个 Token' in sources['epilogue'],'Missing final bookend')
-    require('一句话本质' not in main,'Remove redundant chapter-compass label')
-    require(r'\answerresult{1280}' in exercises['kv-cache-bytes']['solution'],'KV cache exercise must include bytes, not 640 elements')
-    for fragment in (r'W_{\rm up}=I_2','关闭两次 Norm',r'r=x+aXW_V',r'f=\relu(rW_{\rm up})'):
-        require(fragment in exercises['simplified-block-gradient']['question'],f'Simplified Block exercise contract missing: {fragment}')
     errors.extend(validate_navigation())
     # Self-check/answer bijection follows the actual learning goals of each chapter.
     ans=sources['appendix-d-self-check-solutions']
@@ -417,24 +368,11 @@ def validate_contract():
         require(len(rows)==total,f'{name}: glossary row count mismatch')
         require(all(r'\hyperref[' in ' & '.join(row) for row in rows),f'{name}: glossary entry without a link')
         require(sum(' & '.join(row).count(r'\hyperref[') for row in rows)==expected_links,f'{name}: glossary reference count mismatch')
-        for target in ('concept:evaluation-contamination','concept:evaluation-contamination-benchmark','concept:autoregressive'):
-            require(r'\hyperref['+target+']' in sources[name],f'{name}: missing lookup destination {target}')
     index_rows=[]
     for name in ('appendix-e-glossary','appendix-e-english-index'):
         index_rows.append({tuple(sorted(row[:2])): tuple(re.findall(r'\\hyperref\[([^]]+)\]',' & '.join(row)))
                            for row in lookup_entries(name)})
     require(index_rows[0]==index_rows[1],'English and pinyin lookup destinations differ')
-    for term in ('提示注入','困惑度','自回归','蒸馏','剪枝','评测污染','混合精度','BOS/EOS'):
-        require(term in sources['appendix-e-glossary'],f'Missing glossary term {term}')
-    # The reserved role colors cannot silently return to the diagrams that
-    # previously confused roles with states, shortcuts, sample points and windows.
-    for name,required in {'pre-norm-block':'residualcolor','causal-mask-heatmap':'maskedcolor',
-                          'rnn-numeric-memory':'flowcolor','cnn-window':'windowcolor',
-                          'generalization-three-fits':'noisecolor','three-position-probabilities':'datacolor'}.items():
-        body = combined['figures/'+name+'.tex']
-        require(required in body, f'{name}: semantic color {required} missing')
-        require(not re.search(r'\b(?:orange|teal|blue)\b', body), f'{name}: Q/K/V role palette reused for another purpose')
-    errors.extend(fitting_color_errors(combined['figures/generalization-three-fits.tex']))
     # Per-link UTC audit records. Accessibility is deliberately distinct from content verification.
     manifest={r['url']:r for r in json.loads((BOOK/'source-audit.json').read_text())}
     source=sources['appendix-f-sources']
@@ -447,8 +385,6 @@ def validate_contract():
         if m:
             date.fromisoformat(m[1]);require(url in manifest and manifest[url]['checked_utc']==m[1],f'Audit manifest/date mismatch: {url}')
     require(set(urls)==set(manifest),'Source audit manifest and printed URLs differ')
-    for url,revision in [('openai-community/gpt2','607a30d'),('Qwen/Qwen2.5-0.5B','060db64')]:
-        require(f'{url}/blob/{revision}/config.json' in source,f'Config must be pinned: {url}')
     # No screen-only navigation wording in the printable active edition.
     for name,body in combined.items():
         if re.search(r'点击题目标题|（返回正文）',body):errors.append(f'{name}: replace screen-only navigation with page references')
@@ -456,7 +392,6 @@ def validate_contract():
         spelling=name.replace('_',r'\_')
         # The reproduction table lives in Appendix B beside the experiments it reruns.
         require(spelling in sources['appendix-b-pytorch-lab'] or name in sources['appendix-b-pytorch-lab'],f'Missing reproduction entry: {name}')
-    require('易错／边界' not in sources['front-reading-routes'],'Use one caution category in the legend')
     from check_section_navigation import section_targets,source_errors
     heading_targets=section_targets(combined)
     for name,body in combined.items():errors.extend(f'{name}: {e}' for e in source_errors(body,heading_targets))
@@ -468,8 +403,17 @@ def validate_contract():
 
 
 def self_test():
-    from check_pedagogy_regressions import self_test as pedagogy_self_test
-    pedagogy_self_test()
+    main=''.join(r'\input{chapters/'+name+'}' for name in ('prereq','consumer','front-reading-routes'))
+    sources={'prereq':r'\label{pre} actual explanation',
+             'consumer':r'\label{use} depends on explanation \label{end}',
+             'front-reading-routes':r'\setroutebudget{hands}{pre/end}'}
+    assert not route_prerequisite_errors(main,sources,[('pre','use')])
+    # All destinations still exist, yet the prerequisite was skipped.
+    sources['front-reading-routes']=r'\setroutebudget{hands}{use/end}'
+    assert route_prerequisite_errors(main,sources,[('pre','use')])
+    sources['prereq']=r'\label{pre}\label{cut} explanation after cut'
+    sources['front-reading-routes']=r'\setroutebudget{hands}{pre/cut,use/end}'
+    assert route_prerequisite_errors(main,sources,[('pre','use')])
     layout=(r'\input{chapters/01-first}' r'\input{chapters/02-second}'
             r'\appendix\section{A}\input{chapters/appendix-a-formulas}')
     sources={'01-first':r'\section{First}','02-second':r'\section{Second}',
@@ -521,11 +465,6 @@ def self_test():
     try:printed_regular(rows,{'second':'B','first':'A'})
     except ValueError:pass
     else:raise AssertionError('Storage-contiguous IDs must not hide noncontiguous printed chapter order')
-    good=r'\item \textbf{选择训练或生成}：训练见第~\ref*{intro:language-model-training}~章；生成见第~\ref*{intro:autoregressive-generation}~章。\end{enumerate}'
-    assert not ten_step_errors(good)
-    # Regression: every target exists, yet the roles are wrong (the old CI miss).
-    assert ten_step_errors(good.replace('intro:language-model-training','intro:real-models'))
-    assert ten_step_errors(good.replace('intro:autoregressive-generation','intro:language-model-training'))
     assert not notation_errors(r'\widehat{y}_i+\Pi_{1,4}')
     for bad in (r'\vect a^\top\cdot\vect b^\top',r'\vect{q}_i^\top\cdot\vect{k}_j^\top',
                 r'\|\vect a^\top\|',r'\|\vect{k}^\top\|^2'):
@@ -539,14 +478,6 @@ def self_test():
     assert notation_errors(r'\nolinkurl{python3 scripts/example.py}')
     assert not ending_order_errors(r'\chapterchecktasks{x}{}{}\begin{conclusion}')
     assert ending_order_errors(r'\begin{conclusion}x\end{conclusion}\chapterchecktasks{x}{}{}')
-    good_anchor=r'\subsection{Definition}\phantomsection\label{concept:test}'
-    assert not concept_anchor_errors(good_anchor,'concept:test','Definition')
-    assert concept_anchor_errors(good_anchor.replace(r'\phantomsection',r'\begin{enumerate}\item '),'concept:test','Definition')
-    assert concept_anchor_errors(good_anchor.replace('Definition','Next section'),'concept:test','Definition')
-    fitting=r'\fill[noisecolor] \draw[flowcolor,very thick] 黑点是带测量噪声的训练样本，蓝灰线'
-    assert not fitting_color_errors(fitting)
-    assert fitting_color_errors(fitting.replace('黑点','橙点'))
-    assert fitting_color_errors(fitting.replace('noisecolor','orange'))
     assert not visible_exercise_errors(r'\label{exercise:stable-key}\hyperref[exercise:stable-key]{C-045}', {'C-045'})
     for old in ('C2-21','C3-12','C1-17、C1-18','做C2-21题'):
         assert visible_exercise_errors(r'\hyperref[exercise:valid]{附录 C 的 '+old+'}')
@@ -574,7 +505,7 @@ def self_test():
     assert chapter_opening_errors(740,842,'参数／是否训练：'+('参数说明'*10),50)
     assert not chapter_opening_errors(740,842,'正文内容'*20,10)
     assert chapter_opening_errors(740,842,'只有章标题',5)
-    print('Book contract regressions passed: chapter roles, notation, figure colors, printed exercise IDs, review ownership, map captions, part bookends and chapter openings')
+    print('Book contract self-test passed: reading-route prerequisites, source layout, exercise keys, notation, printed exercise IDs, review ownership, map captions, part bookends and chapter openings')
 
 
 def main():

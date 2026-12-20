@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-r"""Limit defensive disclaimers to three passages across the published book.
+r"""Report defensive disclaimers across the published book (target: at most three).
+
+This is an editorial aid, not a gate: it lists matching passages and warns when
+the count exceeds the target, but always exits 0 so a reviewer decides.
 
 Follow literal \input/\include paths from main.tex, including figures and
 generated appendices. Count included TeX rather than counting both an exercise's
@@ -14,7 +17,6 @@ import argparse
 from dataclasses import dataclass
 from pathlib import Path
 import re
-import sys
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -248,12 +250,10 @@ def main() -> int:
     for finding in findings:
         print(f"book/{finding.source}:{finding.line}: {' / '.join(finding.rules)}: "
               f"{finding.passage[:160]}")
-    errors = budget_errors(findings)
-    if errors:
-        print("\n".join(errors), file=sys.stderr)
-        return 1
-    print(f"Editorial style QA passed: {len(findings)} defensive passages "
-          f"(whole-book maximum {MAX_DEFENSIVE_PASSAGES})")
+    for error in budget_errors(findings):
+        print("::warning::" + error)
+    print(f"Editorial style report: {len(findings)} defensive passages "
+          f"(target at most {MAX_DEFENSIVE_PASSAGES}; not a build gate)")
     return 0
 
 

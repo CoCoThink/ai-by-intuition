@@ -25,9 +25,11 @@
 
 阅读路线的页数预算由 [front-reading-routes.tex](book/chapters/front-reading-routes.tex) 中 `\setroutebudget` 指定的起止标签自动统计，同页去重。调整阅读范围时同步附录 A 的路线细目与这些标签；成品导航检查会核对实际目标页、表中预算及按每次 5 页计算的排期示例，不手填旧版页数。
 
-契约检查同时调用 [check_pedagogy_regressions.py](scripts/check_pedagogy_regressions.py)，检查已登记的路线前置依赖、具体例子与通用公式的顺序，并从正文矩阵复算位置交换和缩放示例。反例自测会跳过前置章、颠倒步骤或篡改展示数值，确认检查确实会失败；这些回归不能代替对全文逻辑的人工评审。
+检查分三类，各有一个入口：[check_book_contract.py](scripts/check_book_contract.py) 管源码结构（章节文件、标签与引用、题号与答案对应、记号、阅读路线前置章、来源日期）；[check_teaching_claims.py](scripts/check_teaching_claims.py) 管正文印出的数字（从规范参数复算，并运行附录 B 列出的独立复算脚本）；[validate_book.py](scripts/validate_book.py) `--pdf` 与 [check_section_navigation.py](scripts/check_section_navigation.py) 管成品（结构标签、表头、图与图题同页、书签、自测链接、页面密度、章首位置、目录页码）。`validate_book.py` 不带参数时运行源码契约。
 
-源码卫生检查同时调用 [check_editorial_style.py](scripts/check_editorial_style.py)，从整书入口递归扫描实际引入的正文、图注、题解与术语附录，按句计数，多条规则命中同一句只计一处。生成文件与其 JSON／术语来源不重复计数，注释、代码和不印出的提示不计入。自测覆盖同义表达、LaTeX 强调与换行、必要条件的误报，以及全书三处通过、四处失败的边界；也可单独运行 `python3 scripts/check_editorial_style.py --self-test` 查看命中位置。
+检查只写对全书适用的通用规则。不要为某一句话、某一个文本框或某一张图的位置与几何写定点断言：这类断言会把正文冻结住，改写一句就要同步改检查。单次排版问题在源码中修正后，靠渲染相关页目视确认。
+
+[check_editorial_style.py](scripts/check_editorial_style.py) 统计整书实际引入的正文、图注、题解与术语附录中的防御性表述，按句计数；源码卫生检查顺带输出结果。它只报告、不阻断构建：超过三处时给出警告和位置，由作者判断。单独运行 `python3 scripts/check_editorial_style.py` 可查看全部命中位置。
 
 前置顺序为封面（底部合并版权信息）、两页以内目录、一页“写给谁，怎么读”、序章和第一部分。五题数学自检与答案在附录 A 的数学速查中；详细路线和图例在同附录的路线细目中。编号、行列与代码下标的约定在首次使用时引入。
 
@@ -94,7 +96,7 @@ python3 scripts/validate_mathml_af.py book/build/main.pdf --minimum 1000
 
 只改 Markdown 时运行 `python3 scripts/check_markdown_links.py` 和 `git diff --check` 即可；改工作流时另运行 `python3 scripts/check_workflows.py`。
 
-不要提交 `book/build/`、编译 PDF、日志或 LaTeX 中间文件。不要为了通过 CI 关闭 `\DocumentMetadata`、结构标签或 MathML-AF，也不要降低检查阈值；能稳定识别的新错误，应补一条回归检查。
+不要提交 `book/build/`、编译 PDF、日志或 LaTeX 中间文件。不要为了通过 CI 关闭 `\DocumentMetadata`、结构标签或 MathML-AF，也不要降低检查阈值。新增检查只针对会在多处反复出现的一类错误，并写成通用规则。
 
 ## 源码导览
 
@@ -341,7 +343,7 @@ C 题和 R 题各按印刷顺序连续编号，由 `generate_exercise_bank.py` �
 - 原文、算出的结果和期望结果，最好附上输入数据或复算步骤；
 - 图形问题附截图。
 
-发现的问题直接在源码中修正，并由 CI 回归检查防止再次出现；需要保留读者提醒时，在本节登记。
+发现的问题直接在源码中修正；同类错误可能在多处出现时，再补一条通用检查。需要保留读者提醒时，在本节登记。
 
 提交 PR 时说明改善了哪一种初学者困惑，附上手算核对步骤，并确认相关检查通过。
 

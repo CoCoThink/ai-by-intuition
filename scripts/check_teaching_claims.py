@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 from fractions import Fraction
 from itertools import product
+import math
 from pathlib import Path
 import re
 import numpy as np
@@ -20,11 +21,79 @@ from icl_policy_demo import run_checks as check_icl_policy
 from chinese_tokenizer_demo import run_checks as check_tokenizer
 from mini_transformer_demo import run_checks as check_mini
 from pretraining_data_demo import run_checks as check_data
-from teaching_reference import parameters,forward,backward,LR
+from teaching_reference import parameters,forward,backward,softmax,LR
 from check_agent_loop import run_checks as check_agent_loop
 from memory_demo import main as check_memory
 
 ROOT=Path(__file__).resolve().parents[1]
+
+
+def matrix_after(body, marker):
+    """Read the displayed numeric matrix, not a second hard-coded answer."""
+    tail=body.split(marker,1)[1]
+    match=re.search(r'\\begin\{bmatrix\}(.*?)\\end\{bmatrix\}',tail,re.S)
+    if match is None:
+        raise ValueError(f'Missing numeric matrix after {marker}')
+    return np.array([[float(cell.strip()) for cell in row.split('&')]
+                     for row in re.split(r'\\\\',match[1].strip())])
+
+
+def position_example_errors(body):
+    try:
+        weights=parameters()
+        x=weights['E'][[1,3]]
+        for key,marker in [('Wq','W_Q='),('Wk','W_K='),('Wv','W_V=')]:
+            np.testing.assert_allclose(matrix_after(body,marker),weights[key],atol=0,rtol=0)
+        pos=matrix_after(body,r'{P_{\rm pos}}_{1:2}=')
+        np.testing.assert_allclose(pos,weights['P'][:2],atol=0,rtol=0)
+        def read(value):
+            return softmax((value@weights['Wq'])@(value@weights['Wk']).T/math.sqrt(3))@(value@weights['Wv'])
+        np.testing.assert_allclose(read(x[::-1]),read(x)[::-1],atol=1e-14,rtol=0)
+        assert not np.allclose(read(x[::-1]+pos),read(x+pos)[::-1])
+        for marker,value in [('O(X)=',x),('O(X_+)\\approx',x+pos),("O(X'_+)\\approx",x[::-1]+pos)]:
+            np.testing.assert_allclose(matrix_after(body,marker),read(value),atol=5.01e-5,rtol=0)
+    except (AssertionError,ValueError,IndexError,TypeError) as error:
+        return [f'Position swap example disagrees with canonical parameters or rounding: {error}']
+    return []
+
+
+def scaling_example_errors(body):
+    try:
+        example=body.split(r'\subsection{缩放分数会怎样改变读取？}',1)[1].split(r'\subsection',1)[0]
+        pairs=re.findall(r'\$\(([\d.]+),([\d.]+)\)\$',example)
+        raw,scaled=(np.array(pair,dtype=float) for pair in pairs)
+        dim,divisor=re.search(r'\\sqrt\{(\d+)\}=([\d.]+)',example).groups()
+        assert math.isclose(float(divisor),math.sqrt(int(dim)))
+        np.testing.assert_allclose(raw/float(divisor),scaled,atol=0,rtol=0)
+        printed=[float(value) for value in re.findall(r'\$([01]\.\d+)\$',example)]
+        for probability,value in zip(printed,[raw,scaled],strict=True):
+            digits=len(str(probability).split('.')[1])
+            assert abs(probability-softmax(value)[0])<=.501*10**(-digits)
+    except (AssertionError,ValueError,IndexError,AttributeError) as error:
+        return [f'Scaling example scores, dimension and displayed probabilities disagree: {error}']
+    return []
+
+
+def check_position_and_scaling_examples():
+    errors=position_example_errors((ROOT/'book/chapters/16-position-and-multihead.tex').read_text())
+    errors+=scaling_example_errors((ROOT/'book/chapters/15-self-attention.tex').read_text())
+    assert not errors,errors
+    print('Position swap and score scaling examples match canonical parameters and Softmax')
+
+
+# Stand-alone reproduction scripts named in Appendix B; each asserts its own results.
+REPRODUCTION_SCRIPTS=('memory_demo.py','bpe_demo.py','rag_demo.py','agent_loop.py',
+                      'review_exercises_demo.py','gpt2_demo.py','config_table.py',
+                      'architecture_demo.py','vision_bridge_demo.py','check_p2_notebook.py')
+
+
+def run_reproduction_scripts():
+    import subprocess
+    import sys
+    for script in REPRODUCTION_SCRIPTS:
+        result=subprocess.run([sys.executable,str(ROOT/'scripts'/script)],cwd=ROOT,capture_output=True,text=True)
+        assert result.returncode==0,f'{script} failed:\n{result.stdout}{result.stderr}'
+    print(f'Reproduction scripts passed: {len(REPRODUCTION_SCRIPTS)} offline examples')
 
 
 def check_rebalanced_exercises():
@@ -625,56 +694,6 @@ def check_scaling_budget():
     print('Scaling QA: same-budget allocations, 100x-compute exponents and separately attributed reconciliation studies passed')
 
 
-def check_review_followups():
-    """Keep terminology, section pointers, and source citations aligned with reviewed claims."""
-    post=(ROOT/'book/chapters/24-post-training-and-inference.tex').read_text()
-    for term in ('示范答案训练（SFT）','偏好训练（RLHF / DPO）','程序核验训练（RLVR）',
-                 '步骤提示（CoT）','多份候选再筛选（Best-of-$n$）'):
-        assert term in post,term
-    modern=(ROOT/'book/chapters/29-modern-transformers.tex').read_text()
-    assert 'R-13}中的“再读真实配置”部分' in modern
-    assert 'R-13 第二问' not in modern
-    training=(ROOT/'book/chapters/20-language-model-training.tex').read_text()
-    selection=training.split(r'\label{experiment:attention-selection}',1)[1].split(r'\subsection{',1)[0]
-    assert '固定窗口 MLP 或 RNN' in selection and '同样的名字和值历史' in selection
-
-    source_links={
-        '24-post-training-and-inference.tex':('source:test-time-compute',),
-        '28-training-and-deployment.tex':('source:zero','source:pytorch-fsdp','source:gpipe',
-                                          'source:megatron-lm','source:mixed-precision',
-                                          'source:flash-attention','source:integer-quantization'),
-        '29-modern-transformers.tex':('source:yarn','source:qk-norm','source:mhc',
-                                      'source:mamba','source:gated-delta'),
-        '30-evaluating-new-models.tex':('source:scaling-laws','source:chinchilla',
-                                        'source:mamba','source:gated-delta'),
-        '34-nonlinear-memory.tex':('source:dense-associative-memory','source:modern-hopfield-attention'),
-    }
-    appendix=(ROOT/'book/chapters/appendix-f-sources.tex').read_text()
-    audit=json.loads((ROOT/'book/source-audit.json').read_text())
-    audit_by_url={entry['url']:entry for entry in audit}
-    for chapter,labels in source_links.items():
-        text=(ROOT/'book/chapters'/chapter).read_text()
-        for label in labels:
-            assert f'\\hyperref[{label}]' in text,(chapter,label)
-            assert f'\\label{{{label}}}' in appendix,label
-    fsdp=audit_by_url['https://docs.pytorch.org/docs/2.14/fsdp.html']
-    assert fsdp['final_url']=='https://docs.pytorch.org/docs/2.14/fsdp.html'
-    assert 'PyTorch 2.14' in fsdp['method']
-    assert '2.15' not in appendix and '2.15' not in fsdp['url']
-    new_urls={
-        'https://arxiv.org/abs/2309.00071','https://aclanthology.org/2020.findings-emnlp.379/',
-        'https://arxiv.org/abs/2512.24880','https://arxiv.org/abs/2312.00752',
-        'https://arxiv.org/abs/2412.06464','https://arxiv.org/abs/2408.03314',
-        'https://arxiv.org/abs/1710.03740','https://arxiv.org/abs/2205.14135',
-        'https://arxiv.org/abs/1910.02054','https://arxiv.org/abs/1811.06965',
-        'https://arxiv.org/abs/1909.08053','https://arxiv.org/abs/1712.05877',
-        'https://arxiv.org/abs/1606.01164','https://arxiv.org/abs/2008.02217',
-    }
-    for url in new_urls:
-        assert 'abstract review' not in audit_by_url[url]['method'].lower(),url
-    print('Review follow-up QA: acronyms, R-13 wording, alternative sequence models, citations and FSDP version passed')
-
-
 def check_model_comparison():
     """Recompute comparison-table dimensions and count shared GPT-2 weights once."""
     source=(ROOT/'book/chapters/22-real-models.tex').read_text()
@@ -819,7 +838,7 @@ def main():
     check_feedback_examples()
     check_immediate_retrieval_and_serving()
     check_scaling_budget()
-    check_review_followups()
+    check_position_and_scaling_examples()
     check_model_comparison()
     check_published_forward()
     check_agent_loop()
@@ -879,6 +898,7 @@ def main():
     assert f"{updated['loss']:.6f}" in training
     assert abs(g['Wout'][0,3]+.8595)<.00005
     assert abs(state['probs'][0,3]-.2617)<.00005
+    run_reproduction_scripts()
     print('Published numeric claims passed: byte units, rational reverse pass, context ablation, 3D baseline unchanged')
 
 

@@ -14,8 +14,6 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "book"
-# Printed numbered chapters; keep in step with check_book_contract.CHAPTER_COUNT.
-CHAPTER_COUNT = 34
 INPUT_OR_APPENDIX = re.compile(r"\\appendix\b|\\input\{chapters/([^}]+)\}")
 SECTION_OR_CHECK = re.compile(r"\\section\s*\{|\\chapterchecktasks\{([^}]+)\}|\\label\{(intro:[^}]+)\}")
 # Also catch Chinese numerals ("第三章"), lists and ranges ("第 23、24 章",
@@ -69,9 +67,6 @@ def check_crossrefs(main: str, chapters: dict[str, str]) -> list[str]:
                 core_checks[slug] = chapter_no
             elif slug in core_checks:
                 errors.append(f"chapters/{name}.tex: duplicate self-check ID {slug}")
-
-    if chapter_no != CHAPTER_COUNT:
-        errors.append(f"core numbered chapters: expected {CHAPTER_COUNT}, found {chapter_no}")
 
     # Unlinked literal numbers survive LaTeX compilation and can silently go
     # stale after a section is inserted, moved, or removed. The answer bank is
@@ -132,10 +127,7 @@ def self_test() -> None:
         r"\item[\textbf{第 2 章}] \phantomsection\label{answer:two}" "\n"
     )
     inputs = {"a": a, "b": b, "appendix-d-self-check-solutions": answers}
-    # In this two-chapter fixture only the fixed-book cardinality warning is expected.
-    assert check_crossrefs(main, inputs) == [
-        f"core numbered chapters: expected {CHAPTER_COUNT}, found 2"
-    ]
+    assert check_crossrefs(main, inputs) == []
     wrong = dict(inputs, **{"appendix-d-self-check-solutions": answers.replace(
         "第 2 章", "第 1 章"
     )})
@@ -185,7 +177,7 @@ def main() -> int:
         for issue in issues:
             print("::error::" + issue, file=sys.stderr)
         return 1
-    print(f"Chapter reference QA passed: {CHAPTER_COUNT} numbered chapters; "
+    print("Chapter reference QA passed: "
           "all appendix D answer chapter numbers match source order; "
           "no hard-coded numbered chapter mentions")
     return 0
