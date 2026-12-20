@@ -180,6 +180,10 @@ def route_prerequisite_errors(main, sources, dependencies):
         if any(label not in positions for pair in pairs for label in pair):
             errors.append(f'{route}: missing reading-range destination')
             continue
+        # The printed page budget counts start..end; a reversed pair counts nothing.
+        if any(positions[start]>positions[end] for start,end in pairs):
+            errors.append(f'{route}: reading range ends before it starts')
+            continue
         spans=[(positions[start],positions[end]) for start,end in pairs]
         def selected(label):
             # A route may start at an alias after the chapter's intro label.
@@ -414,6 +418,8 @@ def self_test():
     sources['prereq']=r'\label{pre}\label{cut} explanation after cut'
     sources['front-reading-routes']=r'\setroutebudget{hands}{pre/cut,use/end}'
     assert route_prerequisite_errors(main,sources,[('pre','use')])
+    sources['front-reading-routes']=r'\setroutebudget{hands}{end/pre}'
+    assert route_prerequisite_errors(main,sources,[])==['hands: reading range ends before it starts']
     layout=(r'\input{chapters/01-first}' r'\input{chapters/02-second}'
             r'\appendix\section{A}\input{chapters/appendix-a-formulas}')
     sources={'01-first':r'\section{First}','02-second':r'\section{Second}',

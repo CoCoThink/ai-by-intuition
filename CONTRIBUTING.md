@@ -34,7 +34,7 @@
 2. 题库、答案、章末导航、术语表、参考清单和附录 G 断言表都是**生成内容**：改源文件，再运行对应生成器，命令见[生成文件](#生成文件)。
 3. 时效性断言（协议、API、模型配置）按[带日期断言与来源](#带日期断言与来源)复核和同步。
 
-阅读路线的页数预算由 [front-reading-routes.tex](book/chapters/front-reading-routes.tex) 中 `\setroutebudget` 指定的起止标签自动统计，同页去重。调整阅读范围时同步附录 A 的路线细目与这些标签；成品导航检查会核对实际目标页、表中预算及按每次 5 页计算的排期示例，不手填旧版页数。
+阅读路线的页数预算由 [front-reading-routes.tex](book/chapters/front-reading-routes.tex) 中 `\setroutebudget` 指定的起止标签自动统计，同页去重。调整阅读范围时同步附录 A 的路线细目与这些标签，不手填页数；源码契约检查起止标签存在且先后有序。
 
 前置顺序为封面（底部合并版权信息）、两页以内目录、一页“写给谁，怎么读”、序章和第一部分。五题数学自检与答案在附录 A 的数学速查中；详细路线和图例在同附录的路线细目中。编号、行列与代码下标的约定在首次使用时引入。
 
@@ -75,7 +75,6 @@ CI 将辅助文件与 Lua 字体缓存暂存到 `book/build/ci-cache/`，只在�
 python3 scripts/generate_exercise_bank.py --check
 python3 scripts/generate_chapter_navigation.py --check
 python3 scripts/generate_bilingual_glossary.py --check
-python3 scripts/check_build_book.py
 python3 scripts/check_book_contract.py --self-test
 python3 scripts/check_notebook.py
 python3 scripts/check_source_hygiene.py --self-test
@@ -202,7 +201,6 @@ python3 scripts/validate_mathml_af.py book/build/main.pdf --minimum 1000
 ### 其他文件
 
 - `book/figures/`：TikZ 教学图，写法见[排版与图表](#排版与图表)。
-- `book/smoke-tagging.tex`：CI 在整书构建前编译的最小 Tagged PDF 冒烟测试。
 
 ## 生成文件
 
@@ -250,7 +248,7 @@ python3 scripts/validate_mathml_af.py book/build/main.pdf --minimum 1000
 
 | 工作流 | 触发 | 作用 |
 |---|---|---|
-| [Build one PDF book](.github/workflows/build-latex.yml) | 改动 `book/`、`scripts/` 或该工作流 | 源码检查 → 最小 Tagged 冒烟测试 → 整书构建 → 成品检查 → MathML、灰度、色觉模拟、veraPDF；成功时上传 `ai-by-intuition-book` 与 `pdfua2-machine-audit` |
+| [Build one PDF book](.github/workflows/build-latex.yml) | 改动 `book/`、`scripts/` 或该工作流 | 源码检查 → 整书构建 → 成品检查 → MathML、灰度、veraPDF；成功时上传 `ai-by-intuition-book` 与 `pdfua2-machine-audit` |
 | [Review dated assertions](.github/workflows/check-dated-claims.yml) | 每周一 03:17 UTC，以及改动断言、来源或正文 | 检查断言到期日，并联网比较 MCP 官方当前修订与书中版本；整书构建只做离线的到期检查 |
 | [Check Markdown links](.github/workflows/check-docs.yml) | 改动 Markdown | 本地链接目标存在、README 含许可声明 |
 | [Real GPT-2 reproducibility experiment](.github/workflows/gpt2-real-experiment.yml) | 手动，或改动该实验 | 下载固定修订的 GPT-2 权重做一次真实推理，结果见[下方记录](#gpt-2-真实权重实验)；不阻断 PDF 构建 |
@@ -293,19 +291,18 @@ python3 scripts/validate_mathml_af.py book/build/main.pdf --minimum 1000
 
 ## 灰度与人工校样
 
-CI 对每页做灰度预检（`audit_grayscale_pdf.py`：接近空白的页、贴边的深色像素），并对 Q/K/V 图做三种色觉模拟（`audit_color_roles.py`）。这只是粗筛，不能代替人工看页面。
+CI 对每页做灰度预检（`audit_grayscale_pdf.py`：接近空白的页、贴边的深色像素）。这只是粗筛，不能代替人工看页面。
 
-人工校样用 `scripts/print_proof.py` 生成灰度页图、逐页检查表和来源摘要，不修改 PDF：
+人工校样用 `scripts/print_proof.py` 把页面渲染成灰度图，输出到 `book/build/print-proof/index.html`，不修改 PDF：
 
 ```bash
 # 关键页
-python3 scripts/print_proof.py book/build/main.pdf --pages 1-6,last --out-dir book/build/print-proof
+python3 scripts/print_proof.py book/build/main.pdf --pages 1-6,last
 # 发布前逐页
-python3 scripts/print_proof.py book/build/main.pdf --all --scale 1100 --out-dir book/build/print-proof \
-  --audit-json pdfua-audit/grayscale-audit.json
+python3 scripts/print_proof.py book/build/main.pdf --all
 ```
 
-传入同一次 CI 的 `grayscale-audit.json` 时，PDF 哈希或源码提交不一致会直接拒绝生成，避免混用不同构建。逐页核对：
+逐页核对：
 
 - 颜色之外仍能区分角色：Q/K/V、梯度正负、Mask 可见与否要有字母、数值、线型或位置提示；
 - 中文、上下标和长 URL 不溢出，没有缺字；

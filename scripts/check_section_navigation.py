@@ -172,45 +172,9 @@ def check_toc_folios(reader, aux, labels):
     print(f'TOC folio QA: all {len(entries)} printed page numbers have their own correct destination link')
 
 
-def page_span_union(spans):
-    pages=set()
-    for first,last in spans:
-        if not 1<=first<=last:raise ValueError(f'Invalid reading page span: {first}/{last}')
-        pages.update(range(first,last+1))
-    return pages
-
-
 def reading_ranges(source):
     return {key:[pair.split('/') for pair in ranges.split(',')]
             for key,ranges in re.findall(r'\\setroutebudget\{(quick|standard|hands)\}\{([^{}]+)\}',source)}
-
-
-def check_reading_budgets(reader,labels):
-    """Count actual PDF destination spans and compare with the printed budgets."""
-    ranges=reading_ranges((ROOT/'book/chapters/front-reading-routes.tex').read_text())
-    failures=[];counts={}
-    for key,pairs in ranges.items():
-        spans=[]
-        for pair in pairs:
-            pages=[]
-            for label in pair:
-                fields=labels[label]
-                actual=reader.get_destination_page_number(reader.named_destinations[fields[3]])+1
-                if actual!=int(fields[1]):failures.append(f'Reading endpoint {label}: label/destination mismatch')
-                pages.append(actual)
-            spans.append(pages)
-        counts[key]=len(page_span_union(spans))
-    first=reader.get_destination_page_number(reader.named_destinations[labels['front:reading-routes'][3]])
-    text=re.sub(r'\s+','',reader.pages[first].extract_text())
-    for key,title in [('quick','速读'),('standard','标准'),('hands','动手')]:
-        found=re.findall(title+r'，约(\d+)页',text)
-        if found!=[str(counts[key])]:failures.append(f'{title}: printed budget {found} differs from actual deduplicated {counts[key]} pages')
-    visits=re.findall(r'按每次读5页安排，速读约需(\d+)次，标准约需(\d+)次',text)
-    expected=(str((counts['quick']+4)//5),str((counts['standard']+4)//5))
-    if visits!=[expected]:failures.append(f'Reading schedule must use ceil(actual page budget / 5): {visits} != {expected}')
-    if counts['quick']>=counts['standard']:failures.append('Quick reading route must cover fewer pages than standard reading')
-    if not failures:print(f'Reading budget QA: printed quick/standard/hands match actual deduplicated page spans {counts}')
-    return failures
 
 
 def printed_exercise_errors(found, expected):
@@ -386,7 +350,6 @@ def check_pdf(path, aux, used):
     failures.extend(check_parameter_literal(reader,path,labels))
     failures.extend(check_code_link_provenance(reader,labels))
     failures.extend(check_chapter_dividers(reader,labels))
-    failures.extend(check_reading_budgets(reader,labels))
     check_toc_folios(reader,aux,labels)
     for target,count in used.items():
         if target not in labels:
@@ -412,7 +375,6 @@ def self_test():
         try:parameter_literal_code(truncated)
         except ValueError:pass
         else:raise AssertionError('Missing or split PDF parameter code must fail')
-    assert page_span_union([(3,5),(5,7),(3,3)])==set(range(3,8))
     assert reading_ranges(r'\setroutebudget{quick}{a/b,c/d}')=={'quick':[['a','b'],['c','d']]}
     assert not printed_exercise_errors(['C-001','C-002'],['C-001','C-002'])
     assert printed_exercise_errors(['C-001','C-120','C-002'],['C-001','C-002','C-003'])

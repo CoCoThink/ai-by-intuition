@@ -23,8 +23,6 @@ book_build_dir="$3"
 book_cache_environment="$4"
 book_aux_files=(
   main.aux main.toc main.out main.lof main.lot main-luamml-mathml.html
-  smoke/smoke-tagging.aux smoke/smoke-tagging.toc smoke/smoke-tagging.out
-  smoke/smoke-tagging-luamml-mathml.html
 )
 
 case "$book_cache_mode" in
