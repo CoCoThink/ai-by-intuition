@@ -76,9 +76,11 @@ jobs:
         uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
         with:
           path: book/build/ci-cache
-          key: book-texlive2026-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/workflows/build-latex.yml', 'scripts/build_book.sh', 'scripts/book_build_cache.sh') }}-${{ github.sha }}
+          # Restore the newest cache regardless of script edits; book_build_cache.sh
+          # discards it unless the TeX packages and fonts match exactly.
+          key: book-texlive2026-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
           restore-keys: |
-            book-texlive2026-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/workflows/build-latex.yml', 'scripts/build_book.sh', 'scripts/book_build_cache.sh') }}-
+            book-texlive2026-${{ runner.os }}-${{ runner.arch }}-
       - name: Build tagged PDF with TeX Live 2026
         uses: xu-cheng/texlive-action@22c04326a5d855880f9d39bb955138bf11c6df80 # v3
         with:
@@ -95,6 +97,8 @@ jobs:
             # Partition Lua font data by actual TeX packages and font versions;
             # the action's 2026 image can receive updates between commits.
             mkdir -p "$book_cache_root/fonts/$book_cache_environment"
+            # Restored caches may carry font data for older environments; keep only this one.
+            find "$book_cache_root/fonts" -mindepth 1 -maxdepth 1 ! -name "$book_cache_environment" -exec rm -rf {} +
             bash scripts/book_build_cache.sh restore \
               "$book_cache_root/aux" "$PWD/book/build" "$book_cache_environment"
             mkdir -p pdfua-audit

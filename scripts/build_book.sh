@@ -11,8 +11,21 @@ if [[ -n "$book_source_sha" && ! "$book_source_sha" =~ ^[[:xdigit:]]{7,64}$ ]]; 
   exit 1
 fi
 export BOOK_BUILD_SHA="$book_source_sha"
+# BOOK_DRAFT=1: local preview without PDF/UA structure tags and MathML, about half
+# the time per pass. Spacing near headings differs slightly from the tagged build,
+# so judge page breaks with the default build. CI and delivered PDFs never use it.
+book_draft_flags=()
+book_default_dir=book/build
+if [[ "${BOOK_DRAFT:-}" == 1 ]]; then
+  if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
+    echo 'BOOK_DRAFT is for local previews only' >&2
+    exit 1
+  fi
+  book_draft_flags=('-usepretex=\let\BookTaggedMetadata\DocumentMetadata\def\DocumentMetadata#1{\BookTaggedMetadata{lang=zh-CN}}')
+  book_default_dir=book/build/draft
+fi
 # Relative output paths are resolved from the repository, not the caller's cwd.
-book_output_dir="${BOOK_BUILD_DIR:-book/build}"
+book_output_dir="${BOOK_BUILD_DIR:-$book_default_dir}"
 if [[ "$book_output_dir" != /* ]]; then
   book_output_dir="$book_root/$book_output_dir"
 fi
@@ -32,7 +45,7 @@ if [[ ! -f "$book_output_dir/.source-revision" ]] || [[ "$(< "$book_output_dir/.
   # Environment changes alone are invisible to latexmk's dependency graph.
   book_provenance_flags=(-g)
 fi
-latexmk "${book_provenance_flags[@]}" -lualatex -interaction=nonstopmode -halt-on-error \
+latexmk "${book_provenance_flags[@]}" "${book_draft_flags[@]}" -lualatex -interaction=nonstopmode -halt-on-error \
   -file-line-error "-outdir=$book_output_dir" "$@" main.tex
 # A failed build must not mark a new revision as successfully compiled.
 printf '%s\n' "$BOOK_BUILD_SHA" > "$book_output_dir/.source-revision"
