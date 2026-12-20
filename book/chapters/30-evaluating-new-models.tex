@@ -61,7 +61,7 @@ MoE 在专家宽度与每 Token 选取的专家数固定时，可增加总专家
 估算训练时长时，还要将运算量除以设备实际达到的吞吐量。
 
 把前文 GPT-2 small 的参数量取整到 $N=1.25\times10^8$。
-假设预算为 $C=9\times10^{17}$ FLOPs（这是算例设定，不是 GPT-2 的实际训练记录），
+假设训练预算为 $C=9\times10^{17}$ FLOPs，
 按 $C\approx6ND$，它能够处理多少 Token？
 \[
 \begin{aligned}

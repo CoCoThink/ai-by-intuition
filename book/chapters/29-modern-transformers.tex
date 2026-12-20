@@ -87,7 +87,7 @@ R(\phi)=\begin{bmatrix}\cos\phi&-\sin\phi\\\sin\phi&\cos\phi\end{bmatrix}.
 两种归一化保留的信息不同：对 $(3,4)$，忽略上述附加项的 LayerNorm 得到 $(-1,1)$，
 RMSNorm 的两项则仍为正。RMSNorm 省去中心化、简化计算；
 选择它的设计思路，是保留尺度控制，同时检验是否需要中心化。
-具体模型的训练效果和运行成本要通过对照实验判断，原论文见\hyperref[source:rmsnorm]{附录来源}。
+原论文见\hyperref[source:rmsnorm]{附录来源}。
 
 
 “归一化怎么算”与“放在子层前还是后”是两项选择。
@@ -188,7 +188,6 @@ $\vect x^\top=(1.30,0.05,-0.30)$。
 \]
 请求数就是这里同时保存缓存的批量大小；例如每元素 $2$ 字节，
 单层、单请求的 GQA 缓存本体为 $3{,}200\times2=6{,}400$ 字节。
-实际显存还需考虑缓存布局、分配及实现开销。
 
 \input{figures/gqa-cache-read}
 
@@ -379,7 +378,6 @@ w_2=\frac{e^1}{e^2+e^1}\approx\boxed{0.269},\qquad
 \text{输出}=0.731\,f_1(\vect x^\top)+0.269\,f_2(\vect x^\top).
 \]
 先对三个分数做 Softmax 得 $(0.665,0.245,0.090)$，再把前两项除以它们的和 $0.910$，结果相同。
-实际系统还需要处理负载均衡、通信与容量限制。
 
 \par\Needspace{15\baselineskip}
 \tagstructbegin{tag=Figure,alttext={MoE 的单 Token 路由流程。蓝色 Token 进入路由器，三个专家的分数分别为二、一、零；Top-1 只将 Token 送给专家一，其他两个专家此次不计算，专家一的输出送往汇合位置。}}
@@ -408,7 +406,7 @@ w_2=\frac{e^1}{e^2+e^1}\approx\boxed{0.269},\qquad
 
 \begin{warningbox}
 MoE 的\emph{总参数量}与每 Token 激活量分开计数。
-每个 Token 只激活部分专家，设备仍需存储或调度专家权重，并承担路由与通信成本。
+每个 Token 只激活部分专家，设备仍需存储或调度专家权重，并处理路由、负载均衡、专家容量上限与通信。
 \end{warningbox}
 
 \subsection{\texorpdfstring{{\symboliconfont ★}}{★} 选读：长上下文与稀疏访问}
@@ -485,7 +483,6 @@ MoE 的\emph{总参数量}与每 Token 激活量分开计数。
 最后一个 Token 只能读取位置 3、4、5（这里位置从 1 编号）。
 窗口掩码有 $1+2+3+3+3=\answerresult{12}$ 个可见位置对，
 全量因果掩码则有 $15$ 个。
-这里的 $12/15$ 是可见位置对数。实际显存和运行时间仍取决于实现、精度、Kernel 与设备。
 运行 \texttt{python3 scripts/architecture\_demo.py} 可复算本章的 RoPE、MoE 权重、MLA 式缓存和窗口掩码。
 
 \Needspace{10\baselineskip}
@@ -557,7 +554,7 @@ Delta 规则先用当前状态读一次，再把“目标 Value 减去已有读�
 
 \begin{boundarybox}
 这里的最小线性状态保留了累计幅度；标准 Softmax Attention 则对每行权重归一化。
-线性变体的特征映射、归一化、遗忘门控与参数化会改变输出，具体模型要按完整公式比较。
+线性变体的特征映射、归一化、遗忘门控与参数化都会改变输出。
 \end{boundarybox}
 
 \subsection{\texorpdfstring{{\symboliconfont ★}}{★} 选读索引：其他现代架构术语}
@@ -616,7 +613,6 @@ Dense 全量 Attention & 局部/稀疏 Attention、Gated DeltaNet、Mamba 或混
 原始翻译模型的编码器双向读取整句源文；这里的编码器冠以“因果”，读结构图时先核对它的可见范围。
 按本章的问法，它替换的是“每层同时负责读入与生成”的统一堆叠；
 首先检查 KV Cache 来自哪一层、预填充与解码各激活多少参数。
-这些是厂商公布的结构描述，质量与速度需按\hyperref[sec:modern-core-comparison]{基础部分的适用条件}另行对照。
 
 \par\smallskip
 这些专题分别改动参数使用、上下文访问或读入与生成的分工。

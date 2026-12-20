@@ -605,7 +605,8 @@ def check_scaling_budget():
     assert np.isclose(tokens/1e8,12)
     assert np.isclose(budget/(6*2*parameters)/1e8,6)
     assert np.isclose(6*(2*parameters)*(2*tokens)/budget,4)
-    assert '不是 GPT-2 的实际训练记录' in example
+    # N comes from GPT-2 small, so the budget must be stated as an assumption.
+    assert '假设训练预算为' in example
     assert '验证损失' in example and '近似按幂律下降' in example and '更小的损失改善' in example
     assert '通用配方' in example and '不是由上面的假设预算推出的' in example
     assert r'\hyperref[source:scaling-laws]' in example and r'\hyperref[source:chinchilla]' in example
