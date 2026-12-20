@@ -2,34 +2,39 @@
 
 本页集中维护教材的写作、源码、生成器、构建、CI、发布与实验记录。编码助手执行约定见 [AGENTS.md](AGENTS.md)。
 
-- 修改教材：[写作原则](#写作原则)、[修改流程](#修改流程)、[生成文件](#生成文件)、[部分开篇与收尾](#部分开篇与收尾)。
-- 查找与构建：[源码导览](#源码导览)、[本地构建](#本地构建)、[提交前检查](#提交前检查)。
+- 修改教材：[写作原则](#写作原则)、[排版与图表](#排版与图表)、[修改流程](#修改流程)、[生成文件](#生成文件)、[部分开篇与收尾](#部分开篇与收尾)。
+- 查找与构建：[源码导览](#源码导览)、[本地构建](#本地构建)、[提交前检查](#提交前检查)、[检查分工](#检查分工)。
 - 验收与发布：[工作流](#工作流)、[无障碍验收](#无障碍机器验收与边界)、[来源复核](#带日期断言与来源)、[正式发布](#正式发布)。
 - 反馈与证据：[勘误与反馈](#勘误与反馈)、[GPT-2 实验记录](#gpt-2-真实权重实验)、[后续计划](#后续计划)。
 
 ## 写作原则
 
 - **先结论与直觉，再小数值例子，最后推广为公式。**交代输入、输出、形状，以及哪些参数参与训练。
-- **同一组数据贯穿推导。**三维主例的参数只取自 [teaching_reference.py](scripts/teaching_reference.py)。切换算例时，直接在问题或计算旁给出所需数据、维度与假设；避免“独立例”提示条和反复声明与主线无关。
-- **行向量约定：**每个 Token 占一行，投影写 `XW`；教学词表 ID、位置和矩阵行列从 1 起，Python 索引减 1。符号以[符号表](book/chapters/appendix-a-symbols.tex)为准。
-- **区分等式、近似、启发式解释与真实系统行为。**保留会改变结论的限制，合并重复提醒。版本与核验记录集中在来源附录，正文只保留影响理解或复算的版本条件。
+- **同一组数据贯穿推导，不混用参数。**三维主例的初始参数只取自 [teaching_reference.py](scripts/teaching_reference.py)；其他算例使用各自给出的数据，保留[算例数据地图](book/chapters/appendix-a-data-map.tex)入口。切换算例时，直接在问题或计算旁给出所需数据、维度与假设，尤其说明主线词表之外的词怎样编码；避免“独立例”提示条和反复声明与主线无关。
+- **行向量约定：**每个 Token 占一行，投影写 `XW`；教学词表 ID、位置和矩阵行列从 1 起，Python 索引减 1。改动 ID 时同步 Embedding、one-hot、目标、概率索引、脚本和答案。
+- **符号以[符号表](book/chapters/appendix-a-symbols.tex)为准：**输出头 `W_out`、logits `Z`、损失 `L`、概率 `\Pi`、位置 `P_pos`、记忆状态 `\mathcal{M}`；自然对数用 `\ln`。
+- **正面解释机制，区分等式、近似、启发式解释与真实系统行为。**保留会改变结论或读者操作的限制，合并重复提醒，避免连续堆叠“不能／不保证／不代表”，也不要机械删除真实系统行为所需的限定。版本与核验记录集中在来源附录，正文只保留影响理解或复算的版本条件。
 - **直接交代实验条件，不反复免责。**全书“只是教学示意”“并非真实表现”等防御性表述合计最多三处。优先写明输入、固定参数、训练范围和结果；数学反例、权限约束与显存预算等必要条件照常说明。
-- **不写死章号、页码和题号。**用 `\ref`、`\pageref`、`\hyperref`；CI 会拦截“第 3 章”“第三章”“第 24.10 节”这类字面编号。
-- 新增数学、术语或算法时给出可复算的检查；练习和答案保持一一对应。
+- **动机要有对照实验。**新增“需要 Attention”等动机时，用对照实验支持结论，区分上下文读取与训练 Q/K 的选择性，并说明其他接收历史的模型能解决哪些问题。
+- **不写死章号、页码和题号。**用 `\ref`、`\pageref`、`\hyperref`；CI 会拦截“第 3 章”“第三章”“第 24.10 节”这类字面编号。公开题号不恢复旧的 C1/C2/C3/C4 体系。
+- **练习与答案一一对应。**新增数学、术语或算法时给出可复算的检查。正文自测只保留问题，提示与数值答案放入附录 D；部分累积复习独立于末章练习。
+- **改章标题或顺序时**同步导航、答案、习题归属、术语锚点和相关检查；标签与题库归属键用不带章号的语义名称。
+- **来源署名集中**放在合适的位置，不在部首及各章重复同一框架致谢。
+
+## 排版与图表
+
+- 有语义的图保留 Figure、Caption 和中文替代文字，图与图题同页。部分开篇复用的路线小地图不占编号图号；优先维护已有 TikZ 图。
+- 表格设置语义表头，保证列宽与中文可读性；颜色遵守 [main.tex](book/main.tex) 的角色定义，图中标签、线型及文字说明一致。
+- 自测允许接排和跨页，避免整块被推成稀疏尾页；答案章标题与下一条内容相连，引导句与对应代码块相连。调整分页后同时检查章首位置、页底留白与章节收尾。
+- 图形或版式改动后渲染相关页目视检查；机器验收与人工校样分别见[无障碍验收](#无障碍机器验收与边界)和[灰度与人工校样](#灰度与人工校样)。
 
 ## 修改流程
 
 1. 正文在 `book/chapters/`，图在 `book/figures/`，章节顺序只由 [book/main.tex](book/main.tex) 的 `\input` 决定。
 2. 题库、答案、章末导航、术语表、参考清单和附录 G 断言表都是**生成内容**：改源文件，再运行对应生成器，命令见[生成文件](#生成文件)。
-3. 时效性断言（协议、API、模型配置）要查官方来源，同步正文、[dated-claims.json](book/dated-claims.json) 和 [source-audit.json](book/source-audit.json)；`checked_utc` 只在实际复核内容后更新。
+3. 时效性断言（协议、API、模型配置）按[带日期断言与来源](#带日期断言与来源)复核和同步。
 
 阅读路线的页数预算由 [front-reading-routes.tex](book/chapters/front-reading-routes.tex) 中 `\setroutebudget` 指定的起止标签自动统计，同页去重。调整阅读范围时同步附录 A 的路线细目与这些标签；成品导航检查会核对实际目标页、表中预算及按每次 5 页计算的排期示例，不手填旧版页数。
-
-检查分三类，各有一个入口：[check_book_contract.py](scripts/check_book_contract.py) 管源码结构（章节文件、标签与引用、题号与答案对应、记号、阅读路线前置章、来源日期）；[check_teaching_claims.py](scripts/check_teaching_claims.py) 管正文印出的数字（从规范参数复算，并运行附录 B 列出的独立复算脚本）；[validate_book.py](scripts/validate_book.py) `--pdf` 与 [check_section_navigation.py](scripts/check_section_navigation.py) 管成品（结构标签、表头、图与图题同页、书签、自测链接、页面密度、章首位置、目录页码）。`validate_book.py` 不带参数时运行源码契约。
-
-检查只写对全书适用的通用规则。不要为某一句话、某一个文本框或某一张图的位置与几何写定点断言：这类断言会把正文冻结住，改写一句就要同步改检查。单次排版问题在源码中修正后，靠渲染相关页目视确认。
-
-[check_editorial_style.py](scripts/check_editorial_style.py) 统计整书实际引入的正文、图注、题解与术语附录中的防御性表述，按句计数；源码卫生检查顺带输出结果。它只报告、不阻断构建：超过三处时给出警告和位置，由作者判断。单独运行 `python3 scripts/check_editorial_style.py` 可查看全部命中位置。
 
 前置顺序为封面（底部合并版权信息）、两页以内目录、一页“写给谁，怎么读”、序章和第一部分。五题数学自检与答案在附录 A 的数学速查中；详细路线和图例在同附录的路线细目中。编号、行列与代码下标的约定在首次使用时引入。
 
@@ -62,8 +67,6 @@ python3 scripts/check_section_navigation.py \
 
 CI 将辅助文件与 Lua 字体缓存暂存到 `book/build/ci-cache/`，只在全部门禁通过后保存。缓存按工作流、构建脚本及提交号查找，可回退到最近一次兼容提交；容器内再核对实际 TeX 包和 Noto 字体版本，环境不匹配时从零生成。每次 CI 都重新生成当前提交的 PDF，不缓存 PDF、最终日志、提交号标记或 `latexmk` 的免编译状态；全部成品验收照常运行。缓存只减少重复工作，首次构建及影响分页的大改仍可能需要多轮排版。
 
-源码检查、生成器与 PDF 审计的 Python 依赖统一列在 [requirements-book.txt](requirements-book.txt)。其中 `pypinyin` 用于术语表排序，`check_book_contract.py` 通过术语表生成器间接使用它；运行下列源码检查前也需要先安装该清单。
-
 ## 提交前检查
 
 源码检查（不需要 TeX）：
@@ -94,9 +97,17 @@ python3 scripts/validate_mathml_af.py book/build/main.pdf --minimum 1000
 
 构建日志中不能出现 `Overfull \hbox`、缺字（`Missing character`）或 tagpdf 父子关系警告。veraPDF 的 PDF/UA-2 检查在 CI 中运行。图形或版式改动后，渲染相关页目视检查。
 
-只改 Markdown 时运行 `python3 scripts/check_markdown_links.py` 和 `git diff --check` 即可；改工作流时另运行 `python3 scripts/check_workflows.py`。
+只改 Markdown 时运行 `python3 scripts/check_markdown_links.py` 和 `git diff --check` 即可；改工作流时另运行 `python3 scripts/check_workflows.py`；数值与算法改动另运行相关复算及梯度检查。
 
-不要提交 `book/build/`、编译 PDF、日志或 LaTeX 中间文件。不要为了通过 CI 关闭 `\DocumentMetadata`、结构标签或 MathML-AF，也不要降低检查阈值。新增检查只针对会在多处反复出现的一类错误，并写成通用规则。
+不要提交 `book/build/`、编译 PDF、日志或 LaTeX 中间文件。
+
+### 检查分工
+
+检查分三类，各有一个入口：[check_book_contract.py](scripts/check_book_contract.py) 管源码结构（章节文件、标签与引用、题号与答案对应、记号、阅读路线前置章、来源日期）；[check_teaching_claims.py](scripts/check_teaching_claims.py) 管正文印出的数字（从规范参数复算，并运行附录 B 列出的独立复算脚本）；[validate_book.py](scripts/validate_book.py) `--pdf` 与 [check_section_navigation.py](scripts/check_section_navigation.py) 管成品（结构标签、表头、图与图题同页、书签、自测链接、页面密度、章首位置、目录页码）。`validate_book.py` 不带参数时运行源码契约。
+
+修复肉眼可见的错误时，先定位现有检查为什么漏检。检查只写对全书适用的通用规则，针对会在多处反复出现的一类错误，并检查实际目标与页面，不只检查标签存在。不要为某一句话、某一个文本框或某一张图的位置与几何写定点断言：这类断言会把正文冻结住，改写一句就要同步改检查。单次排版问题在源码中修正后，靠渲染相关页目视确认。
+
+[check_editorial_style.py](scripts/check_editorial_style.py) 统计整书实际引入的正文、图注、题解与术语附录中的防御性表述，按句计数；源码卫生检查顺带输出结果。它只报告、不阻断构建：超过三处时给出警告和位置，由作者判断。单独运行 `python3 scripts/check_editorial_style.py` 可查看全部命中位置。
 
 ## 源码导览
 
@@ -190,7 +201,7 @@ python3 scripts/validate_mathml_af.py book/build/main.pdf --minimum 1000
 
 ### 其他文件
 
-- `book/figures/`：TikZ 教学图，每张有语义的图都带 Figure、Caption 与中文替代文字。
+- `book/figures/`：TikZ 教学图，写法见[排版与图表](#排版与图表)。
 - `book/smoke-tagging.tex`：CI 在整书构建前编译的最小 Tagged PDF 冒烟测试。
 
 ## 生成文件
@@ -233,7 +244,7 @@ python3 scripts/validate_mathml_af.py book/build/main.pdf --minimum 1000
 
 [main.tex](book/main.tex) 中的顺序为 `\part{…}\label{part:<键>}` → `\partentry<键>` → 章节 `\input` → `\partexit<键>`。第九部分的框架来源署名紧跟开篇；跨部分引用使用部分名称及 `\hyperref[part:<键>]`，不写死编号。
 
-`check_book_contract.py --self-test` 检查序章位置、首尾配对与答案归属；`validate_book.py --pdf` 检查开篇元素和收尾所在部分。开篇须在一页内；增加文字后渲染九个开篇页检查。收尾前保留 `\Needspace`，可独占部分结束页；同时检查章末留白，避免与固定小结重复。部分收尾页与章节自身的尾页分别验收。
+`check_book_contract.py` 检查序章位置、首尾配对与答案归属；`validate_book.py --pdf` 检查开篇元素和收尾所在部分。开篇须在一页内；增加文字后渲染九个开篇页检查。收尾前保留 `\Needspace`，可独占部分结束页；同时检查章末留白，避免与固定小结重复。部分收尾页与章节自身的尾页分别验收。
 
 ## 工作流
 
@@ -249,7 +260,7 @@ python3 scripts/validate_mathml_af.py book/build/main.pdf --minimum 1000
 
 ## 构建与依赖固定
 
-- 本地与 CI 都通过 `bash scripts/build_book.sh` 构建。提交号依次取 `BOOK_BUILD_SHA`、`GITHUB_SHA`、`git rev-parse HEAD`，印在封面版权信息和附录 G；没有 Git 信息的源码包会省略整句来源说明。提交号变化时脚本强制刷新 PDF。
+- 本地与 CI 都通过 `bash scripts/build_book.sh` 构建。提交号依次取 `BOOK_BUILD_SHA`、`GITHUB_SHA`、`git rev-parse HEAD`，印在封面版权信息和附录 G；没有 Git 信息的源码包会省略整句来源说明，不要手填 `local-build` 之类的占位值。提交号变化时脚本强制刷新 PDF。
 - 所有第三方 Action 固定到完整提交 SHA；veraPDF 1.30.2 按镜像摘要拉取：`verapdf/cli@sha256:d5ee329657cf9bc4b2400392dd54c7d0a0ce9980ff6fa2da5590eebeec007cdb`。
 - 仍会浮动的部分：`texlive_version: 2026` 是年份选择而非镜像摘要，apt 安装的 Noto 字体与 Poppler 取决于当时的 Debian 索引。因此不声称字节级可复现；`pdfua2-machine-audit` 中的 `texlive-environment.txt`、`runner-environment.txt`、`verapdf-image.txt` 记录了每次实际使用的版本。
 - 构建检查的 Python 依赖版本以 [requirements-book.txt](requirements-book.txt) 为准，本地与工作流共用同一清单；CI 在首次源码检查前选择 Python 3.12 并安装这些依赖。PyTorch 教学实验另见 [requirements-teaching.txt](requirements-teaching.txt)。
@@ -262,7 +273,7 @@ python3 scripts/validate_mathml_af.py book/build/main.pdf --minimum 1000
 | PyTorch 教学实验 | [requirements-teaching.txt](requirements-teaching.txt)：NumPy `2.5.0`、PyTorch `2.14.0`；已验证 Python `3.14.6` | 与附录 B、Notebook 的 CPU/float64 前向和梯度对照记录一致。 |
 | 固定 GPT-2 真实实验 | [实验工作流](.github/workflows/gpt2-real-experiment.yml)：NumPy `1.26.4`、PyTorch `2.5.1`、Transformers `4.46.3` | 保留已完成真实实验的依赖组合，复跑时另存完整安装记录；细节见[GPT-2 实验记录](#gpt-2-真实权重实验)。 |
 
-这些是已验证组合，不是 NumPy 版本之间必然不兼容的声明。选择任务对应的环境安装清单，不把两份清单连续装进同一环境。若要统一版本，先分别重跑整书 CI、教学梯度对照与固定 GPT-2 真实实验，再更新清单和验证记录；个人环境的绝对路径不写入仓库。
+这些是已验证组合，不是 NumPy 版本之间必然不兼容的声明。选择任务对应的已有环境安装清单，用同一解释器执行检查和 `-m pip`，不把两份清单连续装进同一环境。若要统一版本，先分别重跑整书 CI、教学梯度对照与固定 GPT-2 真实实验，再更新清单和验证记录；个人环境的绝对路径不写入仓库。
 
 **升级依赖时：**单独开 PR；Action 的 SHA 从上游官方标签重新获取；附上新旧环境记录；源码检查、成品检查、全部公式 MathML 关联和 veraPDF 零失败都要通过；页数或结构数量的意外变化要说明原因。
 
@@ -278,7 +289,7 @@ python3 scripts/validate_mathml_af.py book/build/main.pdf --minimum 1000
 
 **已知限制：**TeX Live 2026 的 LuaMML 处理原生 `amsmath` 的 `align*` 时触发 `luamml-amsmath.lua:63: assertion failed`。正文改用 `aligned` 组合；整书构建遇到 `align*` 会直接报出该断言，升级 LaTeX 或 LuaMML 后可在最小文档中试用 `align*` 复查。
 
-不要通过移除 `\DocumentMetadata`、关闭标签、删掉替代文字或降低阈值来让 CI 通过。
+不要通过换用其他 TeX 引擎、移除 `\DocumentMetadata`、关闭标签、删掉替代文字、忽略失败或降低阈值来让 CI 通过。
 
 ## 灰度与人工校样
 
@@ -301,12 +312,13 @@ python3 scripts/print_proof.py book/build/main.pdf --all --scale 1100 --out-dir 
 - 图表的表头、单位、线型在灰度下可辨，图题与替代文字表达主要信息；
 - 目录、交叉引用、脚本路径与本次构建一致；跨页的例子、题目和答案能追溯。
 
-审阅记录要写明完整提交号、CI 运行号、审阅人和日期，不能沿用旧 PDF 的结论。
+审阅记录要写明完整提交号、CI 运行号、审阅人和日期，与机器验收结果分别记录，不能沿用旧 PDF 的结论。
 
 ## 带日期断言与来源
 
+- 协议、API、模型配置和架构事实查官方规范、固定提交或原论文；正文、脚本、附录 F、附录 G、[dated-claims.json](book/dated-claims.json) 与 [source-audit.json](book/source-audit.json) 一起更新。
 - 断言清单的唯一来源是 [dated-claims.json](book/dated-claims.json)，附录 G 的表格由 `python3 scripts/check_dated_claims.py --write` 生成。复查周期为“90 天或出现新修订，以先到者为准”。
-- 每周的定时工作流与每次整书构建都会检查到期日期；定时工作流还会联网比较 MCP 官方入口，指向新修订时失败。处理方式：先重新阅读规范、核对正文示例和请求字段，再更新版本与 `checked_utc`。编译日期、链接可访问或 CI 成功都不能替代内容核验，也不要为了解除门禁直接改日期。
+- `checked_utc` 是实际复核内容的日期，使用 UTC。每周的定时工作流与每次整书构建都会检查到期日期；定时工作流还会联网比较 MCP 官方入口，指向新修订时失败，手动复查运行 `python3 scripts/check_dated_claims.py --self-test --online --check-due`。处理方式：先重新阅读规范、核对正文示例和请求字段，再更新版本与 `checked_utc`。编译日期、链接可访问或 CI 成功都不能替代内容核验，也不要为了解除门禁直接改日期。
 - 附录 F 的逐条链接记录在 [source-audit.json](book/source-audit.json)；网页清单 [REFERENCES.md](docs/REFERENCES.md) 与二维码由 `python3 scripts/generate_reference_assets.py` 生成。
 
 ## 复算与题号
@@ -343,7 +355,7 @@ C 题和 R 题各按印刷顺序连续编号，由 `generate_exercise_bank.py` �
 - 原文、算出的结果和期望结果，最好附上输入数据或复算步骤；
 - 图形问题附截图。
 
-发现的问题直接在源码中修正；同类错误可能在多处出现时，再补一条通用检查。需要保留读者提醒时，在本节登记。
+发现的问题直接在源码中修正；是否补检查见[检查分工](#检查分工)。需要保留读者提醒时，在本节登记。
 
 提交 PR 时说明改善了哪一种初学者困惑，附上手算核对步骤，并确认相关检查通过。
 
@@ -407,4 +419,4 @@ C 题和 R 题各按印刷顺序连续编号，由 `generate_exercise_bank.py` �
 
 教材正文、LaTeX/TikZ、文档及正式 PDF 采用 [CC BY 4.0](LICENSE)；`scripts/` 与 `.github/workflows/` 采用 [MIT](scripts/LICENSE)，范围和建议署名见 [README](README.md#开放许可证与转载)。提交前请确认你有权按对应许可证贡献这些内容；引用第三方材料时标明来源和原始许可，未经授权的内容不要并入仓库。
 
-教学 Notebook 与本 PDF 的代码版本分别核对，运行前填写封面底部的提交号；固定依赖见 [requirements-teaching.txt](requirements-teaching.txt)。本地复算仍使用已有 Python 环境，以该环境解释器执行 `-m pip install -r requirements-teaching.txt`。
+教学 Notebook 与本 PDF 的代码版本分别核对，运行前填写封面底部的提交号；固定依赖见 [requirements-teaching.txt](requirements-teaching.txt)，环境选择见[构建与依赖固定](#构建与依赖固定)。
