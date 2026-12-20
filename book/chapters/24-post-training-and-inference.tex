@@ -56,7 +56,7 @@
 这样模型不仅学语言续写，还学习
 在给定指令和角色约束下如何回应。
 
-\subsubsection*{聊天模板是角色进入 Token 序列的接口}
+\subsection{聊天模板是角色进入 Token 序列的接口}
 \phantomsection\label{concept:chat-template}
 应用保存的 \texttt{role=user/assistant/system} 消息列表，
 要先由模型配套的\textbf{聊天模板}序列化，再送进 Tokenizer／模型。
@@ -227,7 +227,7 @@ GRPO 指更新算法，奖励既可以来自程序验证器，也可以来自奖
 减均值确定相对好坏，除标准差调整尺度；若整组奖励相同，$\sigma_r=0$，加入数值稳定项避免除零后，各个优势仍为零，这组样本的策略项不提供区分性梯度。
 \end{example}
 
-\subsubsection*{\texorpdfstring{{\symboliconfont ★}}{★} 选读：优势怎样归一化，又怎样推动 logit？}
+\subsection{\texorpdfstring{{\symboliconfont ★}}{★} 选读：优势怎样归一化，又怎样推动 logit？}
 归一化口径因实现而异：改用样本标准差（分母为 $3$）时 $\sigma_r=\sqrt{1/3}\approx0.577$，
 优势约为 $\pm0.866$；Dr.~GRPO 不做组内标准差归一化，因此本例优势为 $\pm0.5$，并移除了按回答长度归一化损失的因素。
 比较报告时要写明所用口径。

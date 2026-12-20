@@ -69,7 +69,7 @@ p_\theta(y\mid\underbrace{\text{任务说明、示例、新输入}}_{\text{上�
 \]
 模型按上下文示例生成同类格式，应用逐项核对单位与原文出处。
 
-\subsubsection{动手算：固定参数怎样从示例中读出新映射？}
+\subsection{动手算：固定参数怎样从示例中读出新映射？}
 \label{sec:icl-induction}
 考虑序列 $[A][B][C][D][A]$：已完成的示例是 $A\to B$、$C\to D$，
 末尾的新 $A$ 后该接什么？分两步做：先把前驱复制到后继所在位置，
