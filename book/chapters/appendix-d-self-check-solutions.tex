@@ -183,7 +183,7 @@
 \par\checkanswer{5}{手算}$h_1=\answerresult{2}$，$h_2=0+0.5\cdot2=\answerresult{1}$，$h_3=1+0.5\cdot1=\answerresult{1.5}$。
 \par\checkanswer{6}{预测}第一个输入增加 $2$，经两次系数 $0.5$ 传播，到 $h_3$ 增加 $2(0.5)^2=\answerresult{0.5}$，变为 $2$。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第~\ref*{intro:attention-qkv}~章}] \phantomsection\label{answer:attention-qkv}\textbf{\hyperref[check:attention-qkv]{Attention：从直接读取到 Q/K/V 分工}}\answercheckpage{attention-qkv}\par\nobreak
+\item[\textbf{第~\ref*{intro:attention-qkv}~章}] \phantomsection\label{answer:attention-qkv}\textbf{\hyperref[check:attention-qkv]{Attention：按相关性读取前文，Q/K/V 怎样分工？}}\answercheckpage{attention-qkv}\par\nobreak
 \phantomsection\label{answer:why-attention}
 \begin{answerhints}
 \item[\hyperref[check:attention-qkv]{1}] \leavevmode\phantomsection\label{hint:attention-qkv:1}先用第一行和各行做点积。
@@ -200,7 +200,7 @@
 \checkanswer{5}{手算}$0.2(1,0)+0.8(0,1)=\answerresult{(0.2,0.8)}$。
 \checkanswer{6}{找错}分数来自 Query 与 Key，Value 只进加权求和。改 Value 不直接改 Q/K 原始分数，但可能改变读出。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第~\ref*{intro:self-attention}~章}] \phantomsection\label{answer:self-attention}\textbf{\hyperref[check:self-attention]{从单 Query 到批量 Self-Attention}}\answercheckpage{self-attention}\par\nobreak
+\item[\textbf{第~\ref*{intro:self-attention}~章}] \phantomsection\label{answer:self-attention}\textbf{\hyperref[check:self-attention]{Self-Attention：用矩阵让所有位置同时读取}}\answercheckpage{self-attention}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:self-attention]{1}] \leavevmode\phantomsection\label{hint:self-attention:1}先算 $QK^\top$，再接上 $V$。
 \item[\hyperref[check:self-attention]{2}] \leavevmode\phantomsection\label{hint:self-attention:2}先比较相同分数的两个指数。
@@ -210,7 +210,7 @@
 \par\checkanswer{2}{手算}两个相同分数对应权重 $(1/2,1/2)$，读出为 $\answerresult{(0.5,0.5)}$。
 \par\checkanswer{3}{预测}第一权重增大；若同时加相同常数，分子分母共同缩放，权重不变。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第~\ref*{intro:position-multihead}~章}] \phantomsection\label{answer:position-multihead}\textbf{\hyperref[check:position-multihead]{位置编码、缩放与多头注意力的手算}}\answercheckpage{position-multihead}\par\nobreak
+\item[\textbf{第~\ref*{intro:position-multihead}~章}] \phantomsection\label{answer:position-multihead}\textbf{\hyperref[check:position-multihead]{位置编码、缩放与多头：补齐 Attention 的三处不足}}\answercheckpage{position-multihead}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:position-multihead]{1}] \leavevmode\phantomsection\label{hint:position-multihead:1}头 2 的缩放分数变成 $(0,1)/\sqrt2$，与头 1 相同。
 \item[\hyperref[check:position-multihead]{2}] \leavevmode\phantomsection\label{hint:position-multihead:2}先把两个头的特征列拼起来。
@@ -230,7 +230,7 @@
 \par\checkanswer{2}{预测}训练时位置 $2$ 的输入正是位置 $1$ 的目标；位置 $1$ 若能读取它，就能直接复制答案来降低损失，“只用当前及之前 Token 预测下一 Token”的规则随之失效。生成时没有这份未来输入可读，训练所学也就无法用于生成。
 \par\checkanswer{3}{找错}本书采用输入 $\to$ Norm $\to$ 子层计算，再把该子层的原输入加回来，即 $x+f(\operatorname{Norm}(x))$。相加后才 Norm 的排列属于 Post-Norm。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第~\ref*{intro:ffn-output-head}~章}] \phantomsection\label{answer:ffn-output-head}\textbf{\hyperref[check:ffn-output-head]{前馈网络与输出头：两种不同的特征变换}}\answercheckpage{ffn-output-head}\par\nobreak
+\item[\textbf{第~\ref*{intro:ffn-output-head}~章}] \phantomsection\label{answer:ffn-output-head}\textbf{\hyperref[check:ffn-output-head]{前馈网络与输出头：一个变换特征，一个给词表打分}}\answercheckpage{ffn-output-head}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:ffn-output-head]{1}] \leavevmode\phantomsection\label{hint:ffn-output-head:1}先看两种输出各自属于隐藏空间还是词表。
 \item[\hyperref[check:ffn-output-head]{2}] \leavevmode\phantomsection\label{hint:ffn-output-head:2}先写出上投影和下投影的内侧维度。
@@ -270,7 +270,7 @@
 \par\checkanswer{2}{手算}Top-$p=0.8$ 累计 $0.5+0.3=0.8$，按大于等于阈值保留 A、B，归一化为 $\answerresult{(0.625,0.375)}$。Top-$k=3$ 保留前三，总和 $0.95$，归一化约 $\answerresult{(0.526,0.316,0.158)}$；保留集合不同。
 \par\checkanswer{3}{找错}训练时真实前缀全部已知，因果掩码允许不同位置同一轮前向预测；生成时新输入由上一步选出的未知 Token 决定，必须顺序生成。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第~\ref*{intro:real-models}~章}] \phantomsection\label{answer:real-models}\textbf{\hyperref[check:real-models]{从三维到真实模型：规模、配置与分词}}\answercheckpage{real-models}\par\nobreak
+\item[\textbf{第~\ref*{intro:real-models}~章}] \phantomsection\label{answer:real-models}\textbf{\hyperref[check:real-models]{从三维到真实模型：原理不变，放大了哪些部分？}}\answercheckpage{real-models}\par\nobreak
 \begin{answerhints}
 \item[\hyperref[check:real-models]{1}] \leavevmode\phantomsection\label{hint:real-models:1}用模型宽度除以头数。
 \item[\hyperref[check:real-models]{2}] \leavevmode\phantomsection\label{hint:real-models:2}分别写出四张 Attention 投影和两张 FFN 的元素数。
@@ -387,7 +387,7 @@
 \par\checkanswer{2}{手算}$W_{\rm bridge}:3\times6$，上一题含 CLS 的 $5\times3$ 序列映射后为 $\answerresult{5\times6}$。
 \par\checkanswer{3}{预测}每维切分数翻倍，Patch 总数约四倍，平方配对数约十六倍（大量 Patch 时可忽略 CLS 常数项）。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第~\ref*{intro:key-value-outer-product}~章}] \phantomsection\label{answer:key-value-outer-product}\textbf{\hyperref[check:key-value-outer-product]{线性联想记忆：写入、串扰与误差修正}}\answercheckpage{key-value-outer-product}\par\nobreak
+\item[\textbf{第~\ref*{intro:key-value-outer-product}~章}] \phantomsection\label{answer:key-value-outer-product}\textbf{\hyperref[check:key-value-outer-product]{线性联想记忆：多条记忆为何串扰，怎样修正？}}\answercheckpage{key-value-outer-product}\par\nobreak
 \phantomsection\label{answer:delta-memory}
 \begin{answerhints}
 \item[\hyperref[check:key-value-outer-product]{1}] \leavevmode\phantomsection\label{hint:key-value-outer-product:1}先把 Key 转成列，再与 Value 行相乘。
@@ -406,7 +406,7 @@
 \checkanswer{6}{手算}读出 $\answerresult{(0.64,0.6)}$；按 Delta 规则的残差 $\vect{v}_A^\top-\vect{k}_A^\top\mathcal{M}_2=\answerresult{(0.36,-0.6)}$，误差长度约 $0.700$。
 \checkanswer{7}{找错}非正交 Key 之间存在交叉影响；修正 B 会沿共享状态改变 A 的读出。
 \par\Needspace{8\baselineskip}
-\item[\textbf{第~\ref*{intro:nonlinear-memory}~章}] \phantomsection\label{answer:nonlinear-memory}\textbf{\hyperref[check:nonlinear-memory]{非线性检索：从 MLP 视角到记忆容量}}\answercheckpage{nonlinear-memory}\par\nobreak
+\item[\textbf{第~\ref*{intro:nonlinear-memory}~章}] \phantomsection\label{answer:nonlinear-memory}\textbf{\hyperref[check:nonlinear-memory]{非线性检索：压低弱匹配，能存下更多记忆吗？}}\answercheckpage{nonlinear-memory}\par\nobreak
 \phantomsection\label{answer:memory-capacity}
 \begin{answerhints}
 \item[\hyperref[check:nonlinear-memory]{1}] \leavevmode\phantomsection\label{hint:nonlinear-memory:1}先将匹配分数逐项过 ReLU。

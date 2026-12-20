@@ -295,7 +295,7 @@ output, gradient = lookup_and_grad(table, [5, 4, 5], upstream)
 \item[\textbf{\hyperref[exercise:context-conflicting-labels]{C-056.}}] \leavevmode\phantomsection\label{solution:C-056}\label{solution:context-conflicting-labels}两条输入现在都是“春天、花”，模型只能给出同一预测分布。设给“开了”的概率为 $p$，给“谢了”的概率为 $1-p$，平均损失为 $-\tfrac12\ln[p(1-p)]$。因为 $p(1-p)\leq1/4$，最小损失仍为 $\ln2$，在 $p=1/2$ 时取得。\textbf{错因诊断：}读取全部前文可以利用输入中的区别，却不能区分完全相同的输入；增加模型容量也不能补回已经删去的信息。
 \end{enumerate}
 \Needspace{6\baselineskip}
-\subsubsection*{第~\ref*{intro:attention-qkv}~章 · Attention：从直接读取到 Q/K/V 分工\enspace{\mdseries\footnotesize（\hyperref[exercise:C-057]{题目见第~\pageref*{exercise:C-057}~页起}）}}
+\subsubsection*{第~\ref*{intro:attention-qkv}~章 · Attention：按相关性读取前文，Q/K/V 怎样分工？\enspace{\mdseries\footnotesize（\hyperref[exercise:C-057]{题目见第~\pageref*{exercise:C-057}~页起}）}}
 \begin{answerhints}
 \item[\hyperref[exercise:weighted-value-read]{C-057}] \leavevmode\phantomsection\label{hint:weighted-value-read}先把两条 Value 按行排成矩阵，输出是两行的加权和。
 \item[\hyperref[exercise:query-projection-choice]{C-058}] \leavevmode\phantomsection\label{hint:query-projection-choice}查询向量可以来自可学习投影。
@@ -311,7 +311,7 @@ output, gradient = lookup_and_grad(table, [5, 4, 5], upstream)
 \item[\textbf{\hyperref[exercise:key-value-projections]{C-061.}}] \leavevmode\phantomsection\label{solution:C-061}\label{solution:key-value-projections}把匹配和内容绑定限制灵活度；独立 $W_Q,W_K,W_V$ 能分别学习匹配视角和提供的内容。\par 例如“按主题匹配”与“返回价格信息”可以需要不同特征。Key 决定被怎样找到，Value 决定取回什么；分开投影允许二者分别训练。若仅说明增加参数，却没指出这两种角色，就还没有解释灵活性来自哪里。
 \end{enumerate}
 \Needspace{6\baselineskip}
-\subsubsection*{第~\ref*{intro:self-attention}~章 · 从单 Query 到批量 Self-Attention\enspace{\mdseries\footnotesize（\hyperref[exercise:C-062]{题目见第~\pageref*{exercise:C-062}~页起}）}}
+\subsubsection*{第~\ref*{intro:self-attention}~章 · Self-Attention：用矩阵让所有位置同时读取\enspace{\mdseries\footnotesize（\hyperref[exercise:C-062]{题目见第~\pageref*{exercise:C-062}~页起}）}}
 \begin{answerhints}
 \item[\hyperref[exercise:attention-shapes]{C-062}] \leavevmode\phantomsection\label{hint:attention-shapes}依次核对 $QK^\top$、权重以及权重乘 $V$ 的形状。
 \item[\hyperref[exercise:cross-attention-shapes]{C-063}] \leavevmode\phantomsection\label{hint:cross-attention-shapes}先得分矩阵，再看它右乘 $V$ 后的形状。
@@ -368,7 +368,7 @@ ac, yc = read(scores, values, causal=True)
 \textbf{因果性验收：}将第三条 Value 改成 $(100,-100)$，并把 $S'_{1,3},S'_{2,3}$ 加 $1000$，重算后前两行输出应完全不变。第三行允许改变，因为它能读取第三位置。若在 Softmax 后才把未来权重清零而不重新归一化，前两行权重和与输出都会错误。完整验收见 \path{scripts/numpy_exercise_demo.py}。
 \end{enumerate}
 \Needspace{6\baselineskip}
-\subsubsection*{第~\ref*{intro:position-multihead}~章 · 位置编码、缩放与多头注意力的手算\enspace{\mdseries\footnotesize（\hyperref[exercise:C-067]{题目见第~\pageref*{exercise:C-067}~页起}）}}
+\subsubsection*{第~\ref*{intro:position-multihead}~章 · 位置编码、缩放与多头：补齐 Attention 的三处不足\enspace{\mdseries\footnotesize（\hyperref[exercise:C-067]{题目见第~\pageref*{exercise:C-067}~页起}）}}
 \begin{answerhints}
 \item[\hyperref[exercise:head-concatenation]{C-067}] \leavevmode\phantomsection\label{hint:head-concatenation}多头结果按列拼接，再确定输出矩阵的输入宽度。
 \item[\hyperref[exercise:head-projection-diversity]{C-068}] \leavevmode\phantomsection\label{hint:head-projection-diversity}先比较两个头是否拥有独立参数。
@@ -390,7 +390,7 @@ ac, yc = read(scores, values, causal=True)
 \item[\textbf{\hyperref[exercise:token-to-loss-pipeline]{C-071.}}] \leavevmode\phantomsection\label{solution:C-071}\label{solution:token-to-loss-pipeline}Token ID 查表加位置得到隐藏矩阵，Block 输出上下文化隐藏状态，输出头变 logits，Softmax 变概率；训练把概率与目标比较得到损失，再反传更新参数。\par 输出头给的是未归一化分数 $Z$，Softmax 后才是概率 $\Pi$。损失还需要监督目标；若在 logits 后就结束训练流程，便遗漏了比较目标、求梯度和更新这三步。
 \end{enumerate}
 \Needspace{6\baselineskip}
-\subsubsection*{第~\ref*{intro:ffn-output-head}~章 · 前馈网络与输出头：两种不同的特征变换\enspace{\mdseries\footnotesize（\hyperref[exercise:C-072]{题目见第~\pageref*{exercise:C-072}~页起}）}}
+\subsubsection*{第~\ref*{intro:ffn-output-head}~章 · 前馈网络与输出头：一个变换特征，一个给词表打分\enspace{\mdseries\footnotesize（\hyperref[exercise:C-072]{题目见第~\pageref*{exercise:C-072}~页起}）}}
 \begin{answerhints}
 \item[\hyperref[exercise:ffn-output-shapes]{C-072}] \leavevmode\phantomsection\label{hint:ffn-output-shapes}FFN 先扩宽再恢复 $d_{\rm model}$；只有输出头才出现词表轴。
 \item[\hyperref[exercise:ffn-weight-count]{C-073}] \leavevmode\phantomsection\label{hint:ffn-weight-count}分别数两张 FFN 权重表的元素。
@@ -489,7 +489,7 @@ after = block([2, 4, 4], p)
 \item[\textbf{\hyperref[exercise:greedy-generation]{C-089.}}] \leavevmode\phantomsection\label{solution:C-089}\label{solution:greedy-generation}实测依次得到 $4$（花，$p=0.8817$）、$5$（开了，$p=0.4566$）、$3$（。，$p=0.5829$），上下文变为 $[2,4,5,3]$。停止是因为教学位置表 $P_{\rm pos}$ 只有 3 行，无法为第 4 个输入位置查表；这是长度上限，不表示模型学会了结束。
 \end{enumerate}
 \Needspace{6\baselineskip}
-\subsubsection*{第~\ref*{intro:real-models}~章 · 从三维到真实模型：规模、配置与分词\enspace{\mdseries\footnotesize（\hyperref[exercise:C-090]{题目见第~\pageref*{exercise:C-090}~页起}）}}
+\subsubsection*{第~\ref*{intro:real-models}~章 · 从三维到真实模型：原理不变，放大了哪些部分？\enspace{\mdseries\footnotesize（\hyperref[exercise:C-090]{题目见第~\pageref*{exercise:C-090}~页起}）}}
 \begin{answerhints}
 \item[\hyperref[exercise:real-embedding-shape]{C-090}] \leavevmode\phantomsection\label{hint:real-embedding-shape}行数对应词表项数，列数对应每个 Token 的特征宽度。
 \item[\hyperref[exercise:uniform-baseline-interpretation]{C-091}] \leavevmode\phantomsection\label{hint:uniform-baseline-interpretation}先检查初始 logits 是否均匀。
@@ -698,7 +698,7 @@ delta = correlate(changed, kernel) - before
 \item[\textbf{\hyperref[exercise:patch-projection-count]{C-130.}}] \leavevmode\phantomsection\label{solution:C-130}\label{solution:patch-projection-count}$(32/8)^2=16$ 个 Patch；每块展平为 $8\times8\times3=192$；投影矩阵 $192\times64$，共 $\answerresult{12{,}288}$ 个权重，所有 Patch 共用；加 CLS 后序列长度为 $17$。\par Patch 数 $16$ 与每块宽度 $192$ 分别是序列轴和特征轴。投影权重由所有 Patch 共用，因此只数 $192\times64$，不再乘 $16$；CLS 只使序列多一行。
 \end{enumerate}
 \Needspace{6\baselineskip}
-\subsubsection*{第~\ref*{intro:key-value-outer-product}~章 · 线性联想记忆：写入、串扰与误差修正\enspace{\mdseries\footnotesize（\hyperref[exercise:C-131]{题目见第~\pageref*{exercise:C-131}~页起}）}}
+\subsubsection*{第~\ref*{intro:key-value-outer-product}~章 · 线性联想记忆：多条记忆为何串扰，怎样修正？\enspace{\mdseries\footnotesize（\hyperref[exercise:C-131]{题目见第~\pageref*{exercise:C-131}~页起}）}}
 \begin{answerhints}
 \item[\hyperref[exercise:memory-single-write]{C-131}] \leavevmode\phantomsection\label{hint:memory-single-write}先用 Key 的每个分量分别乘整条 Value，形成状态矩阵的两行。
 \item[\hyperref[exercise:memory-cross-talk]{C-132}] \leavevmode\phantomsection\label{hint:memory-cross-talk}将查询对两条外积的读取分别展开，再相加。
@@ -756,7 +756,7 @@ ba = write(keys[::-1], values[::-1])
 A 后 B 的状态为 $\left[\begin{smallmatrix}0.64&0.6\\-0.48&0.8\end{smallmatrix}\right]$；A 重读 $(0.64,0.6)$、B 重读 $(0,1)$。B 后 A 则是前述的对角状态。两种次序下旧记录误差范数都为 $\sqrt{0.4896}\approx0.700$，但误差落在不同记录。将两条 Key 换成正交基后，两种次序都应精确恢复两条 Value；这项对照能检查串扰来自非正交键。运行 \path{scripts/numpy_exercise_demo.py} 可复算。
 \end{enumerate}
 \Needspace{6\baselineskip}
-\subsubsection*{第~\ref*{intro:nonlinear-memory}~章 · 非线性检索：从 MLP 视角到记忆容量\enspace{\mdseries\footnotesize（\hyperref[exercise:C-136]{题目见第~\pageref*{exercise:C-136}~页起}）}}
+\subsubsection*{第~\ref*{intro:nonlinear-memory}~章 · 非线性检索：压低弱匹配，能存下更多记忆吗？\enspace{\mdseries\footnotesize（\hyperref[exercise:C-136]{题目见第~\pageref*{exercise:C-136}~页起}）}}
 \begin{answerhints}
 \item[\hyperref[exercise:memory-relu-read]{C-136}] \leavevmode\phantomsection\label{hint:memory-relu-read}先让 $\vect{x}^\top$ 分别与 $K$ 的两行做点积，再逐项过 ReLU。
 \item[\hyperref[exercise:memory-pairing-shape]{C-137}] \leavevmode\phantomsection\label{hint:memory-pairing-shape}先核对权重列数与 Value 行数。

@@ -133,7 +133,7 @@ C 题按章排列；R 题按部分排列，连接多个章节，不计入末章�
 \item[\textbf{C-056.}] \leavevmode\phantomsection\label{exercise:C-056}\label{exercise:context-conflicting-labels}\exercisemeta{标准}{10}{\hyperref[hint:context-conflicting-labels]{提示} · \hyperref[solution:C-056]{解答第~\pageref*{solution:C-056}~页}}\textbf{【解释／复算】}本章用“春天、花”和“冬天、花”分别预测“开了”和“谢了”。现在把第二条前文也改成“春天”，仍保留这两个不同目标。即使模型能接收全部前文，两条样本的最优平均交叉熵还能低于 $\ln2$ 吗？说明理由。可选：修改 \nolinkurl{scripts/context_contrast_demo.py} 的两条输入，训练后核对。
 \end{enumerate}
 \Needspace{6\baselineskip}
-\subsubsection*{第~\ref*{intro:attention-qkv}~章 · Attention：从直接读取到 Q/K/V 分工\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:attention-qkv}~页）}}
+\subsubsection*{第~\ref*{intro:attention-qkv}~章 · Attention：按相关性读取前文，Q/K/V 怎样分工？\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:attention-qkv}~页）}}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{C-057.}] \leavevmode\phantomsection\label{exercise:C-057}\label{exercise:weighted-value-read}\exercisemeta{基础}{5}{\hyperref[hint:weighted-value-read]{提示} · \hyperref[solution:C-057]{解答第~\pageref*{solution:C-057}~页}}\textbf{【加权读取】} 两行 Value 为 $\vect v_1^\top=(2,1)$、$\vect v_2^\top=(0,3)$，给定权重行 $a=(0.8,0.2)$。写出按行保存的 $V$，再用矩阵乘法与逐行加权求和两种方式求 $aV$。权重和为多少？若权重改为 $(0.25,0.75)$，输出又是多少？
 \item[\textbf{C-058.}] \leavevmode\phantomsection\label{exercise:C-058}\label{exercise:query-projection-choice}\exercisemeta{基础}{3}{\hyperref[hint:query-projection-choice]{提示} · \hyperref[solution:C-058]{解答第~\pageref*{solution:C-058}~页}}用一句话说明为什么简化模型可以取 $\vect q^\top=\vect x^\top$，而真实 Transformer 中两者往往不同。
@@ -142,7 +142,7 @@ C 题按章排列；R 题按部分排列，连接多个章节，不计入末章�
 \item[\textbf{C-061.}] \leavevmode\phantomsection\label{exercise:C-061}\label{exercise:key-value-projections}\exercisemeta{标准}{8}{\hyperref[hint:key-value-projections]{提示} · \hyperref[solution:C-061]{解答第~\pageref*{solution:C-061}~页}}\textbf{设计：}若不同词都用相同的内容向量当作 Key 与 Value，模型表达灵活性有什么限制？独立投影怎样缓解？
 \end{enumerate}
 \Needspace{6\baselineskip}
-\subsubsection*{第~\ref*{intro:self-attention}~章 · 从单 Query 到批量 Self-Attention\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:self-attention}~页）}}
+\subsubsection*{第~\ref*{intro:self-attention}~章 · Self-Attention：用矩阵让所有位置同时读取\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:self-attention}~页）}}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{C-062.}] \leavevmode\phantomsection\label{exercise:C-062}\label{exercise:attention-shapes}\exercisemeta{基础}{5}{\hyperref[hint:attention-shapes]{提示} · \hyperref[solution:C-062]{解答第~\pageref*{solution:C-062}~页}}\textbf{【手算】} \conceptlink{attention}{Attention} 中 $Q:3\times4$、$K:5\times4$、$V:5\times6$。写出 $QK^\top$、\conceptlink{softmax}{Softmax} 权重及最终输出的形状。
 \item[\textbf{C-063.}] \leavevmode\phantomsection\label{exercise:C-063}\label{exercise:cross-attention-shapes}\exercisemeta{标准}{5}{\hyperref[hint:cross-attention-shapes]{提示} · \hyperref[solution:C-063]{解答第~\pageref*{solution:C-063}~页}}若 $Q:2\times3$、$K:4\times3$、$V:4\times5$，求 $QK^\top$ 与 $\softmax(QK^\top)V$ 的尺寸；Softmax 沿哪一个方向归一化？
@@ -170,7 +170,7 @@ $V=\begin{bmatrix}1&0\\0&1\\1&1\end{bmatrix}$。
 $Y'=A'V$；列出三行权重和三行输出，检查形状。 再用 NumPy 编写逐行稳定 Softmax 与可选因果掩码，不调用现成 Attention。计算加掩码后的结果；扰动第三位置的 Value 和前两行的第三列分数，检查前两行输出不变。交付代码、两组矩阵和这项因果性验收。
 \end{enumerate}
 \Needspace{6\baselineskip}
-\subsubsection*{第~\ref*{intro:position-multihead}~章 · 位置编码、缩放与多头注意力的手算\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:position-multihead}~页）}}
+\subsubsection*{第~\ref*{intro:position-multihead}~章 · 位置编码、缩放与多头：补齐 Attention 的三处不足\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:position-multihead}~页）}}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{C-067.}] \leavevmode\phantomsection\label{exercise:C-067}\label{exercise:head-concatenation}\exercisemeta{基础}{4}{\hyperref[hint:head-concatenation]{提示} · \hyperref[solution:C-067]{解答第~\pageref*{solution:C-067}~页}}\textbf{【手算】} 一个头输出 $3\times2$ 的矩阵，两个头按特征列拼接后是什么尺寸？若要投影回 4 维，需要什么尺寸的 $W_O$？
 \item[\textbf{C-068.}] \leavevmode\phantomsection\label{exercise:C-068}\label{exercise:head-projection-diversity}\exercisemeta{标准}{8}{\hyperref[hint:head-projection-diversity]{提示} · \hyperref[solution:C-068]{解答第~\pageref*{solution:C-068}~页}}\textbf{比较：}为何两个可训练头不等于把同一个头输出复制两份？谈谈 Q/K/V 投影和读取内容的差异。
@@ -184,7 +184,7 @@ $Y'=A'V$；列出三行权重和三行输出，检查形状。 再用 NumPy 编�
 \item[\textbf{C-071.}] \leavevmode\phantomsection\label{exercise:C-071}\label{exercise:token-to-loss-pipeline}\exercisemeta{标准}{8}{\hyperref[hint:token-to-loss-pipeline]{提示} · \hyperref[solution:C-071]{解答第~\pageref*{solution:C-071}~页}}\textbf{流程：}不展开数值，从 Token ID 开始依次说出“Embedding／位置 $\to$ Block $\to$ 输出头 $\to$ Softmax”各步的产物；训练时在哪一步追加损失与反传？
 \end{enumerate}
 \Needspace{6\baselineskip}
-\subsubsection*{第~\ref*{intro:ffn-output-head}~章 · 前馈网络与输出头：两种不同的特征变换\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:ffn-output-head}~页）}}
+\subsubsection*{第~\ref*{intro:ffn-output-head}~章 · 前馈网络与输出头：一个变换特征，一个给词表打分\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:ffn-output-head}~页）}}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{C-072.}] \leavevmode\phantomsection\label{exercise:C-072}\label{exercise:ffn-output-shapes}\exercisemeta{基础}{5}{\hyperref[hint:ffn-output-shapes]{提示} · \hyperref[solution:C-072]{解答第~\pageref*{solution:C-072}~页}}\textbf{【手算】} 当前有 $T=5$ 个 Token、$d_{\rm model}=8$、$d_{\rm ff}=32$，词表大小 $|\mathcal V|=50$。\conceptlink{ffn}{FFN} 上投影、下投影、FFN 输出、输出头 $W_{\rm out}$ 与最终 \conceptlink{logits}{logits} 分别是什么形状？
 \item[\textbf{C-073.}] \leavevmode\phantomsection\label{exercise:C-073}\label{exercise:ffn-weight-count}\exercisemeta{标准}{8}{\hyperref[hint:ffn-weight-count]{提示} · \hyperref[solution:C-073]{解答第~\pageref*{solution:C-073}~页}}\textbf{估算：}不计偏置，宽度 $d=6$、中间宽度 $18$ 的两层 FFN 总共有多少个矩阵权重？为什么这一数目不直接等于词表大小？
@@ -221,7 +221,7 @@ $Y'=A'V$；列出三行权重和三行输出，检查形状。 再用 NumPy 编�
 \item[\textbf{C-089.}] \leavevmode\phantomsection\label{exercise:C-089}\label{exercise:greedy-generation}\exercisemeta{标准}{8}{\hyperref[hint:greedy-generation]{提示} · \hyperref[solution:C-089]{解答第~\pageref*{solution:C-089}~页}}\textbf{【实验】}先预测：用完整训练 20 步后的参数，从前缀 $[2]$（春天）开始贪心生成，会依次输出哪些 ID？为什么在第三个新 Token 之后停止？再运行 \texttt{python3 scripts/teaching\_trace.py -{}-generate} 核对。
 \end{enumerate}
 \Needspace{6\baselineskip}
-\subsubsection*{第~\ref*{intro:real-models}~章 · 从三维到真实模型：规模、配置与分词\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:real-models}~页）}}
+\subsubsection*{第~\ref*{intro:real-models}~章 · 从三维到真实模型：原理不变，放大了哪些部分？\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:real-models}~页）}}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{C-090.}] \leavevmode\phantomsection\label{exercise:C-090}\label{exercise:real-embedding-shape}\exercisemeta{基础}{2}{\hyperref[hint:real-embedding-shape]{提示} · \hyperref[solution:C-090]{解答第~\pageref*{solution:C-090}~页}}\textbf{【读真实配置】} 给定 GPT-2 small 的词表大小 $50{,}257$、隐藏宽度 $768$。若每个 Token 的 Embedding 占一行，Embedding 矩阵的形状是什么？
 \item[\textbf{C-091.}] \leavevmode\phantomsection\label{exercise:C-091}\label{exercise:uniform-baseline-interpretation}\exercisemeta{标准}{10}{\hyperref[hint:uniform-baseline-interpretation]{提示} · \hyperref[solution:C-091]{解答第~\pageref*{solution:C-091}~页}}\textbf{诊断：}五词表的均匀预测基线交叉熵为 $\ln5$；若手设初值的三维模型损失略高于此值，是否足以证明实现错误？先核对什么？
@@ -335,7 +335,7 @@ Key 在 $n=5$。点积里的相对旋转角是多少个 $\theta$？
 \item[\textbf{C-130.}] \leavevmode\phantomsection\label{exercise:C-130}\label{exercise:patch-projection-count}\exercisemeta{标准}{6}{\hyperref[hint:patch-projection-count]{提示} · \hyperref[solution:C-130]{解答第~\pageref*{solution:C-130}~页}}\textbf{【手算】} 一张 $32\times32$ 的 RGB 图片切成不重叠的 $8\times8$ Patch。共有多少个 Patch？每个 Patch 展平后多长？若线性投影到 $64$ 维，投影矩阵是什么形状、有多少权重（不计偏置）？再加一个 CLS Token，序列长度是多少？
 \end{enumerate}
 \Needspace{6\baselineskip}
-\subsubsection*{第~\ref*{intro:key-value-outer-product}~章 · 线性联想记忆：写入、串扰与误差修正\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:key-value-outer-product}~页）}}
+\subsubsection*{第~\ref*{intro:key-value-outer-product}~章 · 线性联想记忆：多条记忆为何串扰，怎样修正？\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:key-value-outer-product}~页）}}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{C-131.}] \leavevmode\phantomsection\label{exercise:C-131}\label{exercise:memory-single-write}\exercisemeta{基础}{5}{\hyperref[hint:memory-single-write]{提示} · \hyperref[solution:C-131]{解答第~\pageref*{solution:C-131}~页}}\textbf{【写入再读出】} 只存一条记忆，$\vect k^\top=(0.6,0.8)$、$\vect v^\top=(2,-1)$。算出 $\mathcal{M}=\vect k\vect v^\top$ 与 $\vect k^\top\mathcal{M}$。再用结合律解释，为什么单位 Key 读回自己的 Value？
 \item[\textbf{C-132.}] \leavevmode\phantomsection\label{exercise:C-132}\label{exercise:memory-cross-talk}\exercisemeta{标准}{6}{\hyperref[hint:memory-cross-talk]{提示} · \hyperref[solution:C-132]{解答第~\pageref*{solution:C-132}~页}}\textbf{【找出串扰】} 取 $\vect k_A^\top=(1,0)$、$\vect k_B^\top=(0.6,0.8)$、$\vect v_A^\top=(1,0)$、$\vect v_B^\top=(0,1)$。将两条外积相加写入 $\mathcal{M}$，求 $\vect k_A^\top\mathcal{M}$。哪一项来自 B？再写出一般的交叉项，解释 Key 不正交时为什么会串扰。
@@ -351,7 +351,7 @@ $\mathcal{M}_0=0$、$\eta=1$。交换写入顺序，先写 B 再写 A。
 与正文的 A 后 B 结果比较，判断哪条最新记忆被精确修正。 用 NumPy 从零实现顺序 Delta 写入，交付两种写入次序的最终状态、两条重读值及误差范数；解释为什么交换次序后旧记录的误差不会自动消失。
 \end{enumerate}
 \Needspace{6\baselineskip}
-\subsubsection*{第~\ref*{intro:nonlinear-memory}~章 · 非线性检索：从 MLP 视角到记忆容量\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:nonlinear-memory}~页）}}
+\subsubsection*{第~\ref*{intro:nonlinear-memory}~章 · 非线性检索：压低弱匹配，能存下更多记忆吗？\enspace{\mdseries\footnotesize（正文第~\pageref*{intro:nonlinear-memory}~页）}}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{C-136.}] \leavevmode\phantomsection\label{exercise:C-136}\label{exercise:memory-relu-read}\exercisemeta{基础}{5}{\hyperref[hint:memory-relu-read]{提示} · \hyperref[solution:C-136]{解答第~\pageref*{solution:C-136}~页}}若 $K=\begin{bmatrix}1&2\\3&1\end{bmatrix}$、$\vect{x}^\top=(1,-1)$，计算 $\vect{x}^\top K^\top$ 与 $\relu(\vect{x}^\top K^\top)$，并说明哪条记忆被关闭。
 \item[\textbf{C-137.}] \leavevmode\phantomsection\label{exercise:C-137}\label{exercise:memory-pairing-shape}\exercisemeta{标准}{5}{\hyperref[hint:memory-pairing-shape]{提示} · \hyperref[solution:C-137]{解答第~\pageref*{solution:C-137}~页}}\textbf{找错：}某人把 Key 改成四行、Value 仍留三行，声称只要特征宽度没变就能继续用匹配权重乘 Value。指出形状问题。
