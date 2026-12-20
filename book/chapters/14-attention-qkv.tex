@@ -20,7 +20,7 @@ Attention（注意力）是一种按相关性读取信息的方法：
 \subsection{从逐步传递到直接读取}
 
 \conceptlink{rnn}{RNN} 让模型按顺序读，前文要经过一份份状态才能传到当前位置。
-先比较两条信息路径：
+先比较两条信息路径：第 3 步怎样用上第 1 个词的信息？
 \input{figures/attention-rnn-bridge}
 RNN 的第 3 步能读到\textbf{上一份状态} $h_2$；
 想重点利用第 1 个词的信息，就要靠这份状态此前保留了相关内容。

@@ -105,7 +105,7 @@ Token 化影响上下文成本，却\textbf{不会自动赋予 ID 语义}。
 \textbf{不允许跨训练段落合并}。
 \Needspace{14\baselineskip}
 每轮统计全部段落内部的\textbf{相邻 Token 对}，合并出现次数最多的一对，
-并将新 Token 加入词表。逐轮计数与合并如下：
+并将新 Token 加入词表。逐轮执行，看合并怎样让词表增长：
 
 \begin{center}\small
 \tagpdfsetup{table/header-rows={1}}
@@ -133,7 +133,7 @@ Token 化影响上下文成本，却\textbf{不会自动赋予 ID 语义}。
 \subsection{真实中文切分：Qwen2.5 也切成四项，ID 却完全不同}
 \phantomsection\label{sec:chinese-tokenization}
 \label{experiment:real-chinese-tokenizer}
-把“春天花开了。”交给真实模型 Qwen2.5-0.5B 的分词器（不添加特殊 Token），得到：
+把“春天花开了。”交给真实模型 Qwen2.5-0.5B 的分词器（不添加特殊 Token），再与教学词表的 ID 对照：
 \begin{center}\small
 \tagpdfsetup{table/header-rows={1}}
 \begin{tabular}{@{}lrr@{}}\toprule
