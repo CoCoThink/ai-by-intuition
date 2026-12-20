@@ -130,7 +130,7 @@ Token 化影响上下文成本，却\textbf{不会自动赋予 ID 语义}。
 \noindent{\sffamily\footnotesize\color{blue}\textbf{［复算］}}
 执行 \texttt{python3 scripts/bpe\_demo.py} 可以重放两轮计数与合并。
 
-\subsection{真实中文切分：同一句话进入 Qwen2.5}
+\subsection{真实中文切分：Qwen2.5 也切成四项，ID 却完全不同}
 \phantomsection\label{sec:chinese-tokenization}
 \label{experiment:real-chinese-tokenizer}
 把“春天花开了。”交给真实模型 Qwen2.5-0.5B 的分词器（不添加特殊 Token），得到：

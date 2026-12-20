@@ -65,7 +65,7 @@ $K:T_k\times d_k$、$V:T_k\times d_v$，
 \end{equation}
 这里 $\mathcal{M}:d_k\times d_v$，$\vect{x}^\top:1\times d_k$，读取输出仍是一行。
 
-\subsubsection{两条记忆的二维例子}
+\subsubsection{两条二维记忆：Key 不垂直就会串扰}
 \[
 \vect{k}_A^\top=(1,0),\quad \vect{v}_A^\top=(1,0),\qquad
 \vect{k}_B^\top=(0.6,0.8),\quad \vect{v}_B^\top=(0,1).
@@ -126,7 +126,7 @@ A 要求 $\vect{m}_1^\top=(1,0)$；B 要求 $0.6\vect{m}_1^\top+0.8\vect{m}_2^\t
 负权重在这里用于\textbf{抵消交叉干扰}。
 但如果约束不相容，线性层并不能任意精确存取无限多条关联。
 
-\subsection{从误差修正到 Delta 写入}
+\subsection{Delta 写入：对记忆状态走一步梯度下降}
 \phantomsection\label{concept:delta-rule}
 前面已知道怎样让一个矩阵拟合目标。现在每次只来一条配对，
 能否像 Mini-batch 训练一样，先看当前误差，再走一步负梯度？

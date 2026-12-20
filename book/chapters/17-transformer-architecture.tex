@@ -109,7 +109,7 @@ FFN 的中间表示记为 $F_{\rm mid}$，与整个 Block 的输出相区分。
 生成时未来 Token 尚未输入，因此不存在一份可直接偷看的未来答案；
 生成仍沿用同一套因果可见性规则，使训练和生成遵守相同的信息方向。
 
-\subsection{原始 Transformer 与现代 Decoder-only LLM}
+\subsection{原版用编码器加解码器，生成式 LLM 多只用解码器}
 \phantomsection\label{concept:cross-attention}
 
 经典 Encoder--Decoder Transformer 包含：编码器自注意力、解码器被掩码的自注意力，以及解码器对编码器输出的交叉注意力。交叉注意力的 Query 来自解码器，Key 和 Value 来自编码器。

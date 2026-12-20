@@ -150,7 +150,7 @@ $z=w_1x+b_1$、$h=\relu(z)$、$\widehat{y}=w_2h+b_2$。
 不要反传到某一层就立刻修改那一层，否则同一步会混用新旧权重。
 \end{warningbox}
 
-\subsection{把前面的数学连成一次真正的学习}
+\subsection{完整走一次学习：前向、反传、更新、再预测}
 \label{sec:end-to-end-step}
 
 前面已经会用函数前向计算、用损失衡量误差，并沿两层计算链反传梯度。

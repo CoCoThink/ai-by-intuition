@@ -8,7 +8,7 @@
 如果下一 Token 的正确预测还取决于\textbf{前面说过什么}，
 一个只看当前位置的函数能区分这些不同上下文吗？
 
-\subsection{同一个当前词，两段不同的前文}
+\subsection{前文不同，只看“开了”的模型却给出相同预测}
 \phantomsection\label{partq:context}
 
 试着设计两条不同上下文：
@@ -27,7 +27,7 @@
 不同前文没有进入它的输入。
 要用 MLP 处理上下文，就要把前文也送进它的输入。
 
-\subsection{只看当前词的模型过不了的对照任务}
+\subsection{\texorpdfstring{对照任务：只看当前词，平均损失至少是 $\ln2$}{对照任务：只看当前词，平均损失至少是 ln 2}}
 \phantomsection\label{experiment:context-contrast}
 开篇用“冬天，窗，开了”展示不同前文；为了让对照只改变前文，下面把中间词统一成“花”，并设置不同的下一词目标。
 取两条输入 $[\text{春天},\text{花}]$ 与 $[\text{冬天},\text{花}]$，
@@ -194,7 +194,7 @@ $\tanh$ 是\textbf{逐元素非线性函数}，
 若使用状态预测下一个 Token，
 再乘以 $d_h\times|\mathcal V|$ 的词表权重就能得到候选分数。
 
-\subsection{RNN 的限制，正好引出下一个问题}
+\subsection{RNN 的局限：早期信息逐步衰减，只能依次计算}
 \phantomsection\label{concept:long-term-dependency}
 \phantomsection\label{concept:lstm}
 
