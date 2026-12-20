@@ -125,7 +125,7 @@ python3 scripts/validate_mathml_af.py book/build/main.pdf --minimum 1000
 
 ### 正文
 
-正文共 34 章。前七部分为主线，第八、九部分为扩展路径；文件名前缀与当前印刷章号对应。
+文件名前缀与当前印刷章号对应；部分的分工见 [README](README.md#全书结构)。
 
 | 部分 | 章节源码（按印刷顺序） |
 |---|---|

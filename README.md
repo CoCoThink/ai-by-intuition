@@ -40,11 +40,11 @@
 
 ## 本地构建
 
-在仓库根目录运行 `bash scripts/build_book.sh`，产物为 `book/build/main.pdf`，封面底部和附录 G 自动印出当前 Git 提交号。环境准备和检查命令见[构建说明](CONTRIBUTING.md#本地构建)。
+在仓库根目录运行 `bash scripts/build_book.sh`，产物为 `book/build/main.pdf`。环境准备和检查命令见[构建说明](CONTRIBUTING.md#本地构建)。
 
 ## 修改与反馈
 
-写作约定、源码对照、生成器、构建检查和发布流程统一见[编写与维护指南](CONTRIBUTING.md)。阅读中遇到问题，请通过 [Issues](https://github.com/CoCoThink/ai-by-intuition/issues) 反馈，并注明 PDF 提交号、章节及复算步骤。
+写作约定、源码对照、生成器、构建检查和发布流程统一见[编写与维护指南](CONTRIBUTING.md)。阅读中遇到问题，请通过 [Issues](https://github.com/CoCoThink/ai-by-intuition/issues) 反馈，需要写明的信息见[勘误与反馈](CONTRIBUTING.md#勘误与反馈)。
 
 ## 开放许可证与转载
 
