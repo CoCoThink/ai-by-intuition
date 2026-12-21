@@ -4,10 +4,9 @@
 \phantomsection\label{concept:mlp}
 \label{intro:mlp}
 
-前面已学会行向量右乘矩阵；\hyperref[part:learning]{训练基础部分}也亲手训练过两层标量网络。
-现在把同一结构推广到多个输入特征与隐藏单元，并在\hyperref[sec:mlp-matrix-gradient]{本章后面}用矩阵写出同一套反向传播。
-MLP（多层感知机）用多层可训练计算组合特征。本章先用两次线性投影和中间的 ReLU，
-走完“前向、损失、反向、更新、再前向”的完整过程。
+\hyperref[part:learning]{训练基础部分}亲手训练过两层标量网络；把其中的标量换成向量与矩阵，同一套前向、反传与更新规则就能一次处理多个输入特征与隐藏单元。
+这样的网络叫 MLP（多层感知机），用多层可训练计算组合特征。本章用两次线性投影夹一个 ReLU，
+走完“前向、损失、反向、更新、再前向”的完整过程，并在\hyperref[sec:mlp-matrix-gradient]{本章后面}用矩阵写出反向传播。
 
 \subsection{什么是神经元、输入层、隐藏层与输出层？}
 \phantomsection\label{concept:neuron}

@@ -6,11 +6,10 @@
 \phantomsection\label{concept:in-context-learning}
 
 
-前面用五项词表和三维网络演示了下一 Token 计算。
-下面换用能够处理报告文本的预训练语言模型。
-文字仍然经过 Tokenizer、Embedding、Transformer 和输出头，
-输出也仍是下一 Token 概率；处理这次请求时，该模型的参数保持固定。
-助手在这条计算链外增加任务说明、文件读取和结果校验。
+预训练只练续写下一 Token，处理请求时参数也保持固定；所谓临时学会新任务，
+是模型在本次前向计算中从提示里的说明和示例读出要做什么。
+从本章起换用能够处理报告文本的预训练语言模型：文字仍然经过 Tokenizer、Embedding、Transformer 和输出头，
+输出也仍是下一 Token 概率。助手在这条计算链外增加任务说明、文件读取和结果校验。
 
 \input{figures/model-to-assistant}
 

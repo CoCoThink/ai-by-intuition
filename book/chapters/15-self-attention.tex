@@ -7,15 +7,14 @@
 \phantomsection\label{concept:self-attention}
 
 
-上一章使用 $W_Q=I_2$、$W_K=\begin{bmatrix}1&0\\1&1\end{bmatrix}$、
-$W_V=I_2$ 得到了\textbf{不对称}的匹配分数。
-这里保持同一套投影与输入，先在不缩放、不加因果掩码的条件下复核最后一条 Query，
-再\textbf{对所有行并行归一化和读取 Value}。
-相比\hyperref[intro:attention-qkv]{更早的未投影例子}，
-现在 Key 已经由独立的矩阵生成。
+上一章用投影后的 Q/K/V 只算了最后一个位置的读取；把三个位置的 Query 排成矩阵 $Q$，
+一次矩阵运算就能让\textbf{所有位置同时读取}。
+这里保持上一章的输入与投影 $W_Q=I_2$、$W_K=\begin{bmatrix}1&0\\1&1\end{bmatrix}$、
+$W_V=I_2$：Key 由独立矩阵生成，匹配分数\textbf{不对称}。
+先在不缩放、不加因果掩码的条件下复核最后一条 Query，再对所有行并行归一化和读取 Value。
 
 最后一条 Query $\vect q^\top=(1,1)$ 的权重为 $(0.090,0.245,0.665)$，
-读取结果为 $(0.755,0.910)$。把三个位置的 Query 一起写成 $Q$，就能并行完成全部行的读取。
+读取结果为 $(0.755,0.910)$。
 
 \Needspace{23\baselineskip}
 \subsection{\texorpdfstring{为什么是 $K^\top$ 而不是 $K$？}{为什么是 K 转置而不是 K？}}
