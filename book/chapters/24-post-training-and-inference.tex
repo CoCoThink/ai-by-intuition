@@ -73,6 +73,9 @@ SFT 的损失掩码再决定哪些回答位置计分。
 
 \input{figures/training-context-branches}
 
+同一份格式示范，放进 Prompt 只影响这一次回答，参数 $\theta$ 不变；
+做成 SFT 样本反传更新后，参数才变成 $\theta'$，以后的回答都受影响。
+
 \subsection{偏好学习：一个问题怎样选择更有用的回答}
 \phantomsection\label{concept:rlhf}
 

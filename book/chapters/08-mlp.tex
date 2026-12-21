@@ -166,6 +166,7 @@ $W_1:d_0\times d_1$，$W_2:d_1\times d_2$，偏置在相应层的行上相加。
 
 \input{figures/batch-linear-map}
 
+三行共用同一个 $W_1$，一次矩阵乘法就算完整批；反传时，各行对共享参数的梯度要相加：
 $N$ 行批量输入时，$\partial L/\partial W_2=H^\top\Delta$，其中 $H:N\times d_1$、$\Delta:N\times d_2$ 逐行堆叠各样本的隐藏值与输出梯度；若损失取样本均值，先把每行输出梯度除以 $N$。
 
 \subsection{\texorpdfstring{{\symboliconfont ★} 从两层推广到任意 $N_{\rm layer}$ 层}{★ 从两层推广到任意层数}}

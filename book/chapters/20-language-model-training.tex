@@ -282,10 +282,9 @@ E_{20}[5]&\approx(0.1734,\,-0.2188,\,1.3136).
 \Needspace{74mm} % keep all nine coordinate bars with their caption
 \input{figures/embedding-training-projection}
 
-图中逐项画的是 $E_{20}-E_0$，\textbf{三维坐标一个也没有省略}：
-横向右侧表示该坐标增加，左侧表示减少，柱长代表变化幅度。
-“花”的第二坐标变化最大（约 $-0.2190$），
-这些坐标记录了梯度怎样推动输入向量。
+\textbf{三个 Token 中，“花”的向量移动最多}：三个坐标的变化都超过 $0.12$，第二坐标约 $-0.2190$；
+“开了”变化最小，都不到 $0.07$。
+图中逐项画的是 $E_{20}-E_0$，\textbf{三维坐标一个也没有省略}；柱向右表示该坐标增加，向左表示减少。
 
 
 \subsection{怎样独立复算数值与梯度？}
