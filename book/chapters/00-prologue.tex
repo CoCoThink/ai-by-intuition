@@ -62,7 +62,7 @@ left=5mm,right=5mm,top=3mm,bottom=3mm]
 
 \subsection*{同一个例子，会从文字走到数学}
 
-接下来我们会反复用到这条短句：
+从文字到矩阵，全书的手算都围绕这条短句：
 \[
 \text{“春天”}\ \longrightarrow\ \text{“花”}\
 \longrightarrow\ \text{“开了”}\ \longrightarrow\ \text{“。”}
@@ -70,7 +70,7 @@ left=5mm,right=5mm,top=3mm,bottom=3mm]
 我们约定一个只有五个候选的简化词表，将这句话切为四个 Token，
 编号为 $[2,4,5,3]$，另留编号 $1$ 表示“其他”。
 这里的词表 ID 与位置都从 $1$ 开始编号。
-全书的手算数据沿用这份约定：数字由我们设定，用来观察运算过程，模型中的参数则需要通过训练学习。
+后面的手算数字也由我们设定，用来观察运算过程；模型中的参数则需要通过训练学习。
 
 \chapterchecktasks{prologue}{理解与复算}{
 \item \textbf{练习题：}把“春天 花 开了 。”当作训练文本，写出每一步给模型看的前文和要预测的下一个 Token。一共有几道题？\chapterinlinehint{从第一个 Token 开始，每次多看一个 Token。}

@@ -244,8 +244,8 @@ $20$ & $0.483173$ & $[4,5,3]$ & 三位置在本样本均预测正确\\
 
 
 \subsection{训练前后，Attention 究竟怎样变化？}
-下面两列都取同一个三位置输入；行是 Query，列是 Key，未来位置仍被遮蔽。
-对三维主例的全部参数做全批次梯度下降（每步同步更新），学习率 $0.04$、共 $20$ 步：
+\textbf{训练 20 步后，“开了”更多地读取“花”。}两列取同一个三位置输入，行是 Query、列是 Key，未来位置仍被遮蔽；
+训练对三维主例的全部参数做全批次梯度下降（每步同步更新），学习率 $0.04$：
 \begin{center}\small
 \tagpdfsetup{table/header-rows={1}}
 \begin{tabularx}{\linewidth}{@{}p{23mm}XX@{}}\toprule

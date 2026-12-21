@@ -10,7 +10,7 @@
 
 \subsection{从一条计算链理解链式法则}
 
-先看一台三级机器：
+调整第一层的 $w_1$ 一点点，最后的损失会变多少？先看一台三级机器：
 \[
 x\xrightarrow{\times\,w_1}h
 \xrightarrow{\times\,w_2}\widehat{y}
@@ -19,7 +19,6 @@ x\xrightarrow{\times\,w_1}h
 令 $h=w_1x$、$\widehat{y}=w_2h$、$L=\tfrac12(\widehat{y}-y)^2$。
 这里只有一个样本，所以不再像前几章那样对三点求平均；
 系数 $\tfrac12$ 只为让导数 $\partial L/\partial\widehat{y}=\widehat{y}-y$ 更简洁。
-现在要问：调整 $w_1$ 一点点，最后的损失 $L$ 会变多少？
 
 最直接的做法是把整个函数展开，但神经网络可以有数十乃至更多层。链式法则沿着计算路径，把各步的\textbf{局部变化率}相乘：
 \begin{equation}

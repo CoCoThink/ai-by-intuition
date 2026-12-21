@@ -79,12 +79,13 @@ python3 scripts/teaching_reference.py --json
 参考实现同时核对语义、首尾 ID 查表、目标列及梯度；本例第一位置正确类概率
 从 $0.261653$ 升至 $0.326865$，第二位置从 $0.050747$ 升至 $0.068548$。
 
-PyTorch 自动求导与 NumPy 手工反传是\textbf{两种独立实现途径}；跨硬件和 Torch 版本时，浮点结果按数值容差比较。
+PyTorch 自动求导与 NumPy 手工反传是\textbf{两种独立实现}；跨硬件和版本时按容差比较。
 
 
 \subsection{完整 20 步轨迹：三个位置何时预测正确？}
 
-如果不安装 PyTorch，也可以只安装 NumPy，在仓库根目录执行：
+位置 3 一开始就猜对，位置 1 在第 1 步改对，位置 2 要到第 9 步才猜对，此后三位置一直全对。
+不安装 PyTorch 也能复算：只装 NumPy，在仓库根目录执行：
 \begin{verbatim}
 python3 scripts/teaching_trace.py
 \end{verbatim}
