@@ -465,6 +465,7 @@ MoE 的\emph{总参数量}与每 Token 激活量分开计数。
 \end{center}
 \tagstructend
 
+这些方向都在压低随长度增长的计算或内存，代价是远距离读取变间接或需另设选择与更新规则。
 判断扩展性时，先标明节约的是训练分数矩阵、解码 KV Cache，还是单 Token 计算。
 这三个对象分别计量，后面的例子据此对照。
 
@@ -580,6 +581,7 @@ Dense 全量 Attention & 局部/稀疏 Attention、Gated DeltaNet、Mamba 或混
 \bottomrule
 \end{tabularx}
 \end{center}
+表中每个新名字都替换一处经典部件：先找它替换了哪一处，再按第三列核对代价。
 
 \phantomsection\label{concept:yarn}这里 \textbf{YaRN} 是基于 RoPE 的长上下文扩展方向，
 \textbf{NoPE} 表示某些设计不在该层显式加入位置编码，

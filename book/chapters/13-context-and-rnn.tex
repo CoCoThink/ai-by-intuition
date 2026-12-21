@@ -153,6 +153,8 @@ RNN 额外增加了从上一步状态到下一步状态的通路。
 \bottomrule
 \end{tabularx}
 \end{center}
+\textbf{RNN 用等待换来了前文}：第 3 步能间接读到前文，
+代价是必须等前一步算完，不能像逐 Token MLP 那样让各位置同时计算。
 
 \subsection{用向量和矩阵写出 RNN}
 \phantomsection\label{concept:time-step}

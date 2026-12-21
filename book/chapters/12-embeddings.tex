@@ -24,6 +24,8 @@ One-hot & $(0,1,0,0,0)$ & 不引入虚假的 ID 大小关系，但维度随词�
 \bottomrule
 \end{tabularx}
 \end{center}
+直接用 ID 会引入虚假的大小关系，One-hot 的维度随词表增长，人工特征又难以穷举；
+\textbf{可训练 Embedding 用固定宽度的向量表示每个 ID，数值交给训练决定}。
 ID 4 的 One-hot 行向量是 $(0,0,0,1,0)$。
 不同 One-hot 类别互相正交，点积为零，
 “花”与“春天”的语境关联要由后续训练建立。

@@ -33,8 +33,9 @@ F_{\rm out}=F_{\rm mid}W_{\rm down}+\vect b_{\rm down}.
 \bottomrule
 \end{tabularx}
 \end{center}
-$d_{\rm ff}$ 是 FFN 的中间宽度。它可以大于 $d_{\rm model}$，
-但\textbf{不要求固定为四倍}。
+上投影把每行变成中间宽度 $d_{\rm ff}$，下投影再变回 $d_{\rm model}$，
+所以\textbf{FFN 的输出与输入形状相同}，可以直接加回残差。
+$d_{\rm ff}$ 可以大于 $d_{\rm model}$，但\textbf{不要求固定为四倍}。
 
 \subsection{手算一个两 Token 的 FFN}
 
@@ -121,6 +122,8 @@ FFN & 每个 Token 的特征 & 非线性变换当前表示\\
 \bottomrule
 \end{tabularx}
 \end{center}
+三者分工不重叠：Attention 在位置之间搬运信息，FFN 在每个位置内变换特征，
+输出头最后把特征换成词表分数。
 
 
 \chapterchecktasks{ffn-output-head}{理解与复算}{
