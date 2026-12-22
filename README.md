@@ -8,15 +8,15 @@
 
 本书写给想弄清“语言模型和 AI 助手到底怎样计算”的读者。会解简单方程、代入函数，就可以开始阅读。不要求先学过线性代数、概率或深度学习；对数、导数等运算生疏时，可以结合正文例子查阅数学速查。选择动手路线，还需要能运行 Python 脚本。
 
-复算一次从输入到损失、反向传播和参数更新的完整循环；解释 Q/K/V、因果 Mask、FFN 与输出头的分工；从模型配置估算 KV Cache；区分模型生成、检索、工具执行与权限检查的职责。
+读完后，你能复算一次从输入到损失、反向传播和参数更新的完整循环；解释 Q/K/V、因果 Mask、FFN 与输出头的分工；从模型配置估算 KV Cache；区分模型生成、检索、工具执行与权限检查的职责。
 
 主线用小模型展示完整计算，另有真实模型的配置与运行对照。训练、微调和部署侧重原理与估算，不提供生产工程的完整操作教程；视觉扩展介绍图像输入，不展开图像、音频生成，也不系统展开拒答与安全对齐训练。
 
 ## 获取 PDF
 
-当前维护的是**主分支草稿，尚未发布正式 Release**。从 [Build one PDF book](https://github.com/CoCoThink/ai-by-intuition/actions/workflows/build-latex.yml) 中对应提交的成功运行下载 `ai-by-intuition-book` 工件；同次运行的 `pdfua2-machine-audit` 工件提供机器审计。
+当前维护的是**主分支草稿，尚未发布正式 Release**。从 [Build one PDF book](https://github.com/CoCoThink/ai-by-intuition/actions/workflows/build-latex.yml) 中对应提交的成功运行下载 `ai-by-intuition-book` 工件；同次运行的 `pdfua2-machine-audit` 工件提供机器审计。仓库不提交编译后的 PDF。
 
-仓库不提交编译后的 PDF。
+也可以在仓库根目录运行 `bash scripts/build_book.sh` 自行构建，产物为 `book/build/main.pdf`；环境准备见[本地构建](CONTRIBUTING.md#本地构建)。
 
 ## 全书结构
 
@@ -36,15 +36,11 @@
 | 八 · 视觉（扩展） | CNN 和 ViT 怎样把图像接到同一个 Transformer 主干？ |
 | 九 · 联想记忆（扩展） | 外积、串扰和 Delta 规则怎样从“存入与取出”重看 Attention？ |
 
-附录 A–G 依次是阅读、数学与形状速查、三维实验与复算脚本、按章题库与累积复习、参考答案、术语表与索引、来源、版本与带日期断言。源码与章节的对应见[源码导览](CONTRIBUTING.md#源码导览)。
-
-## 本地构建
-
-在仓库根目录运行 `bash scripts/build_book.sh`，产物为 `book/build/main.pdf`。环境准备和检查命令见[构建说明](CONTRIBUTING.md#本地构建)。
+附录 A–G 依次是阅读、数学与形状速查、三维实验与复算脚本、按章题库与累积复习、参考答案、术语表与索引、来源、版本与带日期断言。
 
 ## 修改与反馈
 
-写作约定、源码对照、生成器、构建检查和发布流程统一见[编写与维护指南](CONTRIBUTING.md)。阅读中遇到问题，请通过 [Issues](https://github.com/CoCoThink/ai-by-intuition/issues) 反馈，需要写明的信息见[勘误与反馈](CONTRIBUTING.md#勘误与反馈)。
+阅读中遇到问题，请通过 [Issues](https://github.com/CoCoThink/ai-by-intuition/issues) 反馈，需要写明的信息见[勘误与反馈](CONTRIBUTING.md#勘误与反馈)。参与修改前先读[编写与维护指南](CONTRIBUTING.md)。
 
 ## 开放许可证与转载
 
