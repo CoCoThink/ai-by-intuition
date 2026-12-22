@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# CI-only cache staging: never restore a PDF or latexmk's up-to-date state.
+# CI-only cache staging: never restore a PDF or the .source-revision marker, so
+# build_book.sh always forces a full pass. latexmk's database only lets it stop
+# after that pass when the auxiliary files come out identical (compared by MD5).
 set -euo pipefail
 
 if [[ "${1:-}" == environment && "$#" == 1 ]]; then
@@ -23,6 +25,7 @@ book_build_dir="$3"
 book_cache_environment="$4"
 book_aux_files=(
   main.aux main.toc main.out main.lof main.lot main-luamml-mathml.html
+  main.fdb_latexmk
 )
 
 case "$book_cache_mode" in
