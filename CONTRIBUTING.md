@@ -139,7 +139,7 @@ python3 -m pip install -r requirements-book.txt
 bash scripts/build_book.sh
 ```
 
-产物为 `book/build/main.pdf`。完整编译通常跑两到三轮，每轮约 80 秒；等 `latexmk` 全部结束后再读取 PDF 与 `.aux`。日常修订保留 `book/build/`，不必删除。
+产物为 `book/build/main.pdf`。每轮约 77 秒，内存峰值约 4.4 GB，不要同时编译多份。页码、标签和公式都没变时一轮结束，否则通常两到三轮；等 `latexmk` 全部结束后再读取 PDF 与 `.aux`。日常修订保留 `book/build/`，不必删除。
 
 - **草稿构建**：`BOOK_DRAFT=1 bash scripts/build_book.sh` 去掉结构标签与 MathML，每轮约 40 秒，产物在 `book/build/draft/main.pdf`。标题、图和行间公式附近的间距会差几磅，分页、留白和章首位置以默认构建为准。草稿不运行 `--pdf` 检查，也不交付。
 - **更换输出目录**：设置 `BOOK_BUILD_DIR`，相对路径从仓库根目录计算，绝对路径可在仓库之外（例如 WSL 中的 Linux 文件系统）。成品检查的 PDF、日志和 `.aux` 路径相应改为该目录。

@@ -29,6 +29,24 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage[most]{tcolorbox}
+% Build speed only, no visual effect. pgfmath runs \selectfont for every length so
+% that em/ex resolve inside pictures; under ctex each call also reselects the Chinese
+% fonts and copies LuaTeX-ja's parameter table. Lengths need the Latin font alone.
+\makeatletter
+\newcommand{\book@speedwarning}[1]{\PackageWarning{book}{#1 not patched: same PDF, slower build}}
+\expandafter\let\expandafter\book@lengthfont\csname selectfont \endcsname
+\patchcmd\book@lengthfont{\UseHook{selectfont}}{}{%
+  \patchcmd\pgfmathsetlength{\pgfmath@selectfont}{\book@lengthfont}{}{\book@speedwarning{pgfmathsetlength}}%
+  \patchcmd\pgfmathaddtolength{\pgfmath@selectfont}{\book@lengthfont}{}{\book@speedwarning{pgfmathaddtolength}}%
+  \expandafter\patchcmd\csname pgfmathparse@@\endcsname
+    {\pgfmath@selectfont}{\book@lengthfont}{}{\book@speedwarning{pgfmathparse}}%
+}{\book@speedwarning{selectfont}}
+% Bookmarks record source line numbers in the .aux file for warning messages only.
+% Without them, adding a source line no longer forces latexmk into another full pass.
+\AddToHook{package/bookmark/after}{%
+  \patchcmd\BKM@InitSourceLocation{\edef\BKM@srcline{\the\inputlineno}}{\let\BKM@srcline\@empty}%
+    {}{\book@speedwarning{bookmark source lines}}}
+\makeatother
 \usepackage{fancyhdr}
 % Heading styles are configured by ctexset; titlesec suppresses tagged H1/H2 headings.
 \usepackage{xurl}
