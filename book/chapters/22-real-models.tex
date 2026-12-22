@@ -223,7 +223,7 @@ GPT-2 属于 Decoder-only 家族；与原论文翻译架构的对照见
 训练资料的来源、去重与配比见\sectionentry{sec:data-engineering}。
 
 \chapterchecktasks{real-models}{理解与复算}{
-\item \textbf{形状：}GPT-2 small 的隐藏宽度为 $768$，采用 $12$ 个等宽头。每个头宽是多少？这是否直接决定模型拥有多少层？\chapterinlinehint{用隐藏宽度除以头数，再单独检查层数配置。}
+\item \textbf{形状：}GPT-2 small 的隐藏宽度为 $768$，采用 $12$ 个等宽头。每个头宽是多少？由此能推出模型有多少层吗？\chapterinlinehint{用隐藏宽度除以头数，再单独检查层数配置。}
 \item \textbf{估算：}忽略偏置，令每层 Attention 投影参数约 $4d^2$、FFN 参数约 $8d^2$。代入 $d=768$，哪个组件占更多层内参数？\chapterinlinehint{先比较两个参数公式的系数。}
 \item \textbf{找错：}同学在三维玩具任务上降低了损失，便声称它已具备大型模型的能力。还缺哪两类独立证据？\chapterinlinehint{分别列出未见任务评测与事实核验所需证据。}
 }

@@ -59,7 +59,7 @@
 \item[\hyperref[check:nonlinearity]{2}] \leavevmode\phantomsection\label{hint:nonlinearity:2}先算 ReLU 括号里的数。
 \item[\hyperref[check:nonlinearity]{3}] \leavevmode\phantomsection\label{hint:nonlinearity:3}分别看折角两侧的斜率。
 \end{answerhints}
-\checkanswer{1}{比较}$(ax+b)c+d=(ac)x+(bc+d)$，仍为一次仿射变换。
+\checkanswer{1}{推导}$(ax+b)c+d=(ac)x+(bc+d)$，仍为一次仿射变换。
 \par\checkanswer{2}{手算}$f(0)=\relu(-1)=\answerresult{0}$；$f(1)=\relu(1)=\answerresult{1}$。
 \par\checkanswer{3}{预测}左侧为常值零、斜率 $0$；右侧斜率为 $2$，因此可以表示折角两边不同的变化率。
 \par\Needspace{8\baselineskip}
@@ -174,11 +174,11 @@
 \item[\hyperref[check:context-and-rnn]{3}] \leavevmode\phantomsection\label{hint:context-and-rnn:3}先问可变历史如何放进固定宽度输入。
 \item[\hyperref[check:context-and-rnn]{4}] \leavevmode\phantomsection\label{hint:context-and-rnn:4}先看公式里前一步的状态从哪里进入。
 \item[\hyperref[check:context-and-rnn]{5}] \leavevmode\phantomsection\label{hint:context-and-rnn:5}从 $h_0=0$ 起逐步代入。
-\item[\hyperref[check:context-and-rnn]{6}] \leavevmode\phantomsection\label{hint:context-and-rnn:6}检查更新状态所需的先后依赖。
+\item[\hyperref[check:context-and-rnn]{6}] \leavevmode\phantomsection\label{hint:context-and-rnn:6}只追踪第一个输入多出的 $2$，每过一步乘一次递推系数。
 \end{answerhints}
 \checkanswer{1}{预测}不能。输入只保留当前 Token 时，两句进入函数的是同一个表示，输出无法仅因不可见的前文改变。
 \par\checkanswer{2}{手算}两句都得到 $\answerresult{7}$。
-\par\checkanswer{3}{找错}需要固定输入长度／截断和相应参数或计算预算；直接拼接不能免费覆盖无限历史。
+\par\checkanswer{3}{找错}一是输入长度必须固定，超出窗口的历史会被截断；二是窗口越长，输入宽度、参数与计算量越大。直接拼接不能免费覆盖无限历史。
 \par\checkanswer{4}{流程}每一步根据 $x_t$ 与 $h_{t-1}$ 计算 $h_t$；状态把部分历史摘要传给未来位置。
 \par\checkanswer{5}{手算}$h_1=\answerresult{2}$，$h_2=0+0.5\cdot2=\answerresult{1}$，$h_3=1+0.5\cdot1=\answerresult{1.5}$。
 \par\checkanswer{6}{预测}第一个输入增加 $2$，经两次系数 $0.5$ 传播，到 $h_3$ 增加 $2(0.5)^2=\answerresult{0.5}$，变为 $2$。
@@ -276,7 +276,7 @@
 \item[\hyperref[check:real-models]{2}] \leavevmode\phantomsection\label{hint:real-models:2}分别写出四张 Attention 投影和两张 FFN 的元素数。
 \item[\hyperref[check:real-models]{3}] \leavevmode\phantomsection\label{hint:real-models:3}先问损失来自哪份数据和哪种目标。
 \end{answerhints}
-\checkanswer{1}{形状}$768/12=\answerresult{64}$；每头宽度不直接给出层数。
+\checkanswer{1}{形状}$768/12=\answerresult{64}$；不能推出层数，层数由配置单独给出。
 \par\checkanswer{2}{估算}Attention 约 $4\cdot768^2$，FFN 约 $8\cdot768^2$，后者约为前者两倍（按题设简化）。
 \par\checkanswer{3}{找错}训练损失仅反映对应数据目标，还需独立泛化评估与事实／鲁棒性等任务检查。
 \par\Needspace{8\baselineskip}
@@ -395,14 +395,14 @@
 \item[\hyperref[check:key-value-outer-product]{3}] \leavevmode\phantomsection\label{hint:key-value-outer-product:3}先算自身点积，再算交叉点积。
 \item[\hyperref[check:key-value-outer-product]{4}] \leavevmode\phantomsection\label{hint:key-value-outer-product:4}先把交叉点积替换为零。
 \item[\hyperref[check:key-value-outer-product]{5}] \leavevmode\phantomsection\label{hint:key-value-outer-product:5}先计算当前状态对新 Key 的读出。
-\item[\hyperref[check:key-value-outer-product]{6}] \leavevmode\phantomsection\label{hint:key-value-outer-product:6}按两次写入的顺序更新状态。
+\item[\hyperref[check:key-value-outer-product]{6}] \leavevmode\phantomsection\label{hint:key-value-outer-product:6}用 $(1,0)$ 查询，就是取出状态的第一行。
 \item[\hyperref[check:key-value-outer-product]{7}] \leavevmode\phantomsection\label{hint:key-value-outer-product:7}先计算修改 B 的状态会怎样作用于 A。
 \end{answerhints}
 \checkanswer{1}{形状}$\mathcal{M}:2\times3$，$\vect{q}^\top\mathcal{M}:1\times3$。
 \checkanswer{2}{预测}写入与查询都缩为原 Key 的一半，幅度乘 $(0.5)^2=\answerresult{1/4}$，输出为原 Value 的四分之一。
 \checkanswer{3}{手算}$\vect{k}_A^\top\vect{k}_A=1$、$\vect{k}_A^\top\vect{k}_B=0.6$，读出 $\answerresult{(1,0.6)}$。
 \checkanswer{4}{预测}两 Key 正交后交叉点积为零，查询结果回到 $\answerresult{(1,0)}$。
-\checkanswer{5}{定位}先算已有预测 $\vect{k}^\top\mathcal{M}$，残差 $\vect{v}^\top-\vect{k}^\top\mathcal{M}$ 表示还没存好的部分，只写入误差而非原值全量。
+\checkanswer{5}{解释}先算已有预测 $\vect{k}^\top\mathcal{M}$，残差 $\vect{v}^\top-\vect{k}^\top\mathcal{M}$ 表示还没存好的部分，只写入误差而非原值全量。
 \checkanswer{6}{手算}读出 $\answerresult{(0.64,0.6)}$；按 Delta 规则的残差 $\vect{v}_A^\top-\vect{k}_A^\top\mathcal{M}_2=\answerresult{(0.36,-0.6)}$，误差长度约 $0.700$。
 \checkanswer{7}{找错}非正交 Key 之间存在交叉影响；修正 B 会沿共享状态改变 A 的读出。
 \par\Needspace{8\baselineskip}

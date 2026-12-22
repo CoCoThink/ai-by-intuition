@@ -167,7 +167,7 @@ $(132-120)/120=\boxed{10\%}$。
 应用到生成任务时，先定义主张与判定标准，再估计其正确频率。
 
 \chapterchecktasks{rag}{理解与复算}{
-\item \textbf{证据：}要比较 Q1--Q3，Top-2 只返回 Q3 和 Q1。先不计算增长率，指出缺哪份证据，以及系统下一步该怎样办。\chapterinlinehint{把任务所需季度与已返回季度做集合对照。}
+\item \textbf{证据：}要比较 Q1--Q3，Top-2 只返回 Q3 和 Q1。先不计算增长率，指出缺哪份证据，以及系统下一步该做什么。\chapterinlinehint{把任务所需季度与已返回季度做集合对照。}
 \item \textbf{手算：}任务需要 Q1--Q4 四份报表，Top-3 返回 Q4、Q2、去年 Q4（不在任务范围内）。求必需证据的 recall@3；若改取 Top-5 后又命中 Q1、Q3，recall@5 是多少？\chapterinlinehint{先写出必需集合，再数前 $k$ 个结果中命中的必需文档。}
 \item \textbf{找错：}相似度第一名的文档声称“收入 $150$”，是否可以直接替代带来源的 Q3 原表？\chapterinlinehint{分别检查相关性排名、出处、单位与原表口径。}
 }

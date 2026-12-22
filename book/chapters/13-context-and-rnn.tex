@@ -208,7 +208,7 @@ LSTM 和 GRU 可以改善一部分信息保留问题，
 \chapterchecktasks{context-and-rnn}{正文基础六题}{
 \item \textbf{预测：}两句话的最后 Token 相同，但前文一个是否定、一个是肯定。只看最后一个 Token 的网络能否自动区分两句？为什么？\chapterinlinehint{检查函数实际收到的输入是否含有前文。}
 \item \textbf{手算：}两个序列末尾输入均为 $x=3$，同一个逐位置函数 $f(x)=2x+1$ 分别输出什么？\chapterinlinehint{把相同输入代入同一个函数两次。}
-\item \textbf{找错：}同学把过去三个 Token 拼起来当特征，就宣布“任意长历史都能无代价地读到”。还缺少哪两个工程条件？\chapterinlinehint{检查窗口长度和输入维度随历史怎样增长。}
+\item \textbf{找错：}同学把过去三个 Token 拼起来当特征，就宣布“任意长历史都能无代价地读到”。这种做法忽略了哪两项限制？\chapterinlinehint{检查窗口长度和输入维度随历史怎样增长。}
 \item \textbf{流程：}RNN 为什么需要隐藏状态？说明当前输入和前一时刻状态在递推式中如何共同决定下一状态。\chapterinlinehint{在递推式中分别圈出当前输入与历史状态。}
 \item \textbf{手算：}$h_t=x_t+0.5h_{t-1}$，$h_0=0$，输入依次为 $(2,0,1)$。依次求 $h_1,h_2,h_3$。\chapterinlinehint{从初始状态出发，按时间顺序代入。}
 \item \textbf{预测：}把第一个输入由 $2$ 改为 $4$，其余仍为 $(0,1)$。不重新逐项推导全部式子，预测最终 $h_3$ 增大还是减小，变化多少？\chapterinlinehint{只传播首个输入的变化量，逐步乘递推系数。}

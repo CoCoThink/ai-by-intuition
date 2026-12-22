@@ -22,7 +22,7 @@
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{\hyperref[exercise:linear-prediction]{C-002.}}] \leavevmode\phantomsection\label{solution:C-002}\label{solution:linear-prediction}$(-1,1,5)$。
 \item[\textbf{\hyperref[exercise:bias-shift]{C-003.}}] \leavevmode\phantomsection\label{solution:C-003}\label{solution:bias-shift}新预测为 $\answerresult{(0,1,2)}$，残差从 $(0,-2,-1)$ 变为 $(1,-1,0)$。第一个样本更远离真实值，第二、三个更接近，第三个已猜对。
-\item[\textbf{\hyperref[exercise:target-change]{C-004.}}] \leavevmode\phantomsection\label{solution:C-004}\label{solution:target-change}要学习变化后的目标，应收集相应训练或校准样本并更新参数／模型规则；仅更换测试输入不能解决同一 $x$ 对应新标签的问题。\par 输入 $x=3$ 是题目给定的条件。若将它改成另一个数，回答的已经是另一个问题。学习新目标要调整参数或规则，并先确认标签变化的原因。
+\item[\textbf{\hyperref[exercise:target-change]{C-004.}}] \leavevmode\phantomsection\label{solution:C-004}\label{solution:target-change}不能。要学习变化后的目标，应收集相应训练或校准样本并更新参数／模型规则；仅更换测试输入不能解决同一 $x$ 对应新标签的问题。\par 输入 $x=3$ 是题目给定的条件。若将它改成另一个数，回答的已经是另一个问题。学习新目标要调整参数或规则，并先确认标签变化的原因。
 \item[\textbf{\hyperref[exercise:three-point-mse]{C-005.}}] \leavevmode\phantomsection\label{solution:C-005}\label{solution:three-point-mse}预测为 $(-1,0,1)$、真实值为 $(-1,2,2)$，故 $\mathrm{MSE}=(0^2+(-2)^2+(-1)^2)/3=5/3$。\par 若算出 $-1$，通常是把残差直接相加而没有平方；若算出 $5$，通常是平方求和后漏除样本数 $3$。MSE 应非负，而且三项残差都要使用同一组参数。
 \item[\textbf{\hyperref[exercise:bias-candidate-comparison]{C-006.}}] \leavevmode\phantomsection\label{solution:C-006}\label{solution:bias-candidate-comparison}$b=1$ 时残差为 $(1,-1,0)$，均方误差 $2/3$；$b=2$ 时残差为 $(2,0,1)$，均方误差 $5/3$。单个样本猜对不等于整体损失更小，这两个候选中应选 $b=1$。
 \end{enumerate}
@@ -114,7 +114,7 @@ updated = theta - .1 * gradient
 \item[\textbf{\hyperref[exercise:unit-vector-dot-comparison]{C-025.}}] \leavevmode\phantomsection\label{solution:C-025}\label{solution:unit-vector-dot-comparison}$\vect u^\top\vect v=1\times0+0\times1=\answerresult{0}$，$\vect u^\top\vect w=1\times0.6+0\times0.8=\answerresult{0.6}$，所以 $\vect w^\top$ 的分数更高。点积计算本身不要求单位长度；本题三条向量恰好长度均为 $1$，因此分数也可直接比较方向的接近程度。
 \item[\textbf{\hyperref[exercise:article-query-ranking]{C-026.}}] \leavevmode\phantomsection\label{solution:C-026}\label{solution:article-query-ranking}$\vect q^\top\vect x_A=0.8\times0.8+0.6\times0.6=\answerresult{1}$，$\vect q^\top\vect x_B=\answerresult{0.8}$，$\vect q^\top\vect x_C=\answerresult{0.6}$。排名为 A、B、C；技术项的需求权重高于生活项，因而纯技术的 B 超过纯生活的 C。
 \item[\textbf{\hyperref[exercise:cosine-rescaling]{C-027.}}] \leavevmode\phantomsection\label{solution:C-027}\label{solution:cosine-rescaling}点积 $3\times4+4\times3=\answerresult{24}$，两个长度均为 $\sqrt{3^2+4^2}=\answerresult{5}$；余弦相似度为 $24/(5\times5)=\answerresult{0.96}$。两条向量各放大 $5$ 倍，原始点积放大 $25$ 倍，方向与夹角不变；分母也放大 $25$ 倍，所以余弦相似度保持不变。
-\item[\textbf{\hyperref[exercise:cosine-length-control]{C-028.}}] \leavevmode\phantomsection\label{solution:C-028}\label{solution:cosine-length-control}余弦相似度除以两个范数，排除了非零向量整体放大的影响；原始点积则会随长度变化。\par 设两条非零向量各乘正数 $c,d$，分子点积乘 $cd$，分母两个范数的乘积也乘 $cd$，比值相消。只除以一条向量的长度，会留下另一条的缩放影响；零向量的余弦则没有定义。
+\item[\textbf{\hyperref[exercise:cosine-length-control]{C-028.}}] \leavevmode\phantomsection\label{solution:C-028}\label{solution:cosine-length-control}余弦相似度不受长度影响。它除以两个范数，排除了非零向量整体放大的影响；原始点积则会随长度变化。\par 设两条非零向量各乘正数 $c,d$，分子点积乘 $cd$，分母两个范数的乘积也乘 $cd$，比值相消。只除以一条向量的长度，会留下另一条的缩放影响；零向量的余弦则没有定义。
 \end{enumerate}
 \Needspace{6\baselineskip}
 \subsubsection*{第~\ref*{intro:matrix-multiplication}~章 · 矩阵乘法到底在算什么？\enspace{\mdseries\footnotesize（\hyperref[exercise:C-029]{题目见第~\pageref*{exercise:C-029}~页起}）}}
@@ -308,7 +308,7 @@ output, gradient = lookup_and_grad(table, [5, 4, 5], upstream)
 \item[\textbf{\hyperref[exercise:query-projection-choice]{C-058.}}] \leavevmode\phantomsection\label{solution:C-058}\label{solution:query-projection-choice}简化模型直接使用输入作为查询；标准 Transformer 通过可学习投影 $\vect q^\top=\vect x^\top W_Q$ 得到查询。
 \item[\textbf{\hyperref[exercise:unnormalized-value-read]{C-059.}}] \leavevmode\phantomsection\label{solution:C-059}\label{solution:unnormalized-value-read}$aV=(0,6)$；这是两行 Value 按权重 $0$ 与 $2$ 求和。\par 逐列验算为 $(0\times2+2\times0,\,0\times1+2\times3)=(0,6)$。这里给定权重和为 $2$，题目没有要求 Softmax；若先归一化而得到 $(0,3)$，就是擅自改变了算式。
 \item[\textbf{\hyperref[exercise:self-dot-length]{C-060.}}] \leavevmode\phantomsection\label{solution:C-060}\label{solution:self-dot-length}$S_{13}=\answerresult{2}$、$S_{31}=\answerresult{2}$、$S_{33}=\answerresult{8}$；$XX^\top$ 仍然对称。方向相同的 $x_3$ 长度增大一倍，与 $x_1$ 的点积增大一倍，与自身的点积增大四倍，说明分数也受向量长度影响。
-\item[\textbf{\hyperref[exercise:key-value-projections]{C-061.}}] \leavevmode\phantomsection\label{solution:C-061}\label{solution:key-value-projections}把匹配和内容绑定限制灵活度；独立 $W_Q,W_K,W_V$ 能分别学习匹配视角和提供的内容。\par 例如“按主题匹配”与“返回价格信息”可以需要不同特征。Key 决定被怎样找到，Value 决定取回什么；分开投影允许二者分别训练。若仅说明增加参数，却没指出这两种角色，就还没有解释灵活性来自哪里。
+\item[\textbf{\hyperref[exercise:key-value-projections]{C-061.}}] \leavevmode\phantomsection\label{solution:C-061}\label{solution:key-value-projections}匹配特征与提供的内容被绑在一起，不能分别调整；独立 $W_Q,W_K,W_V$ 能分别学习匹配视角和提供的内容。\par 例如“按主题匹配”与“返回价格信息”可以需要不同特征。Key 决定被怎样找到，Value 决定取回什么；分开投影允许二者分别训练。若仅说明增加参数，却没指出这两种角色，就还没有解释灵活性来自哪里。
 \end{enumerate}
 \Needspace{6\baselineskip}
 \subsubsection*{第~\ref*{intro:self-attention}~章 · Self-Attention：用矩阵让所有位置同时读取\enspace{\mdseries\footnotesize（\hyperref[exercise:C-062]{题目见第~\pageref*{exercise:C-062}~页起}）}}
@@ -397,7 +397,7 @@ ac, yc = read(scores, values, causal=True)
 \end{answerhints}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{\hyperref[exercise:ffn-output-shapes]{C-072.}}] \leavevmode\phantomsection\label{solution:C-072}\label{solution:ffn-output-shapes}$W_{\rm up}:8\times32$，$W_{\rm down}:32\times8$，FFN 输出为 $5\times8$；$W_{\rm out}:8\times50$，logits 为 $\answerresult{5\times50}$。
-\item[\textbf{\hyperref[exercise:ffn-weight-count]{C-073.}}] \leavevmode\phantomsection\label{solution:C-073}\label{solution:ffn-weight-count}$6\cdot18+18\cdot6=\answerresult{216}$ 个权重；FFN 宽度与词表大小不同，词表输出头另计。\par 上投影 $6\times18$ 与下投影 $18\times6$ 各有 $108$ 个权重。若得到 $108$，通常只数了一层；若又乘词表大小，就混入了另外的输出头。
+\item[\textbf{\hyperref[exercise:ffn-weight-count]{C-073.}}] \leavevmode\phantomsection\label{solution:C-073}\label{solution:ffn-weight-count}$6\cdot18+18\cdot6=\answerresult{216}$ 个权重；词表变大时它不变，词表输出头另计。\par 上投影 $6\times18$ 与下投影 $18\times6$ 各有 $108$ 个权重。若得到 $108$，通常只数了一层；若又乘词表大小，就混入了另外的输出头。
 \end{enumerate}
 \Needspace{6\baselineskip}
 \subsubsection*{第~\ref*{intro:transformer-forward-pass}~章 · 三维贯通实验：从 Token ID 到三个位置的输出概率\enspace{\mdseries\footnotesize（\hyperref[exercise:C-074]{题目见第~\pageref*{exercise:C-074}~页起}）}}
@@ -497,7 +497,7 @@ after = block([2, 4, 4], p)
 \end{answerhints}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{\hyperref[exercise:real-embedding-shape]{C-090.}}] \leavevmode\phantomsection\label{solution:C-090}\label{solution:real-embedding-shape}矩阵形状为 $\answerresult{50{,}257\times768}$。层数与注意力头数不决定这张查找表的行数。
-\item[\textbf{\hyperref[exercise:uniform-baseline-interpretation]{C-091.}}] \leavevmode\phantomsection\label{solution:C-091}\label{solution:uniform-baseline-interpretation}非均匀初值也可能产生高于均匀基线的损失。检查标签对齐、Softmax、平均方式与参数表，再用可复算脚本核对。\par 均匀基线只对应每个正确类概率都为 $1/5$。非均匀初值可能给正确类更小概率，从而损失超过 $\ln5$。先用同一份参数、输入与目标复现每行概率，再判断是否有实现差异。
+\item[\textbf{\hyperref[exercise:uniform-baseline-interpretation]{C-091.}}] \leavevmode\phantomsection\label{solution:C-091}\label{solution:uniform-baseline-interpretation}不能，非均匀初值也可能产生高于均匀基线的损失。应先检查标签对齐、Softmax、平均方式与参数表，再用可复算脚本核对。\par 均匀基线只对应每个正确类概率都为 $1/5$。非均匀初值可能给正确类更小概率，从而损失超过 $\ln5$。先用同一份参数、输入与目标复现每行概率，再判断是否有实现差异。
 \item[\textbf{\hyperref[exercise:compute-token-budget]{C-092.}}] \leavevmode\phantomsection\label{solution:C-092}\label{solution:compute-token-budget}$12\times12\times768^2=84{,}934{,}656$，约 $85$ M。宽度翻倍时每层 $12d^2$ 变为 $\answerresult{4}$ 倍；层数翻倍只使总量变为 $2$ 倍。\par 这里的两个 $12$ 含义不同：一个是每层主导项的系数，一个是层数。把宽度翻倍后若只算两倍，通常是漏了平方；把结果当成全部模型参数，则遗漏了本题明确排除的词表、偏置与 Norm。
 \end{enumerate}
 \Needspace{6\baselineskip}

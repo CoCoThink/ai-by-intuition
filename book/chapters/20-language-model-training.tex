@@ -519,7 +519,7 @@ z=wc+b,\quad p(+1)=\frac{1}{1+e^{-z}}.
 
 \chapterchecktasks{language-model-training}{理解与复算}{
 \item \textbf{对齐：}完整 ID 为 $[2,4,5,3]$，输入 $[2,4,5]$；列出三位置的下一 Token 目标，并区别因果掩码与损失掩码。\chapterinlinehint{先错位对齐目标，再分别追踪可见性和计损位置。}
-\item \textbf{手算：}三个位置平均交叉熵；某位置正确类概率为 $0.3$，该类 logit 的梯度是多少？若只计两位置呢？\chapterinlinehint{先求单位置 $p-y$，再除以有效位置数。}
+\item \textbf{手算：}损失取三个位置的平均；某位置正确类概率为 $0.3$，求该类 logit 的梯度。若只计两位置呢？\chapterinlinehint{先求单位置 $p-y$，再除以有效位置数。}
 \item \textbf{找错：}同学为更新输出头先改了 $W_{\rm out}$，再拿新权重反传得到 $W_Q$ 梯度，称为“同一次同步更新”。问题在哪里？\chapterinlinehint{给计算图中的全部权重标记本次使用的快照。}
 }
 
