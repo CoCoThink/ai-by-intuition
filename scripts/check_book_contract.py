@@ -333,7 +333,10 @@ def validate_contract():
     ans=sources['appendix-d-self-check-solutions']
     require(not re.search(r'\\textbf\{(?:第一步|解答|解题过程|核对)：\}',ans),
             'Self-check solutions must not reintroduce the retired answer template')
-    require(ans.count(r'\par\Needspace{8\baselineskip}')==len(allchecks),'Every answer heading must stay with its optional hints')
+    # Reserve room for the heading, all hints and the start of the first answer.
+    groups=re.findall(r'\\par\\Needspace\{(\d+)\\baselineskip\}\n(.*?)\\end\{answerhints\}',ans,re.S)
+    room=[(int(n),body.count(r'\phantomsection\label{hint:')) for n,body in groups]
+    require(len(room)==len(allchecks) and all(n>=(8 if h<5 else h+6) for n,h in room),'Every answer heading must stay with its optional hints')
     for name,body in sources.items():
         for m in re.finditer(r'\\chapterchecktasks\{',body):
             slug,e=argument(body,m.end()-1);_,e=argument(body,e);questions,_=argument(body,e)
