@@ -3,8 +3,7 @@
 \section{下一 Token 预测：训练与生成为何不同？}
 \label{intro:language-model-task}
 
-下一 Token 预测在\textbf{生成}和\textbf{训练}中用法不同：生成时，模型根据当前上下文预测一个 Token；训练时，一段已知文本可以同时提供多个位置的正确答案。
-先分清这两种场景，再约定任务的输入、目标、输出形状和计分方式。\phantomsection\label{concept:task-contract}
+下一 Token 预测在\textbf{生成}和\textbf{训练}中用法不同：生成时，模型根据当前上下文预测一个 Token；训练时，一段已知文本可以同时提供多个位置的正确答案。\phantomsection\label{concept:task-contract}
 
 沿用五项教学词表：$1=\text{其他}$、$2=\text{春天}$、
 $3=\text{。}$、$4=\text{花}$、$5=\text{开了}$。
@@ -86,8 +85,6 @@ ID 只是查词表的编号；即使重新编号，输入与目标的文字对�
 
 真实 GPT-2 small 的词表有 $50{,}257$ 项，仍沿用下一 Token 目标；
 规模与配置见第~\ref*{intro:real-models}~章。
-分数怎样变成概率、怎样与目标比较，将在下一章计算；
-整数 ID 怎样变成可训练的向量，再由 Embedding 一章展开。
 
 \chapterchecktasks{language-model-task}{理解与复算}{
 \item \textbf{对齐：}完整序列 $[2,4,5,3]$，采用三个输入位置 $[2,4,5]$。列出逐位置的三个下一 Token 目标。\chapterinlinehint{在完整文本中找到每个输入 Token，取它右边紧邻的一项作目标。}

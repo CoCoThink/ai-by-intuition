@@ -11,9 +11,9 @@
 \subsection{什么是神经元、输入层、隐藏层与输出层？}
 \phantomsection\label{concept:neuron}
 
-第~\ref*{intro:nonlinearity}~章中，一条直线无法精确拟合 $(-1,1),(0,0),(1,1)$。
-我们让两个隐藏单元分别响应正、负输入，再把它们的输出相加，就得到了 $|x|$。
 \textbf{中间特征的用途，是让后面的简单组合能够表达原来表达不了的关系。}
+第~\ref*{intro:nonlinearity}~章中，一条直线无法精确拟合 $(-1,1),(0,0),(1,1)$；
+让两个隐藏单元分别响应正、负输入，再把它们的输出相加，就得到了 $|x|$。
 当时两个隐藏特征由人设置，只训练输出权重；本章进一步让隐藏层权重也参与训练。
 
 现在将同一做法推广到多个输入：并排使用多组权重，各自形成一个中间特征。
@@ -171,8 +171,8 @@ $N$ 行批量输入时，$\partial L/\partial W_2=H^\top\Delta$，其中 $H:N\ti
 
 \subsection{\texorpdfstring{{\symboliconfont ★} 从两层推广到任意 $N_{\rm layer}$ 层}{★ 从两层推广到任意层数}}
 
-沿全书“一个样本/Token 占一行”的约定，
-令 $F^{(0)}=X\in\R^{N\times d_0}$，对第 $\ell$ 层：
+再多的层也只是重复同一步：乘权重、加偏置、过激活。
+沿全书“一个样本/Token 占一行”的约定，令 $F^{(0)}=X\in\R^{N\times d_0}$，对第 $\ell$ 层：
 \begin{equation}
 \boxed{F^{(\ell)}
 =\phi_\ell\!\left(F^{(\ell-1)}W_\ell+

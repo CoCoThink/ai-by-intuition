@@ -3,8 +3,8 @@
 \phantomsection\label{intro:nonlinear-memory}
 \label{intro:memory-capacity}
 
+在读取端让权重随匹配强弱非线性变化，弱匹配就少参与输出；在理想随机条件下，能存的记忆条数也增长得更快。
 上一章的两种线性写法都只在写入端减少串扰，读取时所有非零匹配仍按原值参与输出。
-本章转到读取端：先把多条 Key、Value 堆成矩阵，再让权重随匹配强弱非线性变化。
 
 \subsection{把 Key 和 Value 堆成矩阵：从匹配到读出}
 \phantomsection\label{intro:stacking-key-value}
@@ -52,7 +52,8 @@ $T_k$ 是记忆条数，$d_k$ 是每条 Key 的宽度，$d_v$ 是 Value 的宽�
 每个 Token 占一行的规则始终不变。
 
 \subsubsection{插入非线性究竟改变了什么？}
-如果不插入 ReLU，则
+\textbf{插入 ReLU 后，每条匹配先按正负筛选，读出只能逐条匹配后再组合；
+不插 ReLU 时，两步可预先合并成固定状态 $\mathcal{M}=K^\top V$：}
 \[
 \mathcal{M}=K^\top V=\sum_i \vect{k}_i \vect{v}_i^\top,
 \qquad \vect{x}^\top\mathcal{M}=(\vect{x}^\top K^\top)V.
@@ -62,8 +63,6 @@ $T_k$ 是记忆条数，$d_k$ 是每条 Key 的宽度，$d_v$ 是 Value 的宽�
 \vect{x}^\top\mathcal{M}=(1,-0.2)V=\boxed{(2,0.4)},
 \]
 而非线性读出为 $\relu(\vect{x}^\top K^\top)V=(2,1)$。
-\textbf{不插 ReLU 时，两步可预先合并成固定状态 $\mathcal{M}=K^\top V$；
-插入 ReLU 后，每条匹配先按正负筛选，读出只能逐条匹配后再组合。}
 Softmax Attention 也先逐条匹配、归一化再读出，属于后一类。
 
 \noindent{\sffamily\footnotesize\color{blue}\textbf{［复算］}}
@@ -133,14 +132,12 @@ Attention & $\softmax(\vect{x}^\top K^\top/\sqrt{d_k})V$ & 每条查询归一化
 从 Self-Attention 的视角，它们是当前序列经过投影产生的上下文状态。
 Softmax 对每条查询重新归一化，所以它的读出随上下文逐条计算；
 去掉 Softmax、改用特征映射的线性 Attention，则可以把历史累加成固定状态 $\mathcal{M}$。
-\hyperref[sec:modern-delta-rule]{现代架构章}用小例子展示了状态读取，并介绍残差写入的动机；
-本部分从外积记忆的角度完整展开了串扰与误差修正。
 
 % This chapter spans the stacked K/V, nonlinearity and unified-view files; its self-check closes the last one.
 
 \textbf{线性注意力的状态，就是累加的外积记忆。}
 \hyperref[sec:modern-delta-rule]{现代架构章的线性状态}$\mathcal{M}_t=\sum_{i\le t}\vect{k}_i \vect{v}_i^\top$
-正是本部分的外积记忆按因果前缀逐步写入；下节将在理想随机条件下估计这种未归一化状态的干扰。
+正是本部分的外积记忆按因果前缀逐步写入。
 实际线性 Attention 还需特征映射或归一化，Gated DeltaNet 另加误差修正和门控，
 干扰项要按各自的更新公式重新估计。
 
@@ -150,7 +147,7 @@ Softmax 对每条查询重新归一化，所以它的读出随上下文逐条计
 \subsection{\texorpdfstring{{\symboliconfont ★}}{★} 选读：高维空间与记忆容量}\label{sec:memory-capacity}
 
 
-在随机 Key 近似独立的理想模型中，提高维度能减小交叉点积。下面估算这一变化怎样影响干扰和容量。
+在随机 Key 近似独立的理想模型中，提高维度能减小交叉点积，能存的记忆条数随之增加。
 
 \subsubsection{随机高维向量往往近似正交}
 如果两个独立随机单位向量在 $d_k$ 维空间中，那么它们点积的典型尺度为：

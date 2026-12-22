@@ -2,14 +2,14 @@
 \section{三个位置一起训练：从交叉熵到共享参数更新}
 \label{intro:language-model-training}
 \chaptercompass{三个位置怎样联合训练同一套参数？}{按三位置平均损失，沿完整计算图反传并统一更新。}{$\Pi:3\times5\to L\to\nabla_\theta L$}{Embedding、位置、Q/K/V、FFN、输出头共同更新}
-上一章已经用\textbf{同一组初始参数}得到三个位置的词表概率。
-本章从这三个位置的预测误差出发，在\textbf{一次前向和一次反向传播}中共同训练完整网络。
+\textbf{一次前向和一次反向传播}，就能用三个位置的预测误差共同训练完整网络。
+起点是上一章用\textbf{同一组初始参数}得到的三个位置的词表概率。
 
 \subsection{错开一个位置：为什么能从文本自己得到标签？}
 \phantomsection\label{concept:shifted-targets}
 
-完整四个 Token 的 ID 是 $[2,4,5,3]$，
-输入及对应目标错开一位：
+每个位置右边的那个 Token，就是现成的标签。
+完整四个 Token 的 ID 是 $[2,4,5,3]$，输入与目标错开一位：
 \[
 \underbrace{[2,4,5]}_{\text{输入位置 }1,2,3}
 \quad\longrightarrow\quad
@@ -106,7 +106,7 @@ $0.2-0.04(-0.859532)\approx0.23438$。
 \subsection{梯度能走回 Query、Key、Value、Norm、FFN 和词向量吗？}
 \label{sec:gradient-paths}
 
-误差经输出头先传回隐藏状态 $H$：
+能。误差经输出头先传回隐藏状态 $H$：
 $G_H=G_ZW_{\rm out}^\top$。
 沿第二条残差分成恒等通路和 FFN 通路，
 FFN 的权重梯度、ReLU 传导与第二次 LayerNorm
@@ -203,14 +203,14 @@ L_{\rm after}=1.611377.}
 一步后的 $1.611377$ 仍略高约 $0.00194$：它改善了初始预测，还没在这项平均损失上胜过均匀分配。
 第 20 步的低损失来自\textbf{反复训练同一条、三个预测位置的序列}，显示模型记住了这些训练目标；
 判断泛化要另留未参与更新的文本并单独计分。
-这一步三个位置正确类概率都上升，平均损失下降。
-此时三道题的贪心预测答对了两道：
+一步之后，三道题的贪心预测答对了两道：
 更新后位置 1 预测已变成“花”，位置 2 仍偏向“花”而不是“开了”，
 位置 3 仍预测“。”。概率改善先发生，贪心标签随后才会跨过最高项。
 
 \subsection{同一网络继续做 20 步，会发生什么？}
 
-不换数据、不重设权重，每一步都重新前向、反传，
+平均损失从 $1.798$ 降到 $0.483$，第 $9$ 步起三道题全部答对。
+这 20 步不换数据、不重设权重，每一步都重新前向、反传，
 并同步更新全部九组可训练参数：
 \[
 \begin{aligned}
@@ -219,11 +219,11 @@ L_{\rm after}=1.611377.}
 \end{aligned}
 \]
 \par\Needspace{17\baselineskip}
-先看平均交叉熵怎样随步数下降；这条\textbf{训练轨迹}可以逐步复算：
+平均交叉熵随步数持续下降，这条\textbf{训练轨迹}可以逐步复算：
 
 \input{figures/training-20-step-loss}
 
-观察五个关键时间点。贪心预测是指每一行只选概率最大的 Token ID：
+第 2 位置学得最慢，到第 $9$ 步才首次答对。下表取五个关键时间点，贪心预测是指每一行只选概率最大的 Token ID：
 \begin{center}\small
 \tagpdfsetup{table/header-rows={1}}
 \begin{tabularx}{\linewidth}{@{}rccX@{}}
@@ -376,6 +376,7 @@ $\to$ Q/K”整条路径；多个位置与头的梯度再按共享参数求和�
 \subsection{\texorpdfstring{{\symboliconfont ★}}{★}选读：LayerNorm 改一项，为何三项都受影响？}
 \label{sec:layernorm-backward-example}
 
+三项共用同一个均值和方差，改动一项就会牵动全部输出。
 另取三维行 $x=(1,2,3)$，仅看一次无仿射参数的归一化。
 令 $\varepsilon=0$ 以便手算，输入先经过
 \[
@@ -386,7 +387,7 @@ x\ \longrightarrow\ \mu=\tfrac13\sum_i x_i
 \ \longrightarrow\ \widehat{x}_i=u_i/\sigma.
 \]
 这里 $\mu=2$、$u=(-1,0,1)$、$v=2/3$、$\sigma=\sqrt{2/3}$。
-改动一个 $x_i$，既改变自己的分子，也会改变公共均值与公共分母，因而影响全部输出。
+改动一个 $x_i$，既改变自己的分子，也会改变公共均值与公共分母。
 
 假设后层只把梯度传给第一个归一化输出，即 $g=(1,0,0)$。
 求输入梯度时，可以直接对 $L=\widehat{x}_1=(x_1-\mu)/\sigma$ 求导。
@@ -455,8 +456,8 @@ Attention 版把两份前文送入输出头，损失便能继续下降。
 
 \subsubsection*{第二级：有干扰时，Q/K 能学会看哪里吗？}
 \phantomsection\label{experiment:attention-selection}
-上面的均匀读取已经够用。现在给出两条带名字的记录，
-再问其中一条；两条记录的值互为干扰。
+能：训练后的 Q/K 会按查询的名字选中对应记录，均匀读取却分不清。
+给出两条带名字的记录，再问其中一条；两条记录的值互为干扰。
 把“开／关”编码为 $+1/-1$，构造四个训练样本：
 \begin{center}\small
 \tagpdfsetup{table/header-rows={1}}

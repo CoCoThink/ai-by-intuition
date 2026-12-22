@@ -55,7 +55,7 @@ Transformer 架构 & Transformer & 把注意力、逐位置 MLP、残差和归�
 独热编码 & One-hot encoding & 只有对应类别位置为一，其余为零的编码。 & \hyperref[concept:cross-entropy]{\ref*{concept:cross-entropy}/\pageref*{concept:cross-entropy}}\\
 多层感知机 & Multi-layer perceptron & 把矩阵乘法、偏置和非线性激活逐层组合的前馈网络。 & \hyperref[concept:mlp]{\ref*{concept:mlp}/\pageref*{concept:mlp}}\\
 多查询注意力 & Multi-query attention (MQA) & 让多个 Query 头共享一组 K/V 头。 & \hyperref[concept:mqa]{\ref*{concept:mqa}/\pageref*{concept:mqa}}\\
-多头潜在注意力 & Multi-head latent attention (MLA) & 通过潜在表示等机制尝试压缩注意力缓存。 & \hyperref[concept:mla]{\ref*{concept:mla}/\pageref*{concept:mla}}\\
+多头潜在注意力 & Multi-head latent attention (MLA) & 把部分 K/V 压缩成较小的潜在表示再缓存，降低缓存规模。 & \hyperref[concept:mla]{\ref*{concept:mla}/\pageref*{concept:mla}}\\
 多头注意力 & Multi-head attention & 用多组可训练投影并行学习不同注意力模式。 & \hyperref[concept:multihead]{\ref*{concept:multihead}/\pageref*{concept:multihead}}\\
 \addlinespace[4pt]
 \multicolumn{4}{@{}l}{\sffamily\bfseries\color{blue} 拼音 F}\\*
@@ -149,7 +149,7 @@ Transformer 架构 & Transformer & 把注意力、逐位置 MLP、残差和归�
 视觉 Transformer & Vision Transformer (ViT) & 把图像块表示成 Token 序列，再用 Transformer 组合视觉信息。 & \hyperref[concept:vit]{\ref*{concept:vit}/\pageref*{concept:vit}}\\
 输出头 & Output head & 把每个 Token 的隐藏向量映射为词表 logits，不等同于内部 FFN。 & \hyperref[concept:output-head]{\ref*{concept:output-head}/\pageref*{concept:output-head}}\\
 数据增强 & Data augmentation & 在标签语义不变的前提下变换样本，增加训练多样性。 & \hyperref[concept:data-augmentation]{\ref*{concept:data-augmentation}/\pageref*{concept:data-augmentation}}\\
-思维链提示 & Chain-of-thought (CoT) prompting & 可能要求模型输出中间步骤的提示形式，不等同于直接观察内部计算。 & \hyperref[concept:cot-prompt]{\ref*{concept:cot-prompt}/\pageref*{concept:cot-prompt}}\\
+思维链提示 & Chain-of-thought (CoT) prompting & 提示模型写出中间步骤；写出的步骤不等同于模型的内部计算。 & \hyperref[concept:cot-prompt]{\ref*{concept:cot-prompt}/\pageref*{concept:cot-prompt}}\\
 随机失活 & Dropout & 训练时随机屏蔽一部分激活；评估模式下关闭随机屏蔽。 & \hyperref[concept:dropout]{\ref*{concept:dropout}/\pageref*{concept:dropout}}\\
 损失函数 & Loss function & 用数字评估预测与目标之间的差距。 & \hyperref[concept:loss]{\ref*{concept:loss}/\pageref*{concept:loss}}\\
 损失掩码 & Loss mask & 选择哪些位置参与损失统计，区别于因果注意力掩码。 & \hyperref[concept:loss-mask]{\ref*{concept:loss-mask}/\pageref*{concept:loss-mask}}\\

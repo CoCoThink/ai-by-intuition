@@ -339,11 +339,11 @@
 \par\Needspace{8\baselineskip}
 \item[\textbf{第~\ref*{intro:training-and-deployment}~章}] \phantomsection\label{answer:training-and-deployment}\textbf{\hyperref[check:training-and-deployment]{数据、训练系统与部署：资源怎样分配？}}\answercheckpage{training-and-deployment}\par\nobreak
 \begin{answerhints}
-\item[\hyperref[check:training-and-deployment]{1}] \leavevmode\phantomsection\label{hint:training-and-deployment:1}按表示、计算、训练、推理策略和系统层定位改动。
+\item[\hyperref[check:training-and-deployment]{1}] \leavevmode\phantomsection\label{hint:training-and-deployment:1}按训练、存储、执行和服务四个环节追踪职责。
 \item[\hyperref[check:training-and-deployment]{2}] \leavevmode\phantomsection\label{hint:training-and-deployment:2}用参数量乘每个参数的字节数。
 \item[\hyperref[check:training-and-deployment]{3}] \leavevmode\phantomsection\label{hint:training-and-deployment:3}先把存储字节与任务质量、延迟分开计量。
 \end{answerhints}
-\checkanswer{1}{区分}Tokenizer 与 Embedding 改变表示；Attention 与 FFN 改变计算；训练反馈更新权重；推理策略在固定权重下分配额外计算；RAG、工具与 API 改变证据来源或外部执行。
+\checkanswer{1}{区分}训练代码用数据计算损失并更新参数；模型权重保存训练得到的参数数值；推理引擎加载权重、执行前向计算并生成输出；对外 API 接收请求、返回结果，供应用调用。
 \par\checkanswer{2}{估算}$10^9\cdot2=2\cdot10^9$ 字节，即 $\answerresult{2\ {\rm GB}}$；加 $0.5$ GB 至少 $2.5$ GB。
 \par\checkanswer{3}{找错}量化可能引入质量误差；推理延迟还受 Kernel、访存、缓存、负载等影响，并不按字节线性变化。
 \par\Needspace{8\baselineskip}

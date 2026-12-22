@@ -222,6 +222,7 @@ GPT-2 等 Pre-Norm 模型在最后一个 Block 与输出头之间还有一次最
 
 \subsection{改变前文，最后一行还会相同吗？}
 
+不会：参数一个也没变，最后位置的分数仍\textbf{受前文影响}。
 保持最后两个 Token 不变，
 仅把第一个输入由 ID 2 换成 ID 5，得到 $[5,4,5]$。
 第三行 logits 从约
@@ -229,7 +230,6 @@ $(0,-0.3064,0.8002,-0.2620,0.5776)$
 变为
 $(0,-0.4279,0.9325,-0.6140,0.7915)$，
 最大分数差约 $0.3520$。
-这说明最后位置\textbf{受前文影响}，而不是重新训练过一遍。
 全部结果可用\hyperref[app:transformer-intermediates]{附录~\ref*{app:transformer-intermediates}} 的三维主例参数与脚本复算。
 
 \chapterchecktasks{transformer-forward-pass}{理解与复算}{

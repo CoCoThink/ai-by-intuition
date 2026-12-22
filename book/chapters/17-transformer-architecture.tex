@@ -94,11 +94,10 @@ FFN 的中间表示记为 $F_{\rm mid}$，与整个 Block 的输出相区分。
 \input{figures/pre-norm-block}
 
 另一种常见排列是 \textbf{Post-Norm}：先计算子层并与残差相加，再做归一化。
-这里采用的是 Pre-Norm。
 
 \subsection{训练时怎样防止目标泄漏？}
 
-训练时，真实序列中的多个位置可以同时送入模型。第 $i$ 个位置只能读取输入中的第 $1$ 到第 $i$ 个 Token，不能读取自己的目标，也不能读取更后面的输入；否则模型会直接看到答案，损失就失去了“预测下一 Token”的意义。
+让第 $i$ 个位置只能读取输入中的第 $1$ 到第 $i$ 个 Token，既读不到自己的目标，也读不到更后面的输入。训练时，真实序列中的多个位置同时送入模型；没有这条限制，模型会直接看到答案，损失就失去了“预测下一 Token”的意义。
 因果掩码把这些不可见位置的注意力分数设成非常小的值（实现中常为 $-\infty$），经 Softmax 后权重变成零；三行的因果权重已在\conceptlink{causal-mask}{第~\ref*{intro:self-attention}~章}手算过。
 
 例如 3 个 Token 的可见性（行是 Query，列是 Key）：
@@ -129,9 +128,8 @@ FFN 的中间表示记为 $F_{\rm mid}$，与整个 Block 的输出相区分。
 \subsection{十步口述：从文本到概率，再到学习或生成}
 \phantomsection\label{sec:transformer-ten-steps}
 
-先不逐项背公式，只说每一步\textbf{接收什么、产出什么}。
-这份口述沿本书的 Decoder-only 主线，
-原论文的 Encoder--Decoder 对照留到章末选读：
+不必先背公式，只要说得出每一步\textbf{接收什么、产出什么}，就能复述整个模型。
+下面沿本书的 Decoder-only 主线口述：
 
 \begin{enumerate}[leftmargin=2.3em,itemsep=2pt]
 \item \textbf{切分文字}：Tokenizer 把文本变成 Token ID（第~\ref*{intro:tokenization}~章）。
@@ -148,8 +146,7 @@ FFN 的中间表示记为 $F_{\rm mid}$，与整个 Block 的输出相区分。
 
 \textbf{第 1--9 步描述前向计算，第 10 步才分叉。}
 生成时不执行反传；训练时可以并行监督多个位置。
-原论文还需要处理\textbf{源语句的 Encoder 和交叉注意力}：
-下面的图把这些额外部件与本书的 Decoder-only 路线对照起来。
+原论文还多出\textbf{源语句的 Encoder 和交叉注意力}，见下面的选读对照。
 
 
 \subsection{\texorpdfstring{{\symboliconfont ★}}{★}选读：对照原论文：Encoder、Decoder、Cross-Attention 分别在哪里？}

@@ -21,7 +21,7 @@
 \item \textbf{GRPO}：以组内相对奖励构造策略更新信号；还涉及归一化和裁剪等训练步骤。 \termref{concept:grpo}
 \item \textbf{Warmup（学习率升温）}：训练前几步由小到大调度学习率，控制初期更新步长。 \termref{concept:lr-warmup}
 \item \textbf{AdamW}：保留 Adam 的自适应更新并独立施加权重衰减。 \termref{concept:adamw}
-\item \textbf{CoT}：可能要求模型输出中间步骤的提示形式，不等同于直接观察内部计算。 \termref{concept:cot-prompt}
+\item \textbf{CoT}：提示模型写出中间步骤；写出的步骤不等同于模型的内部计算。 \termref{concept:cot-prompt}
 \end{itemize}
 
 \subsubsection*{FFN、位置与归一化}
@@ -38,7 +38,7 @@
 \begin{itemize}
 \item \textbf{MQA}：让多个 Query 头共享一组 K/V 头。 \termref{concept:mqa}
 \item \textbf{GQA}：让一组 Query 头共享 K/V 头，降低缓存规模。 \termref{concept:gqa}
-\item \textbf{MLA}：通过潜在表示等机制尝试压缩注意力缓存。 \termref{concept:mla}
+\item \textbf{MLA}：把部分 K/V 压缩成较小的潜在表示再缓存，降低缓存规模。 \termref{concept:mla}
 \item \textbf{KV Cache}：保存过去 Token 的 Key/Value 表示供自回归解码复用。 \termref{concept:kv-cache}
 \item \textbf{滑动窗口 Attention}：每个位置只读取一个有限的可见前缀窗口。 \termref{concept:sliding-window-attention}
 \item \textbf{稀疏 Attention}：只计算选择的 Token 对，不要求全部两两比较。 \termref{concept:sparse-attention}

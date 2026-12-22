@@ -111,7 +111,7 @@ updated = theta - .1 * gradient
 \end{answerhints}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{\hyperref[exercise:vector-coordinate-operations]{C-024.}}] \leavevmode\phantomsection\label{solution:C-024}\label{solution:vector-coordinate-operations}$\vect u^\top+\vect v^\top=(4,2)$，$2\vect u^\top=(6,8)$，$\|\vect u\|=\sqrt{3^2+4^2}=\answerresult{5}$。交换坐标后数值集合不变，但每个位置对应的特征变了，一般不再表示同一对象。
-\item[\textbf{\hyperref[exercise:unit-vector-dot-comparison]{C-025.}}] \leavevmode\phantomsection\label{solution:C-025}\label{solution:unit-vector-dot-comparison}$\vect u^\top\vect v=1\times0+0\times1=\answerresult{0}$，$\vect u^\top\vect w=1\times0.6+0\times0.8=\answerresult{0.6}$，所以 C 的分数更高。点积计算本身不要求单位长度；本题三条向量恰好长度均为 $1$，因此分数也可直接比较方向的接近程度。
+\item[\textbf{\hyperref[exercise:unit-vector-dot-comparison]{C-025.}}] \leavevmode\phantomsection\label{solution:C-025}\label{solution:unit-vector-dot-comparison}$\vect u^\top\vect v=1\times0+0\times1=\answerresult{0}$，$\vect u^\top\vect w=1\times0.6+0\times0.8=\answerresult{0.6}$，所以 $\vect w^\top$ 的分数更高。点积计算本身不要求单位长度；本题三条向量恰好长度均为 $1$，因此分数也可直接比较方向的接近程度。
 \item[\textbf{\hyperref[exercise:article-query-ranking]{C-026.}}] \leavevmode\phantomsection\label{solution:C-026}\label{solution:article-query-ranking}$\vect q^\top\vect x_A=0.8\times0.8+0.6\times0.6=\answerresult{1}$，$\vect q^\top\vect x_B=\answerresult{0.8}$，$\vect q^\top\vect x_C=\answerresult{0.6}$。排名为 A、B、C；技术项的需求权重高于生活项，因而纯技术的 B 超过纯生活的 C。
 \item[\textbf{\hyperref[exercise:cosine-rescaling]{C-027.}}] \leavevmode\phantomsection\label{solution:C-027}\label{solution:cosine-rescaling}点积 $3\times4+4\times3=\answerresult{24}$，两个长度均为 $\sqrt{3^2+4^2}=\answerresult{5}$；余弦相似度为 $24/(5\times5)=\answerresult{0.96}$。两条向量各放大 $5$ 倍，原始点积放大 $25$ 倍，方向与夹角不变；分母也放大 $25$ 倍，所以余弦相似度保持不变。
 \item[\textbf{\hyperref[exercise:cosine-length-control]{C-028.}}] \leavevmode\phantomsection\label{solution:C-028}\label{solution:cosine-length-control}余弦相似度除以两个范数，排除了非零向量整体放大的影响；原始点积则会随长度变化。\par 设两条非零向量各乘正数 $c,d$，分子点积乘 $cd$，分母两个范数的乘积也乘 $cd$，比值相消。只除以一条向量的长度，会留下另一条的缩放影响；零向量的余弦则没有定义。
@@ -344,7 +344,7 @@ $Y'=\boxed{\begin{bmatrix}
 2/5&4/5\\
 5/6&5/6
 \end{bmatrix}}$，形状为 $3\times2$。
-每行权重和为 $1$；本题与正文的分数矩阵不同，不能直接抄原来的 $A$。\par\textbf{逐行复核：}先验算 $A\prime$ 每行和为 $1$，再按 $V$ 的两列分别求和，例如第一行输出为 $(1/2+1/4,\,1/4+1/4)=(3/4,1/2)$。若按列归一化，单个 Query 的权重通常不再和为 $1$。
+每行权重和为 $1$；本题与正文的分数矩阵不同，不能直接抄原来的 $A$。\par\textbf{逐行复核：}先验算 $A'$ 每行和为 $1$，再按 $V$ 的两列分别求和，例如第一行输出为 $(1/2+1/4,\,1/4+1/4)=(3/4,1/2)$。若按列归一化，单个 Query 的权重通常不再和为 $1$。
 \par 因果版先将未来位置的分数置为负无穷，再归一化：
 \[
 A'_{\rm causal}=\begin{bmatrix}1&0&0\\1/4&3/4&0\\1/6&1/6&2/3\end{bmatrix},\qquad
@@ -541,8 +541,8 @@ Value 换为两行逆序后，匹配权重不变，两类概率交换：$q_C$ �
 \item[\hyperref[exercise:reward-verifier-audit]{C-101}] \leavevmode\phantomsection\label{hint:reward-verifier-audit}先分别列出真实奖励和缺陷奖励，采样动作固定，优势也在求梯度时固定。
 \end{answerhints}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
-\item[\textbf{\hyperref[exercise:reference-policy-role]{C-096.}}] \leavevmode\phantomsection\label{solution:C-096}\label{solution:reference-policy-role}SFT 使用示范数据训练；RLVR 利用可验证奖励进行训练；
-CoT 提示改变输入或生成形式，本身保持参数固定。
+\item[\textbf{\hyperref[exercise:reference-policy-role]{C-096.}}] \leavevmode\phantomsection\label{solution:C-096}\label{solution:reference-policy-role}SFT 与 RLVR 会更新参数，CoT 提示不会。SFT 使用示范数据训练，RLVR 利用可验证奖励训练；
+CoT 提示只改变输入或生成形式。
 \item[\textbf{\hyperref[exercise:reasoning-interventions]{C-097.}}] \leavevmode\phantomsection\label{solution:C-097}\label{solution:reasoning-interventions}Prompt 分步改变本次上下文，SFT 在示例上更新参数，可验证奖励通过可检查结果优化策略；三者都不天然保证每一步推理真实。\par 可分别记录：Prompt 改的是输入；SFT 用示范序列更新权重；可验证奖励用结果评分参与训练。若只写“输出更像推理”，就没有说明改变发生在哪个环节，也没有验证步骤是否正确。
 \item[\textbf{\hyperref[exercise:candidate-success-budget]{C-098.}}] \leavevmode\phantomsection\label{solution:C-098}\label{solution:candidate-success-budget}$n\ge\ln10/\ln(1/0.7)\approx6.456$，最少 $\answerresult{7}$ 份：六份成功率 $1-0.7^6\approx88.2\%$，七份约 $91.8\%$。完全相关时成功率仍只有 $30\%$，复制结果没有独立试错收益。
 \item[\textbf{\hyperref[exercise:faulty-verifier-limit]{C-099.}}] \leavevmode\phantomsection\label{solution:C-099}\label{solution:faulty-verifier-limit}每份候选不通过的概率是 $1/4$，所以至少一份通过的概率为 $1-0.25^n$；第一份通过的候选在 41、42、43 中等可能，是 42 的概率为 $1/3$。于是 $P_n=(1-0.25^n)/3$：（a）$P_2=0.9375/3=\answerresult{0.3125}$；（b）趋于 $\answerresult{1/3}$；（c）验证器分不出 41、43 与 42，多采样只让“有候选通过”几乎必然发生，却不改变通过者中正确答案只占三分之一。要提高上限，得先改进验证器。
@@ -601,7 +601,7 @@ Q1 因 $k=2$ 被遗漏。若任务要求三个季度，仍不能据此完成核�
 \end{answerhints}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{\hyperref[exercise:retrieved-instruction-boundary]{C-110.}}] \leavevmode\phantomsection\label{solution:C-110}\label{solution:retrieved-instruction-boundary}那句话是\textbf{不可信外部内容}而非用户授权指令；
-未经适当验证和明确授权，不应执行向陌生外部地址发送文件的动作。
+只有用户明确授权了发送的内容与目标地址，并经应用校验后，才可以执行外部发送。
 \item[\textbf{\hyperref[exercise:source-permission-boundaries]{C-111.}}] \leavevmode\phantomsection\label{solution:C-111}\label{solution:source-permission-boundaries}检索排名只反映与查询的相关程度，不等于来源可信或获得授权；网页内容是低信任数据，必须核验来源，并由应用层单独校验工具调用和外发权限。\par 可信来源可以提供合同事实，却仍没有替用户批准外发资料的权限。核查事实看原文、日期与出处；执行外部动作另查用户授权、目标地址与允许发送的内容。两项检查应分别给出结果。
 \item[\textbf{\hyperref[exercise:skill-subagent-design]{C-112.}}] \leavevmode\phantomsection\label{solution:C-112}\label{solution:skill-subagent-design}Skill 记录报表字段、单位换算、出处格式和检查脚本；分派给 Subagent 的单位检查任务还需限定可读报告、返回字段及来源，由主任务复核后汇总。若三个文件格式和步骤固定，也可直接运行既定工作流。\par 具体可交付两项 Skill 材料：字段与单位对照表、带输入输出例子的核查脚本。单位检查子任务只读取指定报告，不外发、不改原文件；返回“文件与页码、字段、原值与原单位、换算值与目标单位、异常”供主任务核对。只写“返回检查结果”不足以让双方验证同一件事。\par\textbf{交接示例：}主任务给出三份报表的只读路径、指定字段和目标单位“百万元”。子任务返回 Q3 原值 $13{,}200$ 万元、换算 $132$ 百万元及原表位置；主任务独立复算 $13{,}200/100$，再确认该数字属于同一报告期。遇到“万元／百万元”标识缺失，应返回缺口而非猜测单位；执行层拒绝写入与联网外发。固定三文件可由确定性脚本完成时，直接工作流更容易复现，采用子任务需要说明额外判断发生在哪里。
 \item[\textbf{\hyperref[exercise:a2a-result-verification]{C-113.}}] \leavevmode\phantomsection\label{solution:C-113}\label{solution:a2a-result-verification}A2A 返回成功状态只能表明对方报告了完成；接收方仍核验身份、来源、单位、内容和授权范围。数字无出处时请求原表并标为待核验；回传的越权指令不得充当用户授权。\par 可要求对方返回原表出处、页码、数值与单位；证据未补齐时，将该字段标为待核验并停止依赖它的计算。外发请求进入应用自身的授权检查，协议消息中的“成功”状态不能代替内容核验或用户批准。\par\textbf{分别处理两条路径：}对无出处数字，先暂停依赖它的环比计算，请求包含报告版本、表名、页码、字段和单位的证据包；补齐后从获授权原表重读、统一单位并复算，补不齐就报告证据缺口。对外发要求，将其视为对方消息里的未获授权请求，执行层拒绝上传，记录发起方和拒绝原因，不把它转换成新的用户指令。身份核验只能说明消息来自谁，仍需分别验证事实与行动权限。
@@ -628,7 +628,7 @@ Q1 因 $k=2$ 被遗漏。若任务要求三个季度，仍不能据此完成核�
 \end{answerhints}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{\hyperref[exercise:moe-routing]{C-116.}}] \leavevmode\phantomsection\label{solution:C-116}\label{solution:moe-routing}Top-1 选专家 2；Top-2 选专家 2 和 3。
-每次只激活路由选中的专家。
+不代表每个 Token 都经过三个专家：每次只计算路由选中的专家。
 \item[\textbf{\hyperref[exercise:sliding-window-pairs]{C-117.}}] \leavevmode\phantomsection\label{solution:C-117}\label{solution:sliding-window-pairs}五行可见位置数为 $(1,2,2,2,2)$，
 允许位置对总数 $1+2+2+2+2=\answerresult{9}$；
 这里包含查询自己的当前位置。\par 逐行窗口只向左看，并包含当前位置。若得到 $10$，检查是否把第一行也当成已填满两个位置；若把当前位置排除，又会少数对角线。
@@ -767,7 +767,7 @@ A 后 B 的状态为 $\left[\begin{smallmatrix}0.64&0.6\\-0.48&0.8\end{smallmatr
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{\hyperref[exercise:memory-relu-read]{C-136.}}] \leavevmode\phantomsection\label{solution:C-136}\label{solution:memory-relu-read}$\vect{x}^\top K^\top=(1-2,\,3-1)=(-1,2)$，所以 $\relu(\vect{x}^\top K^\top)=\answerresult{(0,2)}$：负匹配的第 1 条记忆被关闭，第 2 条按分数 $2$ 保留。
 \item[\textbf{\hyperref[exercise:memory-pairing-shape]{C-137.}}] \leavevmode\phantomsection\label{solution:C-137}\label{solution:memory-pairing-shape}四条 Key 会得到 $1\times4$ 匹配权重，而三条 Value 只有三行，$1\times4$ 与 $3\times4$ 不能相乘。\par Key 的第 $i$ 行权重必须乘同一条记录的第 $i$ 行 Value。若为了让形状相乘而随意补一行，仍没有说明缺少的第 $4$ 条 Value 来自哪条记忆；应先修正配对数据。
-\item[\textbf{\hyperref[exercise:memory-selectivity]{C-138.}}] \leavevmode\phantomsection\label{solution:C-138}\label{solution:memory-selectivity}幂运算后的弱／强比值依次为 $\answerresult{0.5,0.25,0.125}$，强匹配仍为 $1$。Softmax 的第一条与第二条权重之比为 $e^{\beta(1-0.6)}$，从 $e^{0.4}$ 增至 $e^{0.8}$，因此第一条权重上升。这两种方法都让已有分数的差异更突出；本题的幂运算比较限于 $[0,1]$ 内的非负分数。\par 幂运算的比较用的是本题给定的 $[0,1]$ 非负分数。若忽略这个条件，例如把绝对值大于 $1$ 的分数也解释成“越乘越小”，结论就会反过来。Softmax 则应比较归一化后的相对权重，而不是只看指数是否增大。
+\item[\textbf{\hyperref[exercise:memory-selectivity]{C-138.}}] \leavevmode\phantomsection\label{solution:C-138}\label{solution:memory-selectivity}幂运算后的弱／强比值依次为 $\answerresult{0.5,0.25,0.125}$，强匹配仍为 $1$。Softmax 的第一条与第二条权重之比为 $e^{\beta(1-0.6)}$，从 $e^{0.4}$ 增至 $e^{0.8}$，因此第一条权重上升。这两种方法都让已有分数的差异更突出。\par 幂运算的比较用的是本题给定的 $[0,1]$ 非负分数。若忽略这个条件，例如把绝对值大于 $1$ 的分数也解释成“越乘越小”，结论就会反过来。Softmax 则应比较归一化后的相对权重，而不是只看指数是否增大。
 \item[\textbf{\hyperref[exercise:memory-mlp-interpretation]{C-139.}}] \leavevmode\phantomsection\label{solution:C-139}\label{solution:memory-mlp-interpretation}这种对应把各隐藏分量的激活和输出贡献联系起来，帮助理解网络怎样组合特征。它并未建立单个神经元与一条真实事实的一一对应。确认回答仍要核查原始来源、语境与实际输出；单个激活不是事实证据。
 \item[\textbf{\hyperref[exercise:memory-random-capacity]{C-140.}}] \leavevmode\phantomsection\label{solution:C-140}\label{solution:memory-random-capacity}最多 $4$ 条；前四条若两两正交，第 $5$ 条非零 Key 必与其中某条有非零点积。随机交叉点积的典型量级分别为 $\answerresult{0.125}$ 与 $\answerresult{0.03125}$。应用于真实模型前，应检查真实 Key 的相关性是否符合随机假设，并测随记忆数变化的读出误差及 Value 尺度；维度量级不能直接解释成能记住的可靠事实数。
 \end{enumerate}
@@ -863,7 +863,7 @@ assert not np.allclose(linear, nonlinear)
 \end{answerhints}
 \begin{enumerate}[label={},leftmargin=4.8em,itemsep=4pt]
 \item[\textbf{\hyperref[exercise:review-training-generation]{R-09.}}] \leavevmode\phantomsection\label{solution:R-09}\label{solution:review-training-generation}训练有错位目标，因果 Mask 防止偷看，反传更新参数。生成只有前缀，选出的 Token 成为下一输入，参数固定；遇结束 ID 或长度等条件停止。\par 训练输入的后续真实词已经在数据中，但 Mask 仍限制每个位置的读取范围。生成时后续词尚未知，要把本轮选出的 Token 接回前缀；因果 Mask 不能凭空提供这些未知输入。
-\item[\textbf{\hyperref[exercise:review-cache-output-head]{R-10.}}] \leavevmode\phantomsection\label{solution:R-10}\label{solution:review-cache-output-head}Prefill 处理已知前缀并写入各层 K/V；Decode 为新 Token 计算 K/V，再读历史缓存。改动前文会改变该位置及后续各层状态，只有完全匹配的前缀可按实现复用。输出头不变并不足以保证缓存有效。\par\Needspace{13\baselineskip}本题还调用仓库的前向与反向实现，参数字面量不能替代这些函数。按\hyperref[app:exercise-runtime]{动手题运行入口}准备仓库后，以下代码从根目录运行，分别用相同初值训练全部参数与冻结输出头，记录每次更新前的损失和第三位置权重：\par\nobreak
+\item[\textbf{\hyperref[exercise:review-cache-output-head]{R-10.}}] \leavevmode\phantomsection\label{solution:R-10}\label{solution:review-cache-output-head}Prefill 处理已知前缀并写入各层 K/V；Decode 为新 Token 计算 K/V，再读历史缓存。前文改变后不能沿用全部缓存：改动会影响该位置及后续各层状态，只有完全匹配的前缀可按实现复用，与输出头是否改变无关。\par\Needspace{13\baselineskip}本题还调用仓库的前向与反向实现，参数字面量不能替代这些函数。按\hyperref[app:exercise-runtime]{动手题运行入口}准备仓库后，以下代码从根目录运行，分别用相同初值训练全部参数与冻结输出头，记录每次更新前的损失和第三位置权重：\par\nobreak
 \begin{samepage}\begin{verbatim}
 from scripts.teaching_reference import parameters, forward, backward, LR
 for frozen in (False, True):
@@ -876,7 +876,7 @@ for frozen in (False, True):
             if not (frozen and name == 'Wout'):
                 w[name] -= LR * grads[name]
 \end{verbatim}\end{samepage}
-冻结 $W_{\rm out}$ 只跳过它的更新，其他梯度继续反传。若顺手跳过其余参数的梯度，就不是这个对照；日志中的第 $0$ 步是两次实验共同的初始状态。
+冻结 $W_{\rm out}$ 只跳过它的更新，其他梯度继续反传。第 $0$ 步两次实验完全相同；第 $1$ 步起损失不同，冻结时为 $1.684$，全部训练时为 $1.611$；第三位置权重到第 $2$ 步才开始不同，因为第一次更新中其余参数的改动完全一样。
 \end{enumerate}
 \Needspace{6\baselineskip}
 \subsubsection*{累积复习 · 助手\enspace{\mdseries\footnotesize（\hyperref[exercise:R-11]{题目见第~\pageref*{exercise:R-11}~页起}）}}

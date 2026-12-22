@@ -281,7 +281,7 @@ $\alpha=1$ 时恰为 $k+1$。
 \subsubsection*{量化：为什么更少的位数可以降低成本？}
 \phantomsection\label{concept:quant}
 
-原来每个权重使用较高数值精度保存；\textbf{量化}用更少位数表示近似的权重或激活。例如从每个参数 16 bit 变为 8 bit，权重存储理论上可下降到原来的一半左右。
+\textbf{量化}用更少位数近似表示权重或激活，要存储和搬运的数据随之减少。例如从每个参数 16 bit 变为 8 bit，权重存储理论上可下降到原来的一半左右。
 
 \begin{example}
 \noindent\emph{把四个权重实际量化到 8 bit}\par
@@ -305,9 +305,8 @@ $(-1,-0.197,0.197,1)$。
 
 \subsubsection*{\texorpdfstring{{\symboliconfont ★}}{★} 进一步阅读：蒸馏与 LoRA，怎样用更少参数承担任务？}
 
-如果希望训练一个较小模型承担任务，可以让较强模型提供学习信号。
 \phantomsection\label{concept:distillation}%
-这种利用教师模型指导学生模型的办法叫作\textbf{蒸馏}。
+\textbf{蒸馏}让较强的教师模型提供学习信号，训练一个较小的学生模型来承担任务。
 教师除了给出答案，还能给出各候选的概率：
 
 \begin{example}
@@ -361,7 +360,7 @@ $r$ 限制修正能独立组合的方向数量，是增量矩阵的\textbf{秩�
 \end{example}
 
 \phantomsection\label{concept:pruning}%
-若希望直接减少原模型中的权重、连接或结构，还可以评估删去哪些部分，这叫作\textbf{剪枝}。
+\textbf{剪枝}直接删去原模型中较不重要的权重、连接或结构。
 
 \Needspace{10\baselineskip}
 四种方法都在降低训练或部署成本，区别在于各自改动什么：

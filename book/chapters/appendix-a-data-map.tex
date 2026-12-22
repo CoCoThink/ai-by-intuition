@@ -1,8 +1,7 @@
 \Needspace{34\baselineskip}
 \subsection{算例数据地图：现在用的是哪一套参数？}
 \label{app:data-map}
-下表汇总各组算例的输入、参数与章节入口，便于跨章复算。
-三维贯通主例沿用\hyperref[app:transformer-intermediates]{附录~\ref*{app:transformer-intermediates}} 的同一套初始参数，训练时从这套数值出发更新；
+只有三维贯通主例全程共用一套参数：沿用\hyperref[app:transformer-intermediates]{附录~\ref*{app:transformer-intermediates}} 的同一套初始参数，训练时从这套数值出发更新；
 其他小例子各自给出数据，不与主例混用。
 上下文对照中的“冬天”“窗”用于构造不同前文，“谢了”只作为二分类的输出类别，均不加入主线五项词表；二分类输入使用“春天／冬天／花”的三维 one-hot 编码。
 

@@ -9,9 +9,10 @@ Skill 打包可复用的操作说明，多个 Agent 分担子任务；权限与�
 \subsection{MCP 为什么是协议，不是更聪明的模型？}
 \phantomsection\label{concept:mcp}
 
-上一章已经能调用报表工具。如果再接一个数据库，或把这些工具交给另一个助手应用，怎么办？
+MCP 统一的是接口，模型不会因此变聪明。
+上一章已经能调用报表工具；再接一个数据库，或把这些工具交给另一个助手应用时，
 若每套接口都自行约定工具名称、参数和返回格式，每换一端就要重新适配。
-我们需要一套共同约定：怎样询问“有哪些工具”，怎样描述参数，怎样发出调用并识别返回结果。
+共同约定要说清：怎样询问“有哪些工具”，怎样描述参数，怎样发出调用并识别返回结果。
 
 \textbf{MCP（Model Context Protocol）}允许应用（MCP 规范称为 host）以约定方式发现和使用
 工具与数据资源；协议约定的是\textbf{连接和交互的接口}，
@@ -123,6 +124,8 @@ $1-0.05^{1/40}\approx7.2\%$；“三法则”近似为 $3/40=7.5\%$。
 \phantomsection\label{concept:subagent}
 \phantomsection\label{concept:skill}
 
+Skill 是操作材料，Subagent 是分出去执行的子任务，A2A 是独立 Agent 系统之间的协议。
+
 为这项报告工作，可写一份\textbf{Skill/操作指南}：
 记录指标定义、表格样式、单位统一的程序及异常处理。
 它是可重用的操作材料或程序包，\textbf{不是给基础模型增加一组神经元}。
@@ -163,10 +166,10 @@ Agent B 从 Q3 报表取回“$13{,}200$ 万元”。
 \subsection{回看完整系统：七个可核对的关口}
 \phantomsection\label{sec:agent-seven-gates}
 
+搭建完整系统，最关键的问题不是“怎样让模型扮演某种角色”，
+而是\textbf{哪些要求可以验证，哪些步骤必须由外部程序负责}。
 以一份\textbf{季度收入对比报告}为例：输入是三份允许访问的报表，
 输出须列出 Q1--Q3 收入、Q2/Q3 环比、单位及可追溯的表格位置。
-这里最关键的问题不是“怎样让模型扮演某种角色”，
-而是\textbf{哪些要求可以验证，哪些步骤必须由外部程序负责}。
 
 \begin{center}\small
 \tagpdfsetup{table/header-rows={1}}
@@ -184,7 +187,6 @@ Agent B 从 Q3 报表取回“$13{,}200$ 万元”。
 \end{tabularx}
 \end{center}
 把这七行看作一次任务的验收清单：先核对授权与证据，再校验计算，最后交付可追溯的结果。
-现在可以沿这七行复述检索、工具和协议如何协作。
 
 \subsection{交付复核：让七个关口落实为检查}
 \phantomsection\label{sec:agent-acceptance}

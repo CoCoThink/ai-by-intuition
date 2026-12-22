@@ -105,10 +105,10 @@ Y=AV=
 \subsection{\texorpdfstring{因果 Self-Attention：位置 $i$ 只读位置 $1$ 到 $i$}{因果 Self-Attention：位置 i 只读位置 1 到 i}}
 \phantomsection\label{concept:causal-mask}
 
-\textbf{结论先行：}语言模型训练时，三个位置在同一次前向中一起计算，
-而位置 $i$ 要预测的是第 $i+1$ 个 Token。
 \textbf{因果掩码（Causal Mask）}让第 $i$ 行只读第 $1$ 到 $i$ 列，
 每个位置只用自己及以前的内容。
+语言模型训练时，三个位置在同一次前向中一起计算，
+而位置 $i$ 要预测的正是第 $i+1$ 个 Token，不能提前看到它。
 
 保持 $S$ 和 $V$，只改变可见范围。在 Softmax 之前，
 把 $S$ 中 $j>i$ 的项（对角线以上）换成 $-\infty$：
@@ -155,11 +155,11 @@ Y_{\rm causal}=A_{\rm causal}V
 
 \subsection{缩放分数会怎样改变读取？}
 
-先看两个候选位置，未缩放的匹配分数是 $(8,0)$。
+缩放会缩小分数差，让 Softmax 后的读取不那么集中。
+例如两个候选位置的未缩放匹配分数是 $(8,0)$，
 Softmax 后第一处获得约 $0.9997$ 的权重，几乎独占读取；
 若 Key 有 $64$ 维，常用缩放会把分数除以 $\sqrt{64}=8$，
 变成 $(1,0)$，第一处权重约为 $0.731$，另一处仍有可见贡献。
-这就是缩放的直接作用：控制分数差进入 Softmax 后造成的集中程度。
 为什么选维度的平方根，在\sectionentry{concept:scaled-dot-product}中用波动尺度解释。
 
 \subsection{缩放点积 Attention 的通用式}

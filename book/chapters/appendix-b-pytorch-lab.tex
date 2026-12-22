@@ -14,11 +14,8 @@ $E$ 的梯度要把查表与输出头两条路径相加，不能只在总数里�
 \subsection{动手层：用 PyTorch 自动求导复现三维主模型}
 \label{app:pytorch-lab}
 
-读过三维算例后，可以在电脑上用教学脚本核对
-\textbf{同一套初值、同一组 Token、一次全参数更新}。
-\texttt{scripts/pytorch\_starter.py} 从本书的唯一参数表
-\texttt{teaching\_reference.parameters()} 读取数值，
-再用 PyTorch 的自动求导实现与 NumPy 手工反传相同的运算。
+用 PyTorch 自动求导重做\textbf{同一套初值、同一组 Token、一次全参数更新}，损失和梯度与书中的 NumPy 手工反传一致。
+脚本 \path{scripts/pytorch_starter.py} 的初值读自本书的唯一参数表 \path{teaching_reference.parameters()}。
 
 \textbf{运行环境：}使用 \path{requirements-teaching.txt} 中经复算的固定版本：
 NumPy 2.5.0、PyTorch 2.14.0；本次验证使用 Python 3.14.6、CPU、float64。

@@ -57,6 +57,7 @@ $K:T_k\times d_k$、$V:T_k\times d_v$，
 \phantomsection\label{intro:memory-interference}
 \phantomsection\label{concept:memory-interference}
 \phantomsection\label{partq:memory}
+因为 Key 不一定互相垂直：查询一条时，其他 Key 也有非零的匹配分数，它们的 Value 就会混进读出。
 对 $T_k$ 条行向量 Key--Value 配对，最直接的写入是外积累加：
 \begin{equation}
 \boxed{\mathcal{M}=\sum_{i=1}^{T_k}\vect{k}_i \vect{v}_i^\top},
@@ -128,8 +129,7 @@ A 要求 $\vect{m}_1^\top=(1,0)$；B 要求 $0.6\vect{m}_1^\top+0.8\vect{m}_2^\t
 
 \subsection{Delta 写入：对记忆状态走一步梯度下降}
 \phantomsection\label{concept:delta-rule}
-前面已知道怎样让一个矩阵拟合目标。现在每次只来一条配对，
-能否像 Mini-batch 训练一样，先看当前误差，再走一步负梯度？
+每次只来一条配对时，也能像 Mini-batch 训练一样更新记忆：先看当前误差，再走一步负梯度。
 对当前 Key--Value 配对，定义平方误差与读取残差：
 \[
 \ell_t(\mathcal{M})=\tfrac12\|\vect k_t^\top\mathcal{M}-\vect v_t^\top\|^2,
@@ -155,7 +155,7 @@ A 要求 $\vect{m}_1^\top=(1,0)$；B 要求 $0.6\vect{m}_1^\top+0.8\vect{m}_2^\t
 
 \subsection{［复算］写好 B 时，A 会不会再次出错？}
 
-仍用两条单位 Key 和 Value：
+会：写入 B 的更新也可能改动 A 的读出。仍用两条单位 Key 和 Value：
 \[
 \vect{k}_A^\top=(1,0),\ \vect{v}_A^\top=(1,0),\qquad
 \vect{k}_B^\top=(0.6,0.8),\ \vect{v}_B^\top=(0,1).
@@ -194,7 +194,7 @@ A 的误差范数为
 \subsection{把 A、B 再访问几轮，误差怎样变化？}
 \label{sec:delta-revisit}
 
-写好 B 后，A 又错了；下一次重新访问 A 时，就按 A 的新残差修正。
+A 的误差会逐轮缩小。写好 B 后 A 又错了，下一次重新访问 A 时，就按 A 的新残差修正。
 从上面的 $\mathcal{M}_2$ 出发，A 的残差为 $(0.36,-0.6)$，所以
 \[
 \mathcal{M}_3

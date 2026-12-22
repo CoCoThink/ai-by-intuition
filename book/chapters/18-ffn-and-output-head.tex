@@ -5,9 +5,9 @@
 \begin{idea}
 \noindent\emph{这一章的核心问题}\par
 
-我们刚刚看到完整 Transformer Block 中包含一个 FFN。把早先学过的两层 \conceptlink{mlp}{MLP} 放进整个序列后，输入、输出尺寸怎么选择？
-又为什么模型最后还要再乘一次矩阵才能输出词表概率？
 同样是线性层，处在计算链上的位置不同，承担的任务就不同。
+Transformer Block 中的 FFN 就是早先学过的两层 \conceptlink{mlp}{MLP}，放进整个序列后，输入、输出尺寸怎么选择？
+又为什么模型最后还要再乘一次矩阵才能输出词表概率？
 \end{idea}
 
 \subsection{FFN 是“每个 Token 各做一次”的非线性计算}

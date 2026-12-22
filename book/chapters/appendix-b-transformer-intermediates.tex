@@ -1,6 +1,6 @@
 \subsection{20 分钟迷你版：二维、分数参数，走完前向与反向}
 \phantomsection\label{app:rational-mini}
-先用本例练计算链，再查下面的三维 Pre-Norm 主例。
+去掉 Norm 与偏置后，参数和梯度全是分数，适合先手算一遍，再查下面的三维 Pre-Norm 主例。
 本例固定 $X=I_2$，只监督第二位置、目标为第二类；
 一个因果头的匹配宽度为 $1$、Value 宽度为 $2$，关闭 Norm 与偏置。
 三维主例保留 LayerNorm，其梯度计算见第~\ref*{intro:language-model-training}~章。

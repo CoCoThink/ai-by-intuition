@@ -5,9 +5,9 @@
 \begin{idea}
 \noindent\emph{从概率分布到连续的文字输出}\par
 
-训练时有完整文本可构造每个位置的预测目标；生成时只有当前上下文。
-模型先为下一 Token 计算候选分数，选择一个候选并接到上下文末尾，
-再重复这个过程。\textbf{训练可以并行计算多个预测位置，生成则依赖前一步选出的 Token。}
+\textbf{训练可以并行计算多个预测位置，生成则依赖前一步选出的 Token。}
+训练时有完整文本可构造每个位置的预测目标；生成时只有当前上下文，
+模型先为下一 Token 计算候选分数，选择一个候选并接到上下文末尾，再重复这个过程。
 \end{idea}
 
 \subsection{预测分数还不是最终文字}
@@ -27,7 +27,7 @@ p=(0.6,\ 0.3,\ 0.1).
 \subsection{为什么训练能一次算多个位置，生成却要逐个产生？}
 \phantomsection\label{concept:autoregressive}
 
-先用训练好的主例走一遍生成。训练时，“春天 / 花 / 开了 / 。”的正确 Token
+训练时，“春天 / 花 / 开了 / 。”的正确 Token
 已经在数据中，因此 \conceptlink{causal-mask}{因果掩码} 可以让各位置在同一次前向计算中同时预测下一 Token。
 生成时没有现成的后续答案：模型必须先为当前前缀选出一个 Token，
 把它接到输入末尾，才能继续预测。
@@ -125,10 +125,9 @@ $0.665+0.245=0.910\ge0.8$，也保留 A、B。
 \subsection{KV Cache：每生成一个 Token 都从头再算吗？}
 \phantomsection\label{concept:kv-cache}
 
-如果每生成一个 Token 都重新计算全部历史位置的 Key 和 Value，
-许多运算会重复。在本章参数与位置规则固定的因果 Self-Attention 中，
-旧 Token 的 Key/Value 不需要随着新 Token 重新改变，
-所以可以把它们存入\textbf{KV Cache} 供后续读取。
+不必。旧 Token 的 Key/Value 不会随新 Token 改变，存入\textbf{KV Cache} 就能供后续读取；
+若每一步都重新计算全部历史位置，许多运算会重复。
+这个结论适用于本章这种参数与位置规则固定的因果 Self-Attention。
 在上面的主例里，第 $1$ 行的 Key 只由“春天”和位置 $1$ 决定，
 三步中始终是 $\vect k_1\approx(1.0481,-0.3973,-0.6790)$。
 不用缓存时，三步共要计算 $1+2+3=6$ 行 K/V；

@@ -4,8 +4,7 @@
 \label{intro:embeddings}
 \phantomsection\label{concept:embedding}
 
-前面已把文字转成整数 ID，并学过分类损失，但编号本身没有语义大小：
-ID 表示词表位置，语义特征由可训练向量承载。
+整数 ID 只表示词表位置，编号大小没有语义；语义特征要由可训练向量承载。
 我们要找一种表示，让\textbf{每个 ID 有自己的特征，而且这些特征能在训练时调整}。
 
 \subsection{四种表示：为什么不能直接把 ID 当特征？}
@@ -94,8 +93,8 @@ X=\begin{bmatrix}
 \subsection{真实模型的参数怎样初始化？}
 \phantomsection\label{concept:embedding-initialization}
 
-刚才为了让每一步都能复算，我们手设了一张训练前的表；
-真实模型从头训练时，常对 Embedding 和投影权重随机初始化，再由训练数据与损失共同调整。
+真实模型从头训练时，常对 Embedding 和投影权重随机初始化，再由训练数据与损失共同调整；
+前面手设一张训练前的表，是为了让每一步都能复算。
 \textbf{为什么不把所有权重都置零？}
 同层多个功能相同的隐藏单元若从完全相同的权重出发，
 在对称结构下会得到相同梯度，很难学出不同特征；适当随机初始化用于打破这种对称性。
@@ -108,19 +107,18 @@ X=\begin{bmatrix}
 查出的向量所在特征空间也叫\textbf{嵌入空间或潜在表示空间}；
 后续网络怎样扩宽、缩回特征，在\hyperref[intro:ffn-output-head]{FFN 与输出头一章}结合矩阵形状说明。
 
-接下来先看这些向量怎样读取前文、完成预测。
-等完整网络建立后，\hyperref[sec:embedding-training-snapshot]{联合训练章中的向量变化实验}
-会用同一张初始表展示二十步更新的结果。
+这张表训练后会变成什么样，见\hyperref[sec:embedding-training-snapshot]{联合训练章中的向量变化实验}：
+它从同一组初值出发，更新二十步。
 
 \Needspace{10\baselineskip}
 \subsection{Word2Vec 与上下文化表示有什么关系？}
 
-经典 Word2Vec 用词与上下文之间的预测关系训练\textbf{静态词向量}，
-一些实验曾观察到类似“国王 $-$ 男人 $+$ 女人 $\approx$ 女王”的方向类比。
-静态词向量为每个词保存一行；现代 Transformer 从同一行出发，
-再结合位置与前文，形成随上下文变化的隐藏表示；下一部分会展开具体读取机制。
+两者都先为每个词查出一行向量。静态词向量到此为止；现代 Transformer 还要结合位置与前文，
+形成随上下文变化的隐藏表示，下一部分会展开具体读取机制。
 
-词向量类比是特定语料和表示空间中的经验现象，也会反映语料偏差。
+经典 Word2Vec 用词与上下文之间的预测关系训练\textbf{静态词向量}，
+一些实验曾观察到类似“国王 $-$ 男人 $+$ 女人 $\approx$ 女王”的方向类比；
+这是特定语料和表示空间中的经验现象，也会反映语料偏差。
 
 \chapterchecktasks{embeddings}{理解与复算}{
 \item \textbf{形状：}词表有 $5$ 个 ID，Embedding 宽为 $3$，三个 Token 输入 ID 为 $[2,4,5]$。查表后形状是多少？解释每一行对应什么。\chapterinlinehint{每个输入 ID 选一行，向量宽度保持不变。}

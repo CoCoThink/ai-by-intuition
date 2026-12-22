@@ -18,13 +18,12 @@
 \label{sec:modern-rope}
 \phantomsection\label{concept:rope}
 
-经典 Transformer 可以把位置向量 $P_{\rm pos}$ 加在 Token 嵌入上：
-$X_0=X_{\rm token}+P_{\rm pos}$。现在进一步问：同样的两个词整体后移，
-它们之间仍只隔一位，能否让注意力中的位置作用保持相同？
-我们希望匹配能利用\textbf{相对距离}，而不只接收两个绝对位置编号。
+同样的两个词整体后移，它们之间仍只隔一位，能否让注意力中的位置作用保持相同？
+\textbf{旋转位置表示（RoPE）}让位置决定向量的旋转角度：两个位置一起平移时，两向量多转相同角度，夹角不变，
+匹配因此利用的是\textbf{相对距离}。
+经典 Transformer 则把位置向量 $P_{\rm pos}$ 加在 Token 嵌入上，$X_0=X_{\rm token}+P_{\rm pos}$，
+匹配接收的是两个绝对位置编号。
 
-一种办法是让位置决定向量的旋转角度：两个位置一起平移时，两向量多转相同角度，夹角不变。
-这就是\textbf{旋转位置表示（RoPE）}的切入点。
 先只看相同内容向量 $(1,0)$，它旋转 $\phi$ 后为 $(\cos\phi,\sin\phi)$。
 
 \begin{example}
@@ -69,9 +68,9 @@ R(\phi)=\begin{bmatrix}\cos\phi&-\sin\phi\\\sin\phi&\cos\phi\end{bmatrix}.
 \label{sec:modern-rmsnorm}
 \phantomsection\label{concept:rmsnorm}
 
+因为只想控制数值大小时，不必先把中心移到零。
 \textbf{LayerNorm} 做了两件事：减均值，把中心移到零；再除以标准差，调整尺度。
-如果我们主要想控制数值大小，是否一定要先把中心移到零？
-可以直接用一行数的\textbf{均方根（RMS）}作为尺度：先逐项平方、取平均，再开平方。
+只做后一件，可以直接用一行数的\textbf{均方根（RMS）}作为尺度：先逐项平方、取平均，再开平方。
 
 只看一条二维向量 $\vect x^\top=(3,4)$：
 \[
@@ -123,6 +122,7 @@ $\vect x^\top=(1.30,0.05,-0.30)$。
 \phantomsection\label{concept:mqa}
 \phantomsection\label{partq:architecture}
 
+让几个 Query 头共用一组 K/V，要缓存的 K/V 头就少了。
 标准 \conceptlink{multihead}{多头注意力}（MHA）可以为每个 Query 头保存自己的 Key/Value 头。
 在自回归生成中，过去 Token 的 K/V 需要反复使用，于是产生 KV Cache。
 \textbf{MQA} 让所有 Query 头共享同一组 K/V；
@@ -214,6 +214,7 @@ $\vect x^\top=(1.30,0.05,-0.30)$。
 \subsection{三项改动放回计算图，怎样比较？}
 \label{sec:modern-core-comparison}
 
+三项改动分别落在位置、归一化和 K/V 头数上，首先要检查的代价也不同：
 \begin{center}
 \small
 \renewcommand{\arraystretch}{1.3}
@@ -242,7 +243,6 @@ K/V 共享（GQA） & K/V 头有多少？ & 缓存、质量、吞吐\\
 }\phantomsection\label{route:modern-core-end}
 
 \par\smallskip
-到这里，已经可以说明位置表示、数值尺度与 K/V 共享分别改变了什么。
 首次阅读可直接进入\hyperref[intro:evaluating-models]{下一章：怎样判断新技术}；
 需要比较多份模型配置或解决具体瓶颈时，再按下面的入口选读。
 
@@ -414,9 +414,8 @@ MoE 的\emph{总参数量}与每 Token 激活量分开计数。
 \phantomsection\label{concept:sliding-window-attention}
 \phantomsection\label{concept:sparse-attention}
 
-对长度为 $T$ 的普通全量 Attention，分数矩阵有 $T^2$ 个位置；
-如果 $T$ 从 $100$ 增到 $200$，潜在分数位置从 $10{,}000$
-变成 $40{,}000$。这解释了长序列计算面临的压力。
+序列长度翻倍，普通全量 Attention 的分数位置就变为四倍：$T$ 从 $100$ 增到 $200$，
+$T^2$ 个分数位置从 $10{,}000$ 变成 $40{,}000$。减轻压力有四个方向，各有代价：
 
 \begin{center}
 \small
@@ -467,9 +466,9 @@ MoE 的\emph{总参数量}与每 Token 激活量分开计数。
 
 这些方向都在压低随长度增长的计算或内存，代价是远距离读取变间接或需另设选择与更新规则。
 判断扩展性时，先标明节约的是训练分数矩阵、解码 KV Cache，还是单 Token 计算。
-这三个对象分别计量，后面的例子据此对照。
+这三个对象要分别计量。
 
-\noindent\textbf{换一个窗口宽度再核对：}\par
+\noindent\textbf{窗口放宽到 $3$，可见位置对就从 $9$ 个增为 $12$ 个。}\par
 对五个 Token，用窗口 $w=3$ 的\textbf{包含当前位置}的因果掩码，
 行是 Query 位置，列是 Key 位置；1 表示允许读取：
 \[
@@ -493,10 +492,9 @@ MoE 的\emph{总参数量}与每 Token 激活量分开计数。
 
 KV 缓存随历史增长，每次读取也要处理更多位置。
 能否把历史先汇成一张固定大小的表，让新查询只读这张表？
-先改变一条规则：\textbf{暂时不经过 Softmax，直接用点积分数加权 Value}，
-看看乘法能否重新分组。下面的数字是给定数据，不做参数训练。
-先让每条 Key 的列乘对应 Value 的行，得到一张小表，这种乘法叫\textbf{外积}；
-再把小表加起来，用同一个查询核对读取结果。
+可以，代价是改变一条规则：\textbf{不经过 Softmax，直接用点积分数加权 Value}，乘法就能重新分组。
+每条 Key 的列乘对应 Value 的行，得到一张小表，这种乘法叫\textbf{外积}；
+把小表加起来，同一个查询读出的结果不变。
 
 \begin{example}
 \noindent\emph{先按两条记录读取，再尝试合并}\par
